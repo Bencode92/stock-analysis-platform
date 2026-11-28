@@ -1,0 +1,380 @@
+{
+  "timestamp": "2026-11-28T16:34:10.886501",
+  "version": "1.0.0",
+  "model": "claude-opus-4-6",
+  "market_data_input": {
+    "date": "2026-11-28",
+    "brent_usd": 90.84,
+    "brent_usd_avg5d": 94.06684100000001,
+    "gold_usd": 3654.58314,
+    "silver_usd": 43.81811,
+    "vix": 22.0,
+    "fed_funds_rate": 3.88,
+    "fed_funds_rate_delta_6m": 0.0,
+    "cpi_yoy_pct": 2.4,
+    "cpi_index": 337.476,
+    "ig_spread_bps": 135.0,
+    "hy_spread_bps": 377.0,
+    "us_10y_yield": 4.85,
+    "us_2y_yield": 4.61,
+    "yield_curve_2s10s": 24.0,
+    "breakeven_5y": 2.16,
+    "sp500_level": 7297.49,
+    "sp500_change_1d_pct": 1.6954136315938346,
+    "hyg_change_1d_pct": 0.10453416960668797,
+    "lqd_change_1d_pct": 0.8925106713232458,
+    "trade_weighted_usd": 123.5978,
+    "eurusd": 1.09473,
+    "nasdaq_change_1d_pct": 2.69115,
+    "xlu_perf_1d_pct": 0.27516379,
+    "xle_perf_1d_pct": 1.26436,
+    "cpi_core_mom_pct": 0.3,
+    "pce_yoy_pct": 3.84,
+    "vix_trend": "Falling",
+    "hy_spread_trend": "Stable",
+    "_stress_flags": [],
+    "gold_price": 3654.55664,
+    "gold_ath_120d": 4658.58984,
+    "gold_drawdown_from_ath_pct": 21.552298753135133,
+    "radar_regime": "caution",
+    "radar_confidence": 0.7,
+    "favored_sectors": "",
+    "avoided_sectors": "",
+    "favored_regions": "biotech, value, dividende, eau",
+    "avoided_regions": "argent, bitcoin, uranium & nucléaire",
+    "key_trends": "Région leader: south-korea (+39.7% YTD)",
+    "risks": "Régions en difficulté: germany, france, zone euro | Concentration: peu de secteurs en zone favorable (rotation possible)",
+    "sector_momentum_summary": ""
+  },
+  "ai_response": {
+    "regime": "stagflation",
+    "regime_confidence": 3,
+    "regime_rationale": "PCE à 3.84% bien au-dessus du target avec Brent à $91 signalent une inflation persistante, tandis que le RADAR en mode 'caution' avec peu de secteurs favorables et des régions européennes en difficulté suggèrent un ralentissement de la croissance. Le 10Y à 4.85% avec une Fed en pause reflète un marché qui price l'inflation durable sans soutien monétaire.",
+    "adjustments": [
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer energy/oil sur pétrole élevé et inflation persistante",
+        "params": {
+          "theme": "energy_oil",
+          "delta_pct": 3
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré"
+        ],
+        "conviction": 4,
+        "rationale": "Brent $91 + PCE 3.84% = energy comme hedge inflation naturel et bénéficiaire direct des prix élevés."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Réduire semi/tech sur duration risk et ralentissement",
+        "params": {
+          "theme": "semi",
+          "delta_pct": -3
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré"
+        ],
+        "conviction": 3,
+        "rationale": "10Y à 4.85% pénalise les multiples growth/semi, et le RADAR évite les secteurs momentum-driven — réduire l'exposition beta."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer healthcare comme défensif anti-stagflation",
+        "params": {
+          "theme": "healthcare",
+          "delta_pct": 3
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "RADAR favorise biotech, healthcare est non-cyclique avec pricing power — idéal en stagflation."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer dividend/value sur rotation défensive",
+        "params": {
+          "theme": "dividend_value",
+          "delta_pct": 4
+        },
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "RADAR favorise value/dividende, les hauts rendements obligataires rendent le yield equity compétitif uniquement si pricing power — value quality surperforme en stagflation."
+      },
+      {
+        "type": "mandatory_hedge_delta",
+        "action": "Renforcer gold malgré drawdown de 21% — hedge stagflation",
+        "params": {
+          "hedge": "gold",
+          "delta_pct": 2
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "Gold en drawdown de 21% depuis ATH offre un point d'entrée attractif; en stagflation l'or surperforme historiquement et le breakeven 5Y à 2.16% sous-estime le PCE réel à 3.84%."
+      },
+      {
+        "type": "bond_preference",
+        "action": "TIPS + Treasury court, avoid HY et duration longue",
+        "params": {
+          "action": "prefer_tips",
+          "max_dur": 4.0,
+          "fund_types": [
+            "High Yield Bond",
+            "Securitized Bond"
+          ]
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "PCE 3.84% vs breakeven 2.16% = inflation sous-pricée par le marché, TIPS offrent un carry réel positif; duration courte protège contre un 10Y qui peut encore monter."
+      },
+      {
+        "type": "bond_floor_delta",
+        "action": "Augmenter le floor obligataire — portefeuilles actuellement à 0% bonds",
+        "params": {
+          "delta_pct": 5
+        },
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 5,
+        "rationale": "0% bonds dans les 3 portefeuilles est dangereux en stagflation — les TIPS courts à 4%+ réel offrent un rendement ajusté au risque supérieur à l'equity cyclique."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer precious metals sur signal contrarian",
+        "params": {
+          "theme": "precious_metals",
+          "delta_pct": 2
+        },
+        "profiles": [
+          "Agressif"
+        ],
+        "conviction": 3,
+        "rationale": "Silver à $44 confirme le trend métaux précieux; le RADAR évite l'argent (momentum faible) mais le fondamental stagflationniste est favorable — position contrarian modérée."
+      }
+    ],
+    "bond_strategy": {
+      "regime_summary": "TIPS courts prioritaires pour capturer le spread PCE 3.84% vs breakeven 2.16%; Treasury court comme ancre de liquidité; éviter tout crédit HY et securitized en régime de stress croissant.",
+      "prefer_tips": true,
+      "prefer_treasury": true,
+      "avoid_hy": true,
+      "avoid_securitized": true,
+      "avoid_em_bonds": true,
+      "max_duration_stable": 3.5,
+      "max_duration_moderate": 5.0
+    },
+    "cash_allocation": {
+      "Agressif": 4,
+      "Modéré": 6,
+      "Stable": 8,
+      "rationale": "VIX 22 en baisse mais régime stagflationniste incertain — cash tactique pour acheter un éventuel dip si le 10Y dépasse 5% ou si les spreads HY s'écartent au-delà de 450bps."
+    },
+    "crypto_allocation": {
+      "Agressif": 2,
+      "Modéré": 0,
+      "Stable": 0,
+      "rationale": "RADAR évite bitcoin, stagflation défavorable aux risk assets spéculatifs; cap minimal en Agressif uniquement comme option asymétrique sur un pivot Fed surprise."
+    },
+    "warnings": [
+      "PCE 3.84% vs CPI 2.4% = divergence inhabituelle — si PCE ne converge pas vers CPI, la Fed pourrait reprendre les hausses malgré le consensus de pause",
+      "10Y à 4.85% approche le seuil psychologique de 5% — un franchissement pourrait déclencher un repricing violent des actifs duration-longue et des mortgages",
+      "Brent $91 avec avg 5j à $94 — un choc géopolitique (Moyen-Orient, OPEC+) pourrait pousser au-dessus de $100 et transformer la stagflation en crise inflationniste",
+      "Portefeuilles actuels à 0% bonds et 80-85% equity sont EXTRÊMEMENT vulnérables à un risk-off — la rotation vers les bonds est urgente",
+      "IG spreads à 135bps et HY à 377bps sont encore contenus mais le RADAR signale 'caution' — les spreads pourraient s'écarter rapidement si la croissance déçoit",
+      "Dollar DTWEXBGS à 123.6 (zone neutre-haute) — un renforcement vers 125+ pénaliserait les EM et les multinationales US"
+    ],
+    "market_interpretation": {
+      "geopolitical_risk": "Brent à $91 avec moyenne 5j à $94 suggère des tensions d'approvisionnement persistantes (OPEC+ discipline ou risque Moyen-Orient); pas de choc aigu mais pression structurelle haussière sur l'énergie.",
+      "fed_stance": "hawkish_hold",
+      "prob_hike_next_fomc_pct": 15,
+      "sentiment_estimate": "neutral",
+      "dollar_assessment": "neutral"
+    }
+  },
+  "adjustments_output": {
+    "thematic_cap_deltas": {
+      "energy_oil": {
+        "Agressif": 3,
+        "Modéré": 3
+      },
+      "semi": {
+        "Agressif": -3,
+        "Modéré": -3
+      },
+      "healthcare": {
+        "Agressif": 3,
+        "Modéré": 3,
+        "Stable": 3
+      },
+      "dividend_value": {
+        "Modéré": 4,
+        "Stable": 4
+      },
+      "precious_metals": {
+        "Agressif": 2
+      }
+    },
+    "hedge_deltas": {
+      "gold": {
+        "Agressif": 2,
+        "Modéré": 2,
+        "Stable": 2
+      }
+    },
+    "bond_preferences": [
+      {
+        "action": "prefer_tips",
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "max_dur": 4.0,
+        "fund_types": [
+          "High Yield Bond",
+          "Securitized Bond"
+        ],
+        "rule_id": "ai_stagflation"
+      },
+      {
+        "action": "avoid_fund_types",
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "fund_types": [
+          "Securitized Bond",
+          "Bank Loan"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "avoid_fund_types",
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "fund_types": [
+          "High Yield Bond"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "avoid_fund_types",
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "fund_types": [
+          "Emerging Markets Bond"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "prefer_treasury",
+        "profiles": [
+          "Stable"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "shorten_duration",
+        "profiles": [
+          "Stable"
+        ],
+        "max_dur": 3.5,
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "shorten_duration",
+        "profiles": [
+          "Modéré"
+        ],
+        "max_dur": 5.0,
+        "rule_id": "ai_bond_strategy"
+      }
+    ],
+    "active_rules": [
+      "ai_stagflation"
+    ],
+    "bond_floor_deltas": {
+      "Modéré": 5,
+      "Stable": 5
+    },
+    "cash_tactical": {
+      "Agressif": 4,
+      "Modéré": 6,
+      "Stable": 8
+    },
+    "cash_tactical_rationale": "VIX 22 en baisse mais régime stagflationniste incertain — cash tactique pour acheter un éventuel dip si le 10Y dépasse 5% ou si les spreads HY s'écartent au-delà de 450bps.",
+    "crypto_allocation": {
+      "Agressif": 2,
+      "Modéré": 0,
+      "Stable": 0
+    },
+    "ai_regime": "stagflation",
+    "ai_regime_confidence": 3,
+    "ai_warnings": [
+      "PCE 3.84% vs CPI 2.4% = divergence inhabituelle — si PCE ne converge pas vers CPI, la Fed pourrait reprendre les hausses malgré le consensus de pause",
+      "10Y à 4.85% approche le seuil psychologique de 5% — un franchissement pourrait déclencher un repricing violent des actifs duration-longue et des mortgages",
+      "Brent $91 avec avg 5j à $94 — un choc géopolitique (Moyen-Orient, OPEC+) pourrait pousser au-dessus de $100 et transformer la stagflation en crise inflationniste",
+      "Portefeuilles actuels à 0% bonds et 80-85% equity sont EXTRÊMEMENT vulnérables à un risk-off — la rotation vers les bonds est urgente",
+      "IG spreads à 135bps et HY à 377bps sont encore contenus mais le RADAR signale 'caution' — les spreads pourraient s'écarter rapidement si la croissance déçoit",
+      "Dollar DTWEXBGS à 123.6 (zone neutre-haute) — un renforcement vers 125+ pénaliserait les EM et les multinationales US"
+    ],
+    "ai_bond_strategy": {
+      "regime_summary": "TIPS courts prioritaires pour capturer le spread PCE 3.84% vs breakeven 2.16%; Treasury court comme ancre de liquidité; éviter tout crédit HY et securitized en régime de stress croissant.",
+      "prefer_tips": true,
+      "prefer_treasury": true,
+      "avoid_hy": true,
+      "avoid_securitized": true,
+      "avoid_em_bonds": true,
+      "max_duration_stable": 3.5,
+      "max_duration_moderate": 5.0
+    }
+  },
+  "regime": "stagflation",
+  "regime_rationale": "PCE à 3.84% bien au-dessus du target avec Brent à $91 signalent une inflation persistante, tandis que le RADAR en mode 'caution' avec peu de secteurs favorables et des régions européennes en difficulté suggèrent un ralentissement de la croissance. Le 10Y à 4.85% avec une Fed en pause reflète un marché qui price l'inflation durable sans soutien monétaire.",
+  "market_interpretation": {
+    "geopolitical_risk": "Brent à $91 avec moyenne 5j à $94 suggère des tensions d'approvisionnement persistantes (OPEC+ discipline ou risque Moyen-Orient); pas de choc aigu mais pression structurelle haussière sur l'énergie.",
+    "fed_stance": "hawkish_hold",
+    "prob_hike_next_fomc_pct": 15,
+    "sentiment_estimate": "neutral",
+    "dollar_assessment": "neutral"
+  },
+  "bond_strategy_full": {
+    "regime_summary": "TIPS courts prioritaires pour capturer le spread PCE 3.84% vs breakeven 2.16%; Treasury court comme ancre de liquidité; éviter tout crédit HY et securitized en régime de stress croissant.",
+    "prefer_tips": true,
+    "prefer_treasury": true,
+    "avoid_hy": true,
+    "avoid_securitized": true,
+    "avoid_em_bonds": true,
+    "max_duration_stable": 3.5,
+    "max_duration_moderate": 5.0
+  },
+  "warnings": [
+    "PCE 3.84% vs CPI 2.4% = divergence inhabituelle — si PCE ne converge pas vers CPI, la Fed pourrait reprendre les hausses malgré le consensus de pause",
+    "10Y à 4.85% approche le seuil psychologique de 5% — un franchissement pourrait déclencher un repricing violent des actifs duration-longue et des mortgages",
+    "Brent $91 avec avg 5j à $94 — un choc géopolitique (Moyen-Orient, OPEC+) pourrait pousser au-dessus de $100 et transformer la stagflation en crise inflationniste",
+    "Portefeuilles actuels à 0% bonds et 80-85% equity sont EXTRÊMEMENT vulnérables à un risk-off — la rotation vers les bonds est urgente",
+    "IG spreads à 135bps et HY à 377bps sont encore contenus mais le RADAR signale 'caution' — les spreads pourraient s'écarter rapidement si la croissance déçoit",
+    "Dollar DTWEXBGS à 123.6 (zone neutre-haute) — un renforcement vers 125+ pénaliserait les EM et les multinationales US"
+  ]
+}
