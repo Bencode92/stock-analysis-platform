@@ -1,0 +1,363 @@
+{
+  "timestamp": "2026-11-30T20:40:33.707386",
+  "version": "1.0.0",
+  "model": "claude-opus-4-6",
+  "market_data_input": {
+    "date": "2026-11-30",
+    "brent_usd": 88.33,
+    "brent_usd_avg5d": 93.26329100000001,
+    "gold_usd": 3625.45885,
+    "silver_usd": 42.95554,
+    "vix": 22.0,
+    "fed_funds_rate": 3.88,
+    "fed_funds_rate_delta_6m": 0.0,
+    "cpi_yoy_pct": 2.4,
+    "cpi_index": 337.476,
+    "ig_spread_bps": 135.0,
+    "hy_spread_bps": 368.0,
+    "us_10y_yield": 4.85,
+    "us_2y_yield": 4.61,
+    "yield_curve_2s10s": 24.0,
+    "breakeven_5y": 2.16,
+    "sp500_level": 7359.81,
+    "sp500_change_1d_pct": 6.50354032116856,
+    "hyg_change_1d_pct": 0.5174898467181921,
+    "lqd_change_1d_pct": 0.32307840678947625,
+    "trade_weighted_usd": 123.5978,
+    "eurusd": 1.08865,
+    "nasdaq_change_1d_pct": 1.31185,
+    "xlu_perf_1d_pct": -0.3658805,
+    "xle_perf_1d_pct": 1.35398,
+    "cpi_core_mom_pct": 0.3,
+    "pce_yoy_pct": 3.84,
+    "vix_trend": "Falling",
+    "hy_spread_trend": "Tightening",
+    "_stress_flags": [],
+    "gold_price": 3628.31573,
+    "gold_ath_120d": 4658.58984,
+    "gold_drawdown_from_ath_pct": 22.115578863667466,
+    "radar_regime": "caution",
+    "radar_confidence": 0.7,
+    "favored_sectors": "",
+    "avoided_sectors": "",
+    "favored_regions": "biotech, value, dividende, eau",
+    "avoided_regions": "argent, bitcoin, uranium & nucléaire",
+    "key_trends": "Région leader: south-korea (+39.7% YTD)",
+    "risks": "Régions en difficulté: germany, france, zone euro | Concentration: peu de secteurs en zone favorable (rotation possible)",
+    "sector_momentum_summary": ""
+  },
+  "ai_response": {
+    "regime": "stagflation",
+    "regime_confidence": 3,
+    "regime_rationale": "PCE à 3.84% bien au-dessus du target avec Fed en pause (delta 0 sur 6m) et 10Y à 4.85% signalent une inflation persistante malgré un ralentissement sous-jacent. Le Brent élevé ($88, avg 5j $93), le VIX à 22 en baisse, et des spreads HY à 368bps en tightening créent un mix stagflationniste modéré — pas de crise mais pas de goldilocks non plus.",
+    "adjustments": [
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer energy/oil sur pétrole élevé et inflation persistante",
+        "params": {
+          "theme": "energy_oil",
+          "delta_pct": 3
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré"
+        ],
+        "conviction": 4,
+        "rationale": "Brent $88 avec avg 5j à $93 et PCE 3.84% favorisent les producteurs d'énergie comme hedge inflation naturel."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Réduire semi/AI — duration implicite longue pénalisée par taux élevés",
+        "params": {
+          "theme": "semi",
+          "delta_pct": -3
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré"
+        ],
+        "conviction": 3,
+        "rationale": "10Y à 4.85% et Fed en pause prolongée compriment les multiples des valeurs growth/semi à duration longue."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer dividend_value — défensif en stagflation modérée",
+        "params": {
+          "theme": "dividend_value",
+          "delta_pct": 4
+        },
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "Le RADAR favorise value/dividende et la stagflation modérée récompense les cash flows réels vs la croissance future."
+      },
+      {
+        "type": "thematic_cap_delta",
+        "action": "Renforcer healthcare — défensif + signal RADAR biotech favorable",
+        "params": {
+          "theme": "healthcare",
+          "delta_pct": 3
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 3,
+        "rationale": "Healthcare est défensif en stagflation et le RADAR identifie biotech comme région favorisée."
+      },
+      {
+        "type": "mandatory_hedge_delta",
+        "action": "Renforcer gold malgré drawdown de 22% — hedge inflation + signal contrarian",
+        "params": {
+          "hedge": "gold",
+          "delta_pct": 2
+        },
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "Gold à -22% de l'ATH avec PCE 3.84% et taux réels comprimés par l'inflation = point d'entrée contrarian attractif."
+      },
+      {
+        "type": "bond_preference",
+        "action": "TIPS préférés + duration courte + avoid HY en stagflation",
+        "params": {
+          "action": "prefer_tips",
+          "max_dur": 4.0,
+          "fund_types": [
+            "High Yield Bond"
+          ]
+        },
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "PCE 3.84% >> breakeven 5Y 2.16% = TIPS sous-évaluent l'inflation réalisée, duration courte protège contre hausse des taux."
+      },
+      {
+        "type": "bond_floor_delta",
+        "action": "Augmenter significativement le floor obligataire — portefeuilles à 0% bonds sont dangereux",
+        "params": {
+          "delta_pct": 5
+        },
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 5,
+        "rationale": "0% bonds dans les 3 profils est une anomalie critique — même en stagflation, TIPS courts et treasuries offrent du yield réel à 4.85% sur le 10Y."
+      },
+      {
+        "type": "cash_tactical",
+        "action": "Constituer poche cash tactique — S&P +6.5% en un jour signale volatilité extrême",
+        "params": {},
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "conviction": 4,
+        "rationale": "Un mouvement de +6.5% intraday sur le S&P est historiquement associé à des bear market rallies — garder du cash pour acheter la prochaine jambe de baisse."
+      }
+    ],
+    "bond_strategy": {
+      "regime_summary": "TIPS courts privilégiés pour capturer l'écart PCE 3.84% vs breakeven 2.16%, treasuries courts comme ancrage, avoid HY et EM bonds en stagflation.",
+      "prefer_tips": true,
+      "prefer_treasury": true,
+      "avoid_hy": true,
+      "avoid_securitized": false,
+      "avoid_em_bonds": true,
+      "max_duration_stable": 4.0,
+      "max_duration_moderate": 5.0
+    },
+    "cash_allocation": {
+      "Agressif": 6,
+      "Modéré": 8,
+      "Stable": 5,
+      "rationale": "S&P +6.5% intraday est un signal de dislocation — ces mouvements surviennent typiquement dans des marchés instables; le cash est une option d'achat sur la prochaine correction."
+    },
+    "crypto_allocation": {
+      "Agressif": 2,
+      "Modéré": 0,
+      "Stable": 0,
+      "rationale": "RADAR évite bitcoin, stagflation pénalise les actifs sans cash flow, et la volatilité implicite du marché (VIX 22 + S&P ±6.5%) rend le crypto trop risqué sauf position minimale Agressif."
+    },
+    "warnings": [
+      "S&P +6.5% intraday est un signal de bear market rally — historiquement 8 des 10 plus gros jours haussiers surviennent en bear market, pas en bull market",
+      "PCE 3.84% vs CPI 2.4% = divergence inhabituelle — la Fed regarde le PCE, le marché price le CPI; risque de repricing hawkish si le marché réalise l'écart",
+      "0% bonds dans les 3 portefeuilles est une position extrême qui doit être corrigée urgemment — même le profil Agressif devrait avoir 5-10% en TIPS courts",
+      "Gold à -22% de l'ATH pourrait signaler soit un point d'entrée soit une cassure structurelle — surveiller le support $3500",
+      "Courbe 2s10s à +24bps après inversion = bear steepening classique pré-récession, la récession n'est pas encore arrivée mais le signal est actif",
+      "Dollar DTWEXBGS à 123.6 (zone neutre-haute) — si le dollar casse 125, les EM et commodities souffriront davantage",
+      "Concentration sectorielle RADAR faible = rotation possible imminente, ne pas surpondérer un seul thème"
+    ],
+    "market_interpretation": {
+      "geopolitical_risk": "Brent élevé ($88-93) sans choc aigu suggère des tensions géopolitiques persistantes (Moyen-Orient/OPEC+) plutôt qu'un événement ponctuel, maintenant une prime de risque structurelle sur l'énergie.",
+      "fed_stance": "hawkish_hold",
+      "prob_hike_next_fomc_pct": 15,
+      "sentiment_estimate": "fear",
+      "dollar_assessment": "neutral"
+    }
+  },
+  "adjustments_output": {
+    "thematic_cap_deltas": {
+      "energy_oil": {
+        "Agressif": 3,
+        "Modéré": 3
+      },
+      "semi": {
+        "Agressif": -3,
+        "Modéré": -3
+      },
+      "dividend_value": {
+        "Modéré": 4,
+        "Stable": 4
+      },
+      "healthcare": {
+        "Agressif": 3,
+        "Modéré": 3,
+        "Stable": 3
+      }
+    },
+    "hedge_deltas": {
+      "gold": {
+        "Agressif": 2,
+        "Modéré": 2,
+        "Stable": 2
+      }
+    },
+    "bond_preferences": [
+      {
+        "action": "prefer_tips",
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "max_dur": 4.0,
+        "fund_types": [
+          "High Yield Bond"
+        ],
+        "rule_id": "ai_stagflation"
+      },
+      {
+        "action": "avoid_fund_types",
+        "profiles": [
+          "Modéré",
+          "Stable"
+        ],
+        "fund_types": [
+          "High Yield Bond"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "avoid_fund_types",
+        "profiles": [
+          "Agressif",
+          "Modéré",
+          "Stable"
+        ],
+        "fund_types": [
+          "Emerging Markets Bond"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "prefer_treasury",
+        "profiles": [
+          "Stable"
+        ],
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "shorten_duration",
+        "profiles": [
+          "Stable"
+        ],
+        "max_dur": 4.0,
+        "rule_id": "ai_bond_strategy"
+      },
+      {
+        "action": "shorten_duration",
+        "profiles": [
+          "Modéré"
+        ],
+        "max_dur": 5.0,
+        "rule_id": "ai_bond_strategy"
+      }
+    ],
+    "active_rules": [
+      "ai_stagflation"
+    ],
+    "bond_floor_deltas": {
+      "Modéré": 5,
+      "Stable": 5
+    },
+    "cash_tactical": {
+      "Agressif": 6,
+      "Modéré": 8,
+      "Stable": 5
+    },
+    "cash_tactical_rationale": "S&P +6.5% intraday est un signal de dislocation — ces mouvements surviennent typiquement dans des marchés instables; le cash est une option d'achat sur la prochaine correction.",
+    "crypto_allocation": {
+      "Agressif": 2,
+      "Modéré": 0,
+      "Stable": 0
+    },
+    "ai_regime": "stagflation",
+    "ai_regime_confidence": 3,
+    "ai_warnings": [
+      "S&P +6.5% intraday est un signal de bear market rally — historiquement 8 des 10 plus gros jours haussiers surviennent en bear market, pas en bull market",
+      "PCE 3.84% vs CPI 2.4% = divergence inhabituelle — la Fed regarde le PCE, le marché price le CPI; risque de repricing hawkish si le marché réalise l'écart",
+      "0% bonds dans les 3 portefeuilles est une position extrême qui doit être corrigée urgemment — même le profil Agressif devrait avoir 5-10% en TIPS courts",
+      "Gold à -22% de l'ATH pourrait signaler soit un point d'entrée soit une cassure structurelle — surveiller le support $3500",
+      "Courbe 2s10s à +24bps après inversion = bear steepening classique pré-récession, la récession n'est pas encore arrivée mais le signal est actif",
+      "Dollar DTWEXBGS à 123.6 (zone neutre-haute) — si le dollar casse 125, les EM et commodities souffriront davantage",
+      "Concentration sectorielle RADAR faible = rotation possible imminente, ne pas surpondérer un seul thème"
+    ],
+    "ai_bond_strategy": {
+      "regime_summary": "TIPS courts privilégiés pour capturer l'écart PCE 3.84% vs breakeven 2.16%, treasuries courts comme ancrage, avoid HY et EM bonds en stagflation.",
+      "prefer_tips": true,
+      "prefer_treasury": true,
+      "avoid_hy": true,
+      "avoid_securitized": false,
+      "avoid_em_bonds": true,
+      "max_duration_stable": 4.0,
+      "max_duration_moderate": 5.0
+    }
+  },
+  "regime": "stagflation",
+  "regime_rationale": "PCE à 3.84% bien au-dessus du target avec Fed en pause (delta 0 sur 6m) et 10Y à 4.85% signalent une inflation persistante malgré un ralentissement sous-jacent. Le Brent élevé ($88, avg 5j $93), le VIX à 22 en baisse, et des spreads HY à 368bps en tightening créent un mix stagflationniste modéré — pas de crise mais pas de goldilocks non plus.",
+  "market_interpretation": {
+    "geopolitical_risk": "Brent élevé ($88-93) sans choc aigu suggère des tensions géopolitiques persistantes (Moyen-Orient/OPEC+) plutôt qu'un événement ponctuel, maintenant une prime de risque structurelle sur l'énergie.",
+    "fed_stance": "hawkish_hold",
+    "prob_hike_next_fomc_pct": 15,
+    "sentiment_estimate": "fear",
+    "dollar_assessment": "neutral"
+  },
+  "bond_strategy_full": {
+    "regime_summary": "TIPS courts privilégiés pour capturer l'écart PCE 3.84% vs breakeven 2.16%, treasuries courts comme ancrage, avoid HY et EM bonds en stagflation.",
+    "prefer_tips": true,
+    "prefer_treasury": true,
+    "avoid_hy": true,
+    "avoid_securitized": false,
+    "avoid_em_bonds": true,
+    "max_duration_stable": 4.0,
+    "max_duration_moderate": 5.0
+  },
+  "warnings": [
+    "S&P +6.5% intraday est un signal de bear market rally — historiquement 8 des 10 plus gros jours haussiers surviennent en bear market, pas en bull market",
+    "PCE 3.84% vs CPI 2.4% = divergence inhabituelle — la Fed regarde le PCE, le marché price le CPI; risque de repricing hawkish si le marché réalise l'écart",
+    "0% bonds dans les 3 portefeuilles est une position extrême qui doit être corrigée urgemment — même le profil Agressif devrait avoir 5-10% en TIPS courts",
+    "Gold à -22% de l'ATH pourrait signaler soit un point d'entrée soit une cassure structurelle — surveiller le support $3500",
+    "Courbe 2s10s à +24bps après inversion = bear steepening classique pré-récession, la récession n'est pas encore arrivée mais le signal est actif",
+    "Dollar DTWEXBGS à 123.6 (zone neutre-haute) — si le dollar casse 125, les EM et commodities souffriront davantage",
+    "Concentration sectorielle RADAR faible = rotation possible imminente, ne pas surpondérer un seul thème"
+  ]
+}
