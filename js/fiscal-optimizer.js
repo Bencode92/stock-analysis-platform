@@ -247,6 +247,41 @@ function buildBaremeHTML(revenuImposable, nbParts, plafondDispo, ANNEE) {
     return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">\uD83E\uDE9C Bar\u00E8me progressif : o\u00F9 vous vous situez</h3><p class="text-xs text-slate-500 mb-3">Revenu net imposable ' + formatMontant(revenuImposable) + ' \u20AC' + (parts > 1 ? ' (' + parts + ' parts, bornes multipli\u00E9es)' : '') + '. Chaque tranche n\'est tax\u00E9e qu\'\u00E0 son propre taux.</p><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200"><thead><tr class="text-[11px] text-slate-400"><th class="text-left pr-2">Taux</th><th class="text-left px-2">Tranche</th><th class="text-right px-2">Votre revenu dedans</th><th class="text-right pl-2">Imp\u00F4t</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + sortie + '<p class="text-[11px] text-slate-500 mt-2">Bar\u00E8me de l\'imp\u00F4t ' + ANNEE + ' (revenus ' + (ANNEE - 1) + '). Celui des revenus ' + ANNEE + ' sera fix\u00E9 par la loi de finances ' + (ANNEE + 1) + ' (bornes en g\u00E9n\u00E9ral relev\u00E9es d\'environ 1 \u00E0 2 %) : le montant r\u00E9el \u00E0 verser sera un peu plus faible.</p></div>';
 }
 
+// Reste à payer (impôt − déjà prélevé) selon le versement PER supplémentaire
+function calculerResteAPayer(ctx, versement) {
+    const v = Math.max(0, Math.min(versement, ctx.plafond));
+    const sc = runScenarioPER({ revenuBrut: ctx.brut, statut: ctx.statut, nbParts: ctx.nbParts, plafondsReportables: ctx.plafondsReportables, perVersement: v });
+    return { verse: v, impot: sc.impotAvecPER, reste: sc.impotAvecPER - ctx.pas, eco: ctx.impot0 - sc.impotAvecPER, tmi: sc.tmiApres, plafonne: versement > ctx.plafond };
+}
+
+function buildResteAPayerHTML(ctx, versementSortieTMI) {
+    const pts = new Set([0, ctx.plafond]);
+    if (versementSortieTMI > 0 && versementSortieTMI < ctx.plafond) pts.add(versementSortieTMI);
+    for (let x = 1000; x < ctx.plafond; x += 1000) pts.add(x);
+    const f = r => (r.reste > 0 ? '<span class="text-amber-300">' + formatMontant(r.reste) + ' \u20AC \u00E0 payer</span>' : '<span class="text-emerald-400">' + formatMontant(-r.reste) + ' \u20AC rembours\u00E9s</span>');
+    const rows = [...pts].sort((a, b) => a - b).map(v => {
+        const r = calculerResteAPayer(ctx, v);
+        const tag = v === 0 ? 'sans versement' : v === ctx.plafond ? 'plafond complet' : v === versementSortieTMI ? 'sortie de la tranche' : '';
+        return '<tr class="border-t border-slate-700/60' + (tag && v ? ' bg-emerald-900/10' : '') + '"><td class="py-1.5 pr-2">' + formatMontant(v) + ' \u20AC' + (tag ? ' <span class="text-[10px] text-slate-500">' + tag + '</span>' : '') + '</td><td class="py-1.5 px-2 text-right">' + formatMontant(r.impot) + ' \u20AC</td><td class="py-1.5 px-2 text-right text-emerald-400">' + (r.eco ? '\u2212' + formatMontant(r.eco) + ' \u20AC' : '\u2014') + '</td><td class="py-1.5 pl-2 text-right font-semibold">' + f(r) + '</td></tr>';
+    }).join('');
+    return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">\uD83D\uDCB6 Reste \u00E0 payer selon votre versement PER</h3><p class="text-xs text-slate-500 mb-3">D\u00E9j\u00E0 pr\u00E9lev\u00E9 \u00E0 la source : ' + formatMontant(ctx.pas) + ' \u20AC \u2022 plafond d\u00E9ductible restant : ' + formatMontant(ctx.plafond) + ' \u20AC</p>'
+        + '<div class="flex flex-wrap items-center gap-2 mb-3 text-sm"><label for="per-test-versement" class="text-slate-300">Tester un versement :</label><input id="per-test-versement" type="number" min="0" step="100" placeholder="Ex : 3000" class="w-32 rounded bg-slate-800/70 border border-slate-600 px-2 py-1 text-white" oninput="majTestVersementPER(this.value)"><span id="per-test-resultat" class="text-slate-300"></span></div>'
+        + '<div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200"><thead><tr class="text-[11px] text-slate-400"><th class="text-left pr-2">Versement en plus</th><th class="text-right px-2">Imp\u00F4t de l\'ann\u00E9e</th><th class="text-right px-2">\u00C9conomie</th><th class="text-right pl-2">Solde \u00E0 l\'\u00E9t\u00E9 prochain</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        + '<p class="text-[11px] text-slate-500 mt-2">Au-del\u00E0 du plafond, un versement n\'est plus d\u00E9ductible : il ne r\u00E9duit plus l\'imp\u00F4t.</p></div>';
+}
+
+function majTestVersementPER(val) {
+    const ctx = window._perResteCtx, out = document.getElementById('per-test-resultat');
+    if (!ctx || !out) return;
+    const v = num(val);
+    if (!v) { out.innerHTML = ''; return; }
+    const r = calculerResteAPayer(ctx, v);
+    out.innerHTML = '\u2192 imp\u00F4t <strong class="text-white">' + formatMontant(r.impot) + ' \u20AC</strong>, \u00E9conomie <strong class="text-emerald-400">' + formatMontant(r.eco) + ' \u20AC</strong>, '
+        + (r.reste > 0 ? 'reste \u00E0 payer <strong class="text-amber-300">' + formatMontant(r.reste) + ' \u20AC</strong>' : 'remboursement <strong class="text-emerald-400">' + formatMontant(-r.reste) + ' \u20AC</strong>')
+        + (r.plafonne ? ' <span class="text-amber-400">(seuls ' + formatMontant(ctx.plafond) + ' \u20AC d\u00E9ductibles)</span>' : '');
+}
+window.majTestVersementPER = majTestVersementPER;
+
 function buildEcartPASHTML(impot, pas, avecPERdeja) {
     const ecart = impot - pas;
     const aPayer = ecart > 0;
@@ -449,7 +484,11 @@ function afficherSynthesePER() {
     html += buildBreakdownHTML(brut, tauxCharges, revenuProNet, abattement, revenuImposable, isTNS, statutLabel, nbParts, tmiAvant, impotAvant, revenuMode);
     const pasCumul = parseFloat((document.getElementById('pas-cumul-simple')?.value || '').replace(/\s/g, '').replace(',', '.')) || 0;
     html += buildBaremeHTML(revenuImposable, nbParts, totalDisponible, ANNEE);
-    if (pasCumul > 0) html += buildEcartPASHTML(impotAvant, pasCumul, plafondsReportables.dejaVerse > 0);
+    if (pasCumul > 0) {
+        html += buildEcartPASHTML(impotAvant, pasCumul, plafondsReportables.dejaVerse > 0);
+        window._perResteCtx = { brut, statut, nbParts, plafondsReportables, pas: pasCumul, plafond: totalDisponible, impot0: impotAvant };
+        html += buildResteAPayerHTML(window._perResteCtx, versementOptimal > 0 && optimisation.peutChangerTranche ? versementOptimal : 0);
+    }
     html += buildPlafondHTML(plafondN, plafondTheorique, revenuImposable, plafondsReportables, totalDisponible, totalReports, isTNS, constantes, plInfo);
     html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">\uD83D\uDCC8 Comparatif des sc\u00E9narios</h3><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200 border-collapse"><thead><tr class="bg-slate-800/80 text-slate-300"><th class="px-3 py-3 text-left font-semibold rounded-tl-lg">Sc\u00E9nario</th><th class="px-3 py-3 text-right font-semibold">Versement</th><th class="px-3 py-3 text-right font-semibold">Imp\u00F4t</th><th class="px-3 py-3 text-right font-semibold">\u00C9conomie</th><th class="px-3 py-3 text-right font-semibold rounded-tr-lg">TMI</th></tr></thead><tbody>';
     html += '<tr class="border-t border-slate-700"><td class="px-3 py-3 text-slate-400">Sans PER</td><td class="px-3 py-3 text-right text-slate-400">0 \u20AC</td><td class="px-3 py-3 text-right">' + formatMontant(impotAvant) + ' \u20AC</td><td class="px-3 py-3 text-right text-slate-400">\u2014</td><td class="px-3 py-3 text-right">' + formatPct(tmiAvant) + '</td></tr>';
