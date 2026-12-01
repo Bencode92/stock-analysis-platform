@@ -223,6 +223,30 @@ const PatrimoineSimulator = (function() {
 function formatMontant(n) { return Math.round(n).toLocaleString('fr-FR'); }
 function formatPct(n) { return Math.round(n) + ' %'; }
 
+// Barème progressif : revenu dans chaque tranche, impôt par tranche, versement pour sortir de la TMI
+function buildBaremeHTML(revenuImposable, nbParts, plafondDispo, ANNEE) {
+    const T = PatrimoineSimulator.getTranchesImpot();
+    const parts = nbParts || 1, rpp = revenuImposable / parts;
+    let rows = '', tmiIdx = 0;
+    T.forEach((t, i) => {
+        const dans = Math.max(0, Math.min(rpp, t.max) - t.min) * parts;
+        const imp = dans * t.taux;
+        const actif = rpp > t.min;
+        if (actif) tmiIdx = i;
+        const borne = t.max === Infinity ? 'au-del\u00E0 de ' + formatMontant(t.min * parts) + ' \u20AC' : formatMontant(t.min * parts) + ' \u2192 ' + formatMontant(t.max * parts) + ' \u20AC';
+        rows += '<tr class="border-t border-slate-700/60 ' + (actif ? '' : 'opacity-40') + '" data-idx="' + i + '"><td class="py-2 pr-2 font-bold">' + Math.round(t.taux * 100) + ' %</td><td class="py-2 px-2 text-slate-300">' + borne + '</td><td class="py-2 px-2 text-right">' + (dans ? formatMontant(dans) + ' \u20AC' : '\u2014') + '</td><td class="py-2 pl-2 text-right">' + (imp ? formatMontant(imp) + ' \u20AC' : '\u2014') + '</td></tr>';
+    });
+    rows = rows.replace('data-idx="' + tmiIdx + '"', 'data-idx="' + tmiIdx + '" style="background:rgba(251,146,60,.12)"');
+    let sortie = '';
+    if (tmiIdx >= 2) {
+        const t = T[tmiIdx], tauxBas = Math.round(T[tmiIdx - 1].taux * 100);
+        const aVerser = Math.ceil((rpp - t.min) * parts);
+        const ok = aVerser <= plafondDispo;
+        sortie = '<div class="mt-3 rounded-lg px-4 py-3 ' + (ok ? 'bg-emerald-900/20 border border-emerald-700/40' : 'bg-amber-900/20 border border-amber-700/40') + '"><p class="text-sm font-bold ' + (ok ? 'text-emerald-300' : 'text-amber-300') + '">Pour ne plus payer de ' + Math.round(t.taux * 100) + ' % : versez ' + formatMontant(aVerser) + ' \u20AC sur le PER</p><p class="text-xs text-slate-300 mt-1">C\'est la part de votre revenu au-dessus de ' + formatMontant(t.min * parts) + ' \u20AC. \u00C9conomie : ' + formatMontant(aVerser * t.taux) + ' \u20AC (' + Math.round(t.taux * 100) + ' % de chaque euro). Au-del\u00E0, chaque euro vers\u00E9 n\'\u00E9conomise plus que ' + tauxBas + ' %.' + (ok ? ' Tient dans votre plafond restant (' + formatMontant(plafondDispo) + ' \u20AC).' : ' \u26A0 D\u00E9passe votre plafond restant (' + formatMontant(plafondDispo) + ' \u20AC).') + '</p></div>';
+    }
+    return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">\uD83E\uDE9C Bar\u00E8me progressif : o\u00F9 vous vous situez</h3><p class="text-xs text-slate-500 mb-3">Revenu net imposable ' + formatMontant(revenuImposable) + ' \u20AC' + (parts > 1 ? ' (' + parts + ' parts, bornes multipli\u00E9es)' : '') + '. Chaque tranche n\'est tax\u00E9e qu\'\u00E0 son propre taux.</p><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200"><thead><tr class="text-[11px] text-slate-400"><th class="text-left pr-2">Taux</th><th class="text-left px-2">Tranche</th><th class="text-right px-2">Votre revenu dedans</th><th class="text-right pl-2">Imp\u00F4t</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + sortie + '<p class="text-[11px] text-slate-500 mt-2">Bar\u00E8me de l\'imp\u00F4t ' + ANNEE + ' (revenus ' + (ANNEE - 1) + '). Celui des revenus ' + ANNEE + ' sera fix\u00E9 par la loi de finances ' + (ANNEE + 1) + ' (bornes en g\u00E9n\u00E9ral relev\u00E9es d\'environ 1 \u00E0 2 %) : le montant r\u00E9el \u00E0 verser sera un peu plus faible.</p></div>';
+}
+
 function buildEcartPASHTML(impot, pas, avecPERdeja) {
     const ecart = impot - pas;
     const aPayer = ecart > 0;
@@ -357,6 +381,7 @@ function afficherSynthesePER() {
     const resultatElement = document.getElementById('resultat-synthese');
     const alerteN3 = document.getElementById('alerte-n3');
     if (!brutInput || !resultatElement) return;
+    if (document.querySelector('input[name="revenu-mode"]:checked')?.value === 'fiche' && moisPER.some(m => num(m.ni) > 0)) totauxMoisPER();
     const montantSaisi = parseFloat(brutInput.value.replace(/\s/g, '').replace(',', '.'));
     if (!montantSaisi || montantSaisi <= 0) { resultatElement.innerHTML = '<div class="bg-red-900/30 border border-red-700 rounded-xl p-4 text-sm text-red-200"><p><strong>Erreur :</strong> saisir un revenu valide.</p></div>'; return; }
 
@@ -423,6 +448,7 @@ function afficherSynthesePER() {
     html += '<div class="bg-gradient-to-br from-emerald-900/30 to-slate-900/60 border border-emerald-700/40 rounded-2xl p-6 md:p-8 text-center"><p class="text-sm text-slate-400 mb-1">Votre \u00E9conomie d\'imp\u00F4t maximale</p><p class="text-5xl md:text-6xl font-black text-emerald-400 tracking-tight">' + formatMontant(economieMax) + ' \u20AC</p><p class="text-sm text-slate-400 mt-2">en versant <strong class="text-white">' + formatMontant(versementMax) + ' \u20AC</strong> sur votre PER</p>' + (canDropTMI ? '<p class="text-sm text-emerald-300 mt-1">TMI : <strong class="text-orange-400">' + tmiAvant + '%</strong> \u2192 <strong class="text-emerald-400">' + tmiApresMax + '%</strong></p>' : '') + '</div>';
     html += buildBreakdownHTML(brut, tauxCharges, revenuProNet, abattement, revenuImposable, isTNS, statutLabel, nbParts, tmiAvant, impotAvant, revenuMode);
     const pasCumul = parseFloat((document.getElementById('pas-cumul-simple')?.value || '').replace(/\s/g, '').replace(',', '.')) || 0;
+    html += buildBaremeHTML(revenuImposable, nbParts, totalDisponible, ANNEE);
     if (pasCumul > 0) html += buildEcartPASHTML(impotAvant, pasCumul, plafondsReportables.dejaVerse > 0);
     html += buildPlafondHTML(plafondN, plafondTheorique, revenuImposable, plafondsReportables, totalDisponible, totalReports, isTNS, constantes, plInfo);
     html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">\uD83D\uDCC8 Comparatif des sc\u00E9narios</h3><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200 border-collapse"><thead><tr class="bg-slate-800/80 text-slate-300"><th class="px-3 py-3 text-left font-semibold rounded-tl-lg">Sc\u00E9nario</th><th class="px-3 py-3 text-right font-semibold">Versement</th><th class="px-3 py-3 text-right font-semibold">Imp\u00F4t</th><th class="px-3 py-3 text-right font-semibold">\u00C9conomie</th><th class="px-3 py-3 text-right font-semibold rounded-tr-lg">TMI</th></tr></thead><tbody>';
