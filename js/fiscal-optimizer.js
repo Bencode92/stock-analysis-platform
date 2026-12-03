@@ -169,7 +169,7 @@ const PatrimoineSimulator = (function() {
         }
         const tc = TRANCHES_IMPOT[ti];
         const aTMI = tc.taux * 100;
-        const mtn = Math.max(0, rpp - tc.min) * parts;
+        const mtn = Math.ceil(Math.max(0, rpp - tc.min) * parts);
         const vo = Math.min(mtn, td);
         const { utilisation:u, perDeductible:pd, plafondsRestants:pr } = allouerVersementPER(vo, ppa);
         const nri = revenuImposable - pd;
@@ -253,7 +253,7 @@ function buildBaremeHTML(revenuImposable, nbParts, plafondDispo, ANNEE) {
     let sortie = '';
     if (tmiIdx >= 2) {
         const t = T[tmiIdx], tauxBas = Math.round(T[tmiIdx - 1].taux * 100);
-        const aVerser = Math.round((rpp - t.min) * parts);
+        const aVerser = Math.ceil((rpp - t.min) * parts);
         const ok = aVerser <= plafondDispo;
         sortie = '<div class="mt-3 rounded-lg px-4 py-3 ' + (ok ? 'bg-emerald-900/20 border border-emerald-700/40' : 'bg-amber-900/20 border border-amber-700/40') + '"><p class="text-sm font-bold ' + (ok ? 'text-emerald-300' : 'text-amber-300') + '">Pour ne plus payer de ' + Math.round(t.taux * 100) + ' % : versez ' + formatMontant(aVerser) + ' \u20AC sur le PER</p><p class="text-xs text-slate-300 mt-1">C\'est la part de votre revenu au-dessus de ' + formatMontant(t.min * parts) + ' \u20AC. \u00C9conomie : ' + formatMontant(aVerser * t.taux) + ' \u20AC (' + Math.round(t.taux * 100) + ' % de chaque euro). Au-del\u00E0, chaque euro vers\u00E9 n\'\u00E9conomise plus que ' + tauxBas + ' %.' + (ok ? ' Tient dans votre plafond restant (' + formatMontant(plafondDispo) + ' \u20AC).' : ' \u26A0 D\u00E9passe votre plafond restant (' + formatMontant(plafondDispo) + ' \u20AC).') + '</p></div>';
     }
@@ -294,6 +294,22 @@ function majTestVersementPER(val) {
         + (r.plafonne ? ' <span class="text-amber-400">(seuls ' + formatMontant(ctx.plafond) + ' \u20AC d\u00E9ductibles)</span>' : '');
 }
 window.majTestVersementPER = majTestVersementPER;
+
+function majMonVersementPER(val) {
+    const ctx = window._perResteCtx;
+    const set = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; };
+    if (!ctx) return;
+    const v = num(val);
+    if (!v) { ['mv-impot','mv-eco','mv-tmi'].forEach(id => set(id, '\u2014')); set('mv-reste', ctx.pas > 0 ? 'Saisissez un montant' : ''); return; }
+    const r = calculerResteAPayer(ctx, v);
+    set('mv-impot', formatMontant(r.impot) + ' \u20AC');
+    set('mv-eco', formatMontant(r.eco) + ' \u20AC');
+    set('mv-tmi', formatPct(r.tmi));
+    const reste = ctx.pas > 0 ? (r.reste > 0 ? '<span class="text-amber-300 font-semibold">Reste \u00E0 payer : ' + formatMontant(r.reste) + ' \u20AC</span>' : '<span class="text-emerald-400 font-semibold">Remboursement : ' + formatMontant(-r.reste) + ' \u20AC</span>') : '';
+    set('mv-reste', reste + (r.plafonne ? ' <span class="text-amber-400">\u2022 seuls ' + formatMontant(ctx.plafond) + ' \u20AC d\u00E9ductibles</span>' : ''));
+    const t = document.getElementById('per-test-versement'); if (t && t.value !== String(val)) { t.value = val; majTestVersementPER(val); }
+}
+window.majMonVersementPER = majMonVersementPER;
 
 function buildEcartPASHTML(impot, pas, avecPERdeja) {
     const ecart = impot - pas;
@@ -351,7 +367,8 @@ function buildPlafondHTML(plafondN, plafondTheorique, revenuImposable, plafondsR
     return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">\uD83D\uDCD0 Combien pouvez-vous verser sur le PER ?</h3><div class="space-y-3">' + regle + rep + '</div></div>';
 }
 
-function buildPlanVersementHTML(repMax, plRep, plN, tmiAvant, vMax, ecoMax, ANNEE) {
+function buildPlanVersementHTML(repMax, plRep, plN, tmiAvant, vMax, ecoMax, ANNEE, revenuImposable, nbParts) {
+    let cumul = 0;
     const steps = [];
     if (repMax.n > 0) steps.push({label:'Ann\u00E9e '+ANNEE,amount:repMax.n,current:true,note:'plafond en cours'});
     if (repMax.n3 > 0) steps.push({label:'N-3',amount:repMax.n3,urgent:true,note:'p\u00E9rime fin '+ANNEE+' !'});
@@ -364,7 +381,9 @@ function buildPlanVersementHTML(repMax, plRep, plN, tmiAvant, vMax, ecoMax, ANNE
         const numBg = s.urgent ? 'bg-amber-900/40 text-amber-400' : s.current ? 'bg-emerald-900/40 text-emerald-400' : 'bg-slate-700/50 text-slate-400';
         const amtColor = s.urgent ? 'text-amber-300' : s.current ? 'text-emerald-300' : 'text-white';
         const noteBg = s.urgent ? 'bg-amber-900/30 text-amber-400 font-bold' : s.current ? 'bg-emerald-900/30 text-emerald-400' : 'bg-slate-700/50 text-slate-400';
-        const eco = Math.round(s.amount * tmiAvant / 100);
+        let eco;
+        if (revenuImposable) { const av = PatrimoineSimulator.calculerImpot(revenuImposable - cumul, nbParts); cumul += s.amount; eco = av - PatrimoineSimulator.calculerImpot(revenuImposable - cumul, nbParts); }
+        else eco = Math.round(s.amount * tmiAvant / 100);
         rows += '<div class="flex items-center gap-3 rounded-lg px-4 py-3 ' + bg + '"><span class="text-xs font-bold rounded-full w-7 h-7 flex items-center justify-center ' + numBg + '">' + (i+1) + '</span><div class="flex-1"><div class="flex items-center gap-2"><span class="text-sm font-semibold text-white">' + s.label + '</span>' + (s.note ? '<span class="text-[10px] px-1.5 py-0.5 rounded ' + noteBg + '">' + s.note + '</span>' : '') + '</div>' + (s.urgent ? '<p class="text-[11px] text-amber-300/80 mt-0.5">Perdu apr\u00E8s le 31 d\u00E9cembre s\'il n\'est pas consomm\u00E9</p>' : '') + '</div><div class="text-right"><p class="text-sm font-bold ' + amtColor + '">' + formatMontant(s.amount) + ' \u20AC</p><p class="text-[10px] text-slate-500">\u00E9co. ~' + formatMontant(eco) + ' \u20AC</p></div></div>';
     });
     return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">\uD83D\uDCCB Votre plan de versement</h3><p class="text-xs text-slate-500 mb-4">Ordre d\'imputation : plafond de l\'ann\u00E9e, puis reliquats du plus ancien au plus r\u00E9cent</p><div class="space-y-2">' + rows + '</div><div class="mt-3 pt-3 border-t border-slate-700/50 flex justify-between items-center"><span class="text-sm text-slate-400">Total</span><span class="text-lg font-black text-emerald-400">' + formatMontant(vMax) + ' \u20AC \u2192 \u00E9co. ' + formatMontant(ecoMax) + ' \u20AC</span></div></div>';
@@ -504,17 +523,19 @@ function afficherSynthesePER() {
     html += buildBreakdownHTML(brut, tauxCharges, revenuProNet, abattement, revenuImposable, isTNS, statutLabel, nbParts, tmiAvant, impotAvant, revenuMode);
     const pasCumul = parseFloat((document.getElementById('pas-cumul-simple')?.value || '').replace(/\s/g, '').replace(',', '.')) || 0;
     html += buildBaremeHTML(revenuImposable, nbParts, totalDisponible, ANNEE);
+    window._perResteCtx = { brut, statut, nbParts, plafondsReportables, pas: pasCumul, plafond: totalDisponible, impot0: impotAvant };
     if (pasCumul > 0) {
         html += buildEcartPASHTML(impotAvant, pasCumul, plafondsReportables.dejaVerse > 0);
-        window._perResteCtx = { brut, statut, nbParts, plafondsReportables, pas: pasCumul, plafond: totalDisponible, impot0: impotAvant };
         html += buildResteAPayerHTML(window._perResteCtx, versementOptimal > 0 && optimisation.peutChangerTranche ? versementOptimal : 0);
     }
     html += buildPlafondHTML(plafondN, plafondTheorique, revenuImposable, plafondsReportables, totalDisponible, totalReports, isTNS, constantes, plInfo);
     html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">\uD83D\uDCC8 Comparatif des sc\u00E9narios</h3><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200 border-collapse"><thead><tr class="bg-slate-800/80 text-slate-300"><th class="px-3 py-3 text-left font-semibold rounded-tl-lg">Sc\u00E9nario</th><th class="px-3 py-3 text-right font-semibold">Versement</th><th class="px-3 py-3 text-right font-semibold">Imp\u00F4t</th><th class="px-3 py-3 text-right font-semibold">\u00C9conomie</th><th class="px-3 py-3 text-right font-semibold rounded-tr-lg">TMI</th></tr></thead><tbody>';
     html += '<tr class="border-t border-slate-700"><td class="px-3 py-3 text-slate-400">Sans PER</td><td class="px-3 py-3 text-right text-slate-400">0 \u20AC</td><td class="px-3 py-3 text-right">' + formatMontant(impotAvant) + ' \u20AC</td><td class="px-3 py-3 text-right text-slate-400">\u2014</td><td class="px-3 py-3 text-right">' + formatPct(tmiAvant) + '</td></tr>';
     if (versementOptimal > 0) html += '<tr class="border-t border-slate-700 ' + (hasOptimal ? 'bg-purple-900/20' : '') + '"><td class="px-3 py-3"><span class="' + (hasOptimal ? 'text-purple-300 font-medium' : 'text-slate-300') + '">' + (hasOptimal ? '\u2605 ' : '') + 'Optimal</span><div class="text-xs text-slate-500 mt-0.5">' + (hasOptimal ? tmiAvant+'% \u2192 '+tmiApresOptimal+'%' : 'Plafond insuffisant') + '</div></td><td class="px-3 py-3 text-right">' + formatMontant(versementOptimal) + ' \u20AC</td><td class="px-3 py-3 text-right">' + formatMontant(impotOptimal) + ' \u20AC</td><td class="px-3 py-3 text-right text-emerald-400 font-medium">' + formatMontant(economieOptimal) + ' \u20AC</td><td class="px-3 py-3 text-right">' + formatPct(tmiApresOptimal) + '</td></tr>';
-    html += '<tr class="border-t border-slate-700 bg-emerald-900/10"><td class="px-3 py-3"><span class="text-emerald-300 font-semibold">\u2B06 Maximum</span><div class="text-xs text-slate-500 mt-0.5">Tout le plafond</div></td><td class="px-3 py-3 text-right text-emerald-300 font-semibold">' + formatMontant(versementMax) + ' \u20AC</td><td class="px-3 py-3 text-right">' + formatMontant(impotMax) + ' \u20AC</td><td class="px-3 py-3 text-right text-emerald-400 font-black text-base">' + formatMontant(economieMax) + ' \u20AC</td><td class="px-3 py-3 text-right">' + formatPct(tmiApresMax) + '</td></tr></tbody></table></div></div>';
-    html += buildPlanVersementHTML(repartitionMax, plafondsReportables, plafondN, tmiAvant, versementMax, economieMax, ANNEE);
+    html += '<tr class="border-t border-slate-700 bg-emerald-900/10"><td class="px-3 py-3"><span class="text-emerald-300 font-semibold">\u2B06 Maximum</span><div class="text-xs text-slate-500 mt-0.5">Tout le plafond</div></td><td class="px-3 py-3 text-right text-emerald-300 font-semibold">' + formatMontant(versementMax) + ' \u20AC</td><td class="px-3 py-3 text-right">' + formatMontant(impotMax) + ' \u20AC</td><td class="px-3 py-3 text-right text-emerald-400 font-black text-base">' + formatMontant(economieMax) + ' \u20AC</td><td class="px-3 py-3 text-right">' + formatPct(tmiApresMax) + '</td></tr>'
+        + '<tr class="border-t-2 border-sky-700/60 bg-sky-900/15"><td class="px-3 py-3"><span class="text-sky-300 font-semibold">\u270F\uFE0F Mon versement</span><div class="text-xs text-slate-500 mt-0.5" id="mv-reste">' + (pasCumul > 0 ? 'Saisissez un montant' : 'Renseignez le pr\u00E9l\u00E8vement \u00E0 la source pour voir le reste \u00E0 payer') + '</div></td><td class="px-3 py-3 text-right"><input id="per-mon-versement" type="number" min="0" step="100" placeholder="Ex : 3000" class="w-28 text-right rounded bg-slate-800/70 border border-sky-700/60 px-2 py-1 text-white" oninput="majMonVersementPER(this.value)"></td><td class="px-3 py-3 text-right" id="mv-impot">\u2014</td><td class="px-3 py-3 text-right text-emerald-400 font-bold" id="mv-eco">\u2014</td><td class="px-3 py-3 text-right" id="mv-tmi">\u2014</td></tr>'
+        + '</tbody></table></div></div>';
+    html += buildPlanVersementHTML(repartitionMax, plafondsReportables, plafondN, tmiAvant, versementMax, economieMax, ANNEE, revenuImposable, nbParts);
     if (plafondsReportables.n3 > 0) { const eN3=Math.round(plafondsReportables.n3*tmiAvant/100); html += '<div class="bg-amber-900/20 border border-amber-600/40 rounded-xl p-4"><div class="flex items-start gap-3"><span class="text-amber-400 text-xl mt-0.5">\uD83D\uDEA8</span><div><p class="text-sm font-bold text-amber-300">N-3 : ' + formatMontant(plafondsReportables.n3) + ' \u20AC perdus au 31 d\u00E9cembre ' + ANNEE + '</p><p class="text-xs text-slate-300 mt-1">Pour les utiliser, versez au moins <strong class="text-white">' + formatMontant(plafondN + plafondsReportables.n3) + ' \u20AC</strong> (plafond de l\'ann\u00E9e d\'abord). Cette tranche N-3 = <strong class="text-emerald-400">' + formatMontant(eN3) + ' \u20AC</strong> d\'\u00E9conomie.</p></div></div></div>'; }
     if (hasOptimal) html += '<div class="bg-purple-900/20 border border-purple-700/40 rounded-xl p-4"><div class="flex items-start gap-3"><span class="text-purple-400 text-xl mt-0.5">\u2605</span><div><p class="text-sm font-bold text-purple-300">' + formatMontant(versementOptimal) + ' \u20AC suffisent pour passer de ' + tmiAvant + '% \u00E0 ' + tmiApresOptimal + '%</p><p class="text-xs text-slate-300 mt-1">\u00C9conomie : <strong class="text-emerald-400">' + formatMontant(economieOptimal) + ' \u20AC</strong>. Au-del\u00E0, chaque euro est d\u00E9ductible \u00E0 ' + tmiApresOptimal + '%.</p></div></div></div>';
     html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-3 flex items-center gap-2"><span class="text-orange-400">\u2696\uFE0F</span> Fiscalit\u00E9 \u00E0 la sortie <span class="text-xs font-normal text-slate-500">(estimation ' + horizonRetraite + ' ans)</span></h3><div class="grid md:grid-cols-2 gap-4 text-sm mb-3"><div class="bg-emerald-900/15 rounded-lg p-3 text-center"><p class="text-xs text-slate-400 mb-1">\u00C9conomie aujourd\'hui</p><p class="text-xl font-bold text-emerald-400">+' + formatMontant(economieMax) + ' \u20AC</p></div><div class="bg-orange-900/15 rounded-lg p-3 text-center"><p class="text-xs text-slate-400 mb-1">Imp\u00F4t \u00E0 la sortie</p><p class="text-xl font-bold text-orange-400">\u2212' + formatMontant(fiscSortie.totalFiscaliteSortie) + ' \u20AC</p></div></div><div class="p-3 rounded-lg text-xs ' + (tmiApresMax >= 30 ? 'bg-orange-900/10 border border-orange-800/30 text-orange-200' : 'bg-emerald-900/10 border border-emerald-800/30 text-emerald-200') + '">' + fiscSortie.avertissement + '</div><div class="mt-3 bg-slate-800/40 rounded-lg p-3 text-xs text-slate-400 leading-relaxed"><strong class="text-slate-300">Comment \u00E7a marche :</strong> le capital vers\u00E9 (d\u00E9duit \u00E0 l\'entr\u00E9e) est r\u00E9impos\u00E9 au bar\u00E8me IR. Les plus-values sont tax\u00E9es au PFU (30%). Si votre TMI baisse \u00E0 la retraite, vous gagnez la diff\u00E9rence.</div></div>';
