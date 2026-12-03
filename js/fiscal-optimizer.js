@@ -23,17 +23,30 @@ const PatrimoineSimulator = (function() {
         };
     }
 
-    const TRANCHES_IMPOT = [
-        { min: 0, max: 11600, taux: 0 },
-        { min: 11600, max: 29579, taux: 0.11 },
-        { min: 29579, max: 84577, taux: 0.30 },
-        { min: 84577, max: 181917, taux: 0.41 },
-        { min: 181917, max: Infinity, taux: 0.45 }
-    ];
-
-    const PLAFOND_QF_DEMI_PART = 1759;
-    const TAUX_CSG_DEDUCTIBLE = 0.068;
+    // Barèmes IR. rev2025 = loi de finances 2026 (en vigueur).
+    // rev2026 = PROJET de loi de finances 2027, art. 2 : indexation +2,1 % (non voté au 03/12/2026).
+    const BAREMES = {
+        rev2025: { label: 'revenus 2025 (loi de finances 2026, en vigueur)', projet: false,
+            tranches: [11600, 29579, 84577, 181917], qf: 1759, abat: { plafond: 14171, plancher: 495 } },
+        rev2026: { label: 'revenus 2026 (projet de loi de finances 2027, +2,1 %, non vot\u00E9)', projet: true,
+            tranches: [11844, 30200, 86353, 185737], qf: 1796, abat: { plafond: 14469, plancher: 505 } }
+    };
+    const TAUX_TRANCHES = [0, 0.11, 0.30, 0.41, 0.45];
+    let BAREME_ACTIF = 'rev2025';
+    let TRANCHES_IMPOT, PLAFOND_QF_DEMI_PART;
     const ABATTEMENT_FRAIS_PRO = { taux: 0.10, plafond: 14171, plancher: 495 };
+    function setBareme(cle) {
+        const b = BAREMES[cle] || BAREMES.rev2025;
+        BAREME_ACTIF = BAREMES[cle] ? cle : 'rev2025';
+        const bornes = [0, ...b.tranches, Infinity];
+        TRANCHES_IMPOT = TAUX_TRANCHES.map((taux, i) => ({ min: bornes[i], max: bornes[i + 1], taux }));
+        PLAFOND_QF_DEMI_PART = b.qf;
+        ABATTEMENT_FRAIS_PRO.plafond = b.abat.plafond;
+        ABATTEMENT_FRAIS_PRO.plancher = b.abat.plancher;
+    }
+    function getBareme() { return { cle: BAREME_ACTIF, ...BAREMES[BAREME_ACTIF] }; }
+    setBareme('rev2025');
+    const TAUX_CSG_DEDUCTIBLE = 0.068;
 
     const CHARGES_PAR_TYPE = {
         salarie: 0.22, cadre: 0.25, fonctionnaire: 0.17, independant: 0.45, dividendes: 0.186, // LFSS 2026
@@ -211,7 +224,7 @@ const PatrimoineSimulator = (function() {
         calculerImpot, calculerPlafondsPER, allouerVersementPER,
         calculerVersementOptimalPourChangerTranche, calculerPlafondsAnneeProchaine,
         estimerFiscaliteSortiePER, calculerAbattementFraisPro,
-        getTauxMarginal, getTauxCharges, getConstantesPER, getTranchesImpot,
+        getTauxMarginal, getTauxCharges, getConstantesPER, getTranchesImpot, setBareme, getBareme,
         getState: () => ({...state}), setAnnee, resetState,
         sauvegarderResultats, chargerResultats, exporterDataGraphique
     };
@@ -240,11 +253,11 @@ function buildBaremeHTML(revenuImposable, nbParts, plafondDispo, ANNEE) {
     let sortie = '';
     if (tmiIdx >= 2) {
         const t = T[tmiIdx], tauxBas = Math.round(T[tmiIdx - 1].taux * 100);
-        const aVerser = Math.ceil((rpp - t.min) * parts);
+        const aVerser = Math.round((rpp - t.min) * parts);
         const ok = aVerser <= plafondDispo;
         sortie = '<div class="mt-3 rounded-lg px-4 py-3 ' + (ok ? 'bg-emerald-900/20 border border-emerald-700/40' : 'bg-amber-900/20 border border-amber-700/40') + '"><p class="text-sm font-bold ' + (ok ? 'text-emerald-300' : 'text-amber-300') + '">Pour ne plus payer de ' + Math.round(t.taux * 100) + ' % : versez ' + formatMontant(aVerser) + ' \u20AC sur le PER</p><p class="text-xs text-slate-300 mt-1">C\'est la part de votre revenu au-dessus de ' + formatMontant(t.min * parts) + ' \u20AC. \u00C9conomie : ' + formatMontant(aVerser * t.taux) + ' \u20AC (' + Math.round(t.taux * 100) + ' % de chaque euro). Au-del\u00E0, chaque euro vers\u00E9 n\'\u00E9conomise plus que ' + tauxBas + ' %.' + (ok ? ' Tient dans votre plafond restant (' + formatMontant(plafondDispo) + ' \u20AC).' : ' \u26A0 D\u00E9passe votre plafond restant (' + formatMontant(plafondDispo) + ' \u20AC).') + '</p></div>';
     }
-    return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">\uD83E\uDE9C Bar\u00E8me progressif : o\u00F9 vous vous situez</h3><p class="text-xs text-slate-500 mb-3">Revenu net imposable ' + formatMontant(revenuImposable) + ' \u20AC' + (parts > 1 ? ' (' + parts + ' parts, bornes multipli\u00E9es)' : '') + '. Chaque tranche n\'est tax\u00E9e qu\'\u00E0 son propre taux.</p><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200"><thead><tr class="text-[11px] text-slate-400"><th class="text-left pr-2">Taux</th><th class="text-left px-2">Tranche</th><th class="text-right px-2">Votre revenu dedans</th><th class="text-right pl-2">Imp\u00F4t</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + sortie + '<p class="text-[11px] text-slate-500 mt-2">Bar\u00E8me de l\'imp\u00F4t ' + ANNEE + ' (revenus ' + (ANNEE - 1) + '). Celui des revenus ' + ANNEE + ' sera fix\u00E9 par la loi de finances ' + (ANNEE + 1) + ' (bornes en g\u00E9n\u00E9ral relev\u00E9es d\'environ 1 \u00E0 2 %) : le montant r\u00E9el \u00E0 verser sera un peu plus faible.</p></div>';
+    return '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">\uD83E\uDE9C Bar\u00E8me progressif : o\u00F9 vous vous situez</h3><p class="text-xs text-slate-500 mb-3">Revenu net imposable ' + formatMontant(revenuImposable) + ' \u20AC' + (parts > 1 ? ' (' + parts + ' parts, bornes multipli\u00E9es)' : '') + '. Chaque tranche n\'est tax\u00E9e qu\'\u00E0 son propre taux.</p><div class="overflow-x-auto"><table class="min-w-full text-sm text-slate-200"><thead><tr class="text-[11px] text-slate-400"><th class="text-left pr-2">Taux</th><th class="text-left px-2">Tranche</th><th class="text-right px-2">Votre revenu dedans</th><th class="text-right pl-2">Imp\u00F4t</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + sortie + (function () { const b = PatrimoineSimulator.getBareme(); return '<p class="text-[11px] ' + (b.projet ? 'text-amber-300/80' : 'text-slate-500') + ' mt-2">Bar\u00E8me ' + b.label + '.' + (b.projet ? ' Les seuils d\u00E9finitifs peuvent encore bouger lors du vote.' : ' Vos revenus ' + ANNEE + ' seront tax\u00E9s au bar\u00E8me de la loi de finances ' + (ANNEE + 1) + ' (projet : +2,1 %) : choisissez-le dans \u00AB Bar\u00E8me de l\'imp\u00F4t \u00BB.') + '</p>'; })() + '</div>';
 }
 
 // Reste à payer (impôt − déjà prélevé) selon le versement PER supplémentaire
@@ -299,7 +312,7 @@ function buildBreakdownHTML(brut, tauxCharges, revenuProNet, abattement, revenuI
     h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-red-500/30 ml-2.5"></div><span class="text-xs text-red-400">\u2212 ' + chargePct + '% charges sociales (' + statutLabel + ')</span><span class="text-xs text-red-400 font-medium ml-auto">\u2212' + formatMontant(chargesAmt) + ' \u20AC</span></div>';
     h += '<div class="flex items-center justify-between bg-slate-800/50 rounded-lg px-4 py-3"><div class="flex items-center gap-3"><span class="text-xs font-bold bg-blue-900/50 text-blue-400 rounded-full w-6 h-6 flex items-center justify-center">2</span><div><p class="text-sm font-semibold text-white">' + (revenuMode === 'fiche' ? 'Net imposable fiche de paie' : 'Salaire net de charges') + '</p><p class="text-[11px] text-slate-500">' + (revenuMode === 'fiche' ? 'Cumul annuel saisi' : 'Ce que vous recevez sur votre compte') + '</p></div></div><span class="text-base font-bold text-white">' + formatMontant(revenuProNet) + ' \u20AC</span></div>';
     if (abattement > 0) {
-        h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-orange-500/30 ml-2.5"></div><span class="text-xs text-orange-400">\u2212 10% abattement frais professionnels (max 14 171 \u20AC)</span><span class="text-xs text-orange-400 font-medium ml-auto">\u2212' + formatMontant(abattement) + ' \u20AC</span></div>';
+        h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-orange-500/30 ml-2.5"></div><span class="text-xs text-orange-400">\u2212 10% abattement frais professionnels (max ' + formatMontant(PatrimoineSimulator.getConstantesPER().ABATTEMENT_FRAIS_PRO.plafond) + ' \u20AC)</span><span class="text-xs text-orange-400 font-medium ml-auto">\u2212' + formatMontant(abattement) + ' \u20AC</span></div>';
     } else if (isTNS) {
         h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-slate-600 ml-2.5"></div><span class="text-xs text-slate-400">Pas d\'abattement 10% pour les TNS (charges r\u00E9elles d\u00E9duites)</span></div>';
     }
@@ -371,8 +384,9 @@ function runScenarioPER({ revenuBrut, revenuNetImposable, statut, nbParts, plafo
             // Salarié : reverse-engineer revenuProNet pour le calcul du plafond PER
             // abattement = min(rpn × 0,10, 14 171) — barème 2026
             const rpnEstime = nib / 0.9;
-            if (rpnEstime > 141710) {
-                rpn = nib + 14171;
+            const abMax = PatrimoineSimulator.getConstantesPER().ABATTEMENT_FRAIS_PRO.plafond;
+            if (rpnEstime > abMax * 10) {
+                rpn = nib + abMax;
             } else {
                 rpn = rpnEstime;
             }
@@ -399,6 +413,10 @@ function lirePlafondsReportablesPER() {
     return { n3: v('plafond-n3-simple'), n2: v('plafond-n2-simple'), n1: v('plafond-n1-simple'), avis: v('plafond-avis-simple'), dejaVerse: v('per-deja-verse-simple') };
 }
 
+function appliquerBaremeChoisi() {
+    PatrimoineSimulator.setBareme(document.getElementById('bareme-impot')?.value || 'rev2026');
+}
+
 // Mode « fiche de paie » : le net imposable du bulletin est AVANT l'abattement 10 % (frais pro).
 // On le convertit en revenu net imposable « avis » pour réutiliser le reste du calcul.
 function netImposableAvisDepuisSaisie(montant, mode, statut) {
@@ -416,6 +434,7 @@ function afficherSynthesePER() {
     const resultatElement = document.getElementById('resultat-synthese');
     const alerteN3 = document.getElementById('alerte-n3');
     if (!brutInput || !resultatElement) return;
+    appliquerBaremeChoisi();
     if (document.querySelector('input[name="revenu-mode"]:checked')?.value === 'fiche' && moisPER.some(m => num(m.ni) > 0)) totauxMoisPER();
     const montantSaisi = parseFloat(brutInput.value.replace(/\s/g, '').replace(',', '.'));
     if (!montantSaisi || montantSaisi <= 0) { resultatElement.innerHTML = '<div class="bg-red-900/30 border border-red-700 rounded-xl p-4 text-sm text-red-200"><p><strong>Erreur :</strong> saisir un revenu valide.</p></div>'; return; }
@@ -437,7 +456,8 @@ function afficherSynthesePER() {
         } else {
             // Salarié : abattement 10% plafonné à 14 171€ (barème 2026)
             const rpnEstime = nib / 0.9;
-            rpn = rpnEstime > 141710 ? nib + 14171 : rpnEstime;
+            const abMax = PatrimoineSimulator.getConstantesPER().ABATTEMENT_FRAIS_PRO.plafond;
+            rpn = rpnEstime > abMax * 10 ? nib + abMax : rpnEstime;
         }
         brut = rpn / (1 - tc);
     } else {
@@ -598,6 +618,7 @@ function afficherCibleImpot() {
     const n1Input = document.getElementById('plafond-n1-simple');
     const resultEl = document.getElementById('resultat-cible-impot');
     if (!brutInput || !cibleInput || !resultEl) return;
+    appliquerBaremeChoisi();
 
     const montantSaisi = parseFloat(brutInput.value.replace(/\s/g, '').replace(',', '.'));
     if (!montantSaisi || montantSaisi <= 0) {
@@ -782,7 +803,7 @@ function calculerFiscalite() {
 // 💾 Sauvegarde locale de la saisie PER (localStorage, rien n'est envoyé)
 // ==========================================
 const PER_SAISIE_KEY = 'per_simulateur_saisie_v1';
-const PER_SAISIE_IDS = ['salaire-brut-simple','situation-familiale','statut-simple','pas-cumul-simple','plafond-n3-simple','plafond-n2-simple','plafond-n1-simple','plafond-avis-simple','per-deja-verse-simple','cible-impot'];
+const PER_SAISIE_IDS = ['salaire-brut-simple','situation-familiale','statut-simple','pas-cumul-simple','plafond-n3-simple','plafond-n2-simple','plafond-n1-simple','plafond-avis-simple','per-deja-verse-simple','cible-impot','bareme-impot'];
 
 function sauvegarderSaisiePER() {
     try {
