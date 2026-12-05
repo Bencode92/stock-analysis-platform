@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-12-03T09:39:05.615042",
+    "generated_at": "2026-12-05T16:47:39.508738",
     "purpose": "Vérification des prix et calculs du backtest",
     "version": "v4.9.1",
     "data_source": "Twelve Data API",
@@ -8,15 +8,15 @@
     "return_formula": "(close_J / close_J-1) - 1"
   },
   "period": {
-    "start_date": "2026-08-05",
-    "end_date": "2026-12-02",
+    "start_date": "2026-08-07",
+    "end_date": "2026-12-04",
     "n_trading_days": 86,
     "sample_dates": [
-      "2026-08-05",
-      "2026-09-03",
-      "2026-10-05",
-      "2026-11-03",
-      "2026-12-02"
+      "2026-08-07",
+      "2026-09-07",
+      "2026-10-07",
+      "2026-11-05",
+      "2026-12-04"
     ]
   },
   "data_coverage": {
@@ -61,55 +61,55 @@
       "ticker": "AENA",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 26.9,
-      "last_price": 28.54,
-      "total_return_pct": 6.1,
-      "volatility_annual_pct": 19.57,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 26.84,
+      "last_price": 28.64,
+      "total_return_pct": 6.71,
+      "volatility_annual_pct": 19.68,
       "weights_by_profile": {
         "Modéré": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 26.9,
+          "date": "2026-08-07",
+          "close": 26.84,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 25.8,
-          "prev_date": "2026-09-02",
-          "prev_close": 25.68,
-          "daily_return_pct": 0.4673,
-          "formula": "(25.8000 / 25.6800) - 1"
+          "date": "2026-09-07",
+          "close": 25.48,
+          "prev_date": "2026-09-04",
+          "prev_close": 25.82,
+          "daily_return_pct": -1.3168,
+          "formula": "(25.4800 / 25.8200) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 25.44,
-          "prev_date": "2026-10-02",
-          "prev_close": 25.6,
-          "daily_return_pct": -0.625,
-          "formula": "(25.4400 / 25.6000) - 1"
+          "date": "2026-10-07",
+          "close": 25.36,
+          "prev_date": "2026-10-06",
+          "prev_close": 25.84,
+          "daily_return_pct": -1.8576,
+          "formula": "(25.3600 / 25.8400) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 27.6,
-          "prev_date": "2026-11-02",
-          "prev_close": 27.6,
-          "daily_return_pct": 0.0,
-          "formula": "(27.6000 / 27.6000) - 1"
+          "date": "2026-11-05",
+          "close": 28.32,
+          "prev_date": "2026-11-04",
+          "prev_close": 28.18,
+          "daily_return_pct": 0.4968,
+          "formula": "(28.3200 / 28.1800) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 28.54,
-          "prev_date": "2026-12-01",
-          "prev_close": 28.56,
-          "daily_return_pct": -0.07,
-          "formula": "(28.5400 / 28.5600) - 1"
+          "date": "2026-12-04",
+          "close": 28.64,
+          "prev_date": "2026-12-03",
+          "prev_close": 28.34,
+          "daily_return_pct": 1.0586,
+          "formula": "(28.6400 / 28.3400) - 1"
         }
       ],
       "is_benchmark": false
@@ -118,53 +118,53 @@
       "ticker": "AGG",
       "type": "Benchmark",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 97.71,
-      "last_price": 95.21,
-      "total_return_pct": -2.56,
-      "volatility_annual_pct": 5.11,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 97.6,
+      "last_price": 95.58,
+      "total_return_pct": -2.07,
+      "volatility_annual_pct": 5.13,
       "weights_by_profile": {},
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 97.71,
+          "date": "2026-08-07",
+          "close": 97.6,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 96.95,
-          "prev_date": "2026-09-02",
-          "prev_close": 96.84,
-          "daily_return_pct": 0.1136,
-          "formula": "(96.9500 / 96.8400) - 1"
+          "date": "2026-09-07",
+          "close": 97.0,
+          "prev_date": "2026-09-04",
+          "prev_close": 97.0,
+          "daily_return_pct": 0.0,
+          "formula": "(97.0000 / 97.0000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 94.13,
-          "prev_date": "2026-10-02",
-          "prev_close": 94.25,
-          "daily_return_pct": -0.1273,
-          "formula": "(94.1300 / 94.2500) - 1"
+          "date": "2026-10-07",
+          "close": 94.31,
+          "prev_date": "2026-10-06",
+          "prev_close": 94.36,
+          "daily_return_pct": -0.053,
+          "formula": "(94.3100 / 94.3600) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 95.94,
-          "prev_date": "2026-11-02",
-          "prev_close": 96.16,
-          "daily_return_pct": -0.2288,
-          "formula": "(95.9400 / 96.1600) - 1"
+          "date": "2026-11-05",
+          "close": 96.62,
+          "prev_date": "2026-11-04",
+          "prev_close": 96.38,
+          "daily_return_pct": 0.249,
+          "formula": "(96.6200 / 96.3800) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 95.21,
-          "prev_date": "2026-12-01",
+          "date": "2026-12-04",
+          "close": 95.58,
+          "prev_date": "2026-12-03",
           "prev_close": 95.23,
-          "daily_return_pct": -0.021,
-          "formula": "(95.2100 / 95.2300) - 1"
+          "daily_return_pct": 0.3675,
+          "formula": "(95.5800 / 95.2300) - 1"
         }
       ],
       "is_benchmark": true
@@ -173,55 +173,55 @@
       "ticker": "CIE",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 25.9,
-      "last_price": 27.95,
-      "total_return_pct": 7.92,
-      "volatility_annual_pct": 20.56,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 25.8,
+      "last_price": 28.9,
+      "total_return_pct": 12.02,
+      "volatility_annual_pct": 21.11,
       "weights_by_profile": {
         "Stable": 2.5
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 25.9,
+          "date": "2026-08-07",
+          "close": 25.8,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 25.75,
-          "prev_date": "2026-09-02",
-          "prev_close": 25.3,
-          "daily_return_pct": 1.7787,
-          "formula": "(25.7500 / 25.3000) - 1"
+          "date": "2026-09-07",
+          "close": 25.4,
+          "prev_date": "2026-09-04",
+          "prev_close": 25.6,
+          "daily_return_pct": -0.7813,
+          "formula": "(25.4000 / 25.6000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 26.25,
-          "prev_date": "2026-10-02",
-          "prev_close": 25.75,
-          "daily_return_pct": 1.9417,
-          "formula": "(26.2500 / 25.7500) - 1"
+          "date": "2026-10-07",
+          "close": 26.15,
+          "prev_date": "2026-10-06",
+          "prev_close": 26.3,
+          "daily_return_pct": -0.5703,
+          "formula": "(26.1500 / 26.3000) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 25.3,
-          "prev_date": "2026-11-02",
-          "prev_close": 25.5,
-          "daily_return_pct": -0.7843,
-          "formula": "(25.3000 / 25.5000) - 1"
+          "date": "2026-11-05",
+          "close": 25.7,
+          "prev_date": "2026-11-04",
+          "prev_close": 25.4,
+          "daily_return_pct": 1.1811,
+          "formula": "(25.7000 / 25.4000) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 27.95,
-          "prev_date": "2026-12-01",
-          "prev_close": 27.75,
-          "daily_return_pct": 0.7207,
-          "formula": "(27.9500 / 27.7500) - 1"
+          "date": "2026-12-04",
+          "close": 28.9,
+          "prev_date": "2026-12-03",
+          "prev_close": 28.8,
+          "daily_return_pct": 0.3472,
+          "formula": "(28.9000 / 28.8000) - 1"
         }
       ],
       "is_benchmark": false
@@ -230,55 +230,55 @@
       "ticker": "EXPD",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 181.41,
-      "last_price": 207.4,
-      "total_return_pct": 14.33,
-      "volatility_annual_pct": 22.38,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 178.71,
+      "last_price": 206.97,
+      "total_return_pct": 15.81,
+      "volatility_annual_pct": 22.2,
       "weights_by_profile": {
         "Modéré": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 181.41,
+          "date": "2026-08-07",
+          "close": 178.71,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 187.13,
-          "prev_date": "2026-09-02",
-          "prev_close": 186.16,
-          "daily_return_pct": 0.5211,
-          "formula": "(187.1300 / 186.1600) - 1"
+          "date": "2026-09-07",
+          "close": 188.8,
+          "prev_date": "2026-09-04",
+          "prev_close": 188.8,
+          "daily_return_pct": 0.0,
+          "formula": "(188.8000 / 188.8000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 194.12,
-          "prev_date": "2026-10-02",
-          "prev_close": 192.47,
-          "daily_return_pct": 0.8573,
-          "formula": "(194.1200 / 192.4700) - 1"
+          "date": "2026-10-07",
+          "close": 190.85,
+          "prev_date": "2026-10-06",
+          "prev_close": 191.8,
+          "daily_return_pct": -0.4953,
+          "formula": "(190.8500 / 191.8000) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 204.31,
-          "prev_date": "2026-11-02",
-          "prev_close": 200.56,
-          "daily_return_pct": 1.8698,
-          "formula": "(204.3100 / 200.5600) - 1"
+          "date": "2026-11-05",
+          "close": 188.87,
+          "prev_date": "2026-11-04",
+          "prev_close": 197.69,
+          "daily_return_pct": -4.4615,
+          "formula": "(188.8700 / 197.6900) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 207.4,
-          "prev_date": "2026-12-01",
-          "prev_close": 203.45,
-          "daily_return_pct": 1.9415,
-          "formula": "(207.4000 / 203.4500) - 1"
+          "date": "2026-12-04",
+          "close": 206.97,
+          "prev_date": "2026-12-03",
+          "prev_close": 207.94,
+          "daily_return_pct": -0.4665,
+          "formula": "(206.9700 / 207.9400) - 1"
         }
       ],
       "is_benchmark": false
@@ -287,55 +287,55 @@
       "ticker": "FGR",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 124.6,
-      "last_price": 114.0,
-      "total_return_pct": -8.51,
-      "volatility_annual_pct": 22.8,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 123.55,
+      "last_price": 111.0,
+      "total_return_pct": -10.16,
+      "volatility_annual_pct": 22.92,
       "weights_by_profile": {
         "Stable": 2.5
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 124.6,
+          "date": "2026-08-07",
+          "close": 123.55,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 109.25,
-          "prev_date": "2026-09-02",
-          "prev_close": 107.2,
-          "daily_return_pct": 1.9123,
-          "formula": "(109.2500 / 107.2000) - 1"
+          "date": "2026-09-07",
+          "close": 109.0,
+          "prev_date": "2026-09-04",
+          "prev_close": 108.9,
+          "daily_return_pct": 0.0918,
+          "formula": "(109.0000 / 108.9000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 100.3,
-          "prev_date": "2026-10-02",
-          "prev_close": 100.1,
-          "daily_return_pct": 0.1998,
-          "formula": "(100.3000 / 100.1000) - 1"
+          "date": "2026-10-07",
+          "close": 99.04,
+          "prev_date": "2026-10-06",
+          "prev_close": 102.0,
+          "daily_return_pct": -2.902,
+          "formula": "(99.0400 / 102.0000) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 102.45,
-          "prev_date": "2026-11-02",
-          "prev_close": 102.85,
-          "daily_return_pct": -0.3889,
-          "formula": "(102.4500 / 102.8500) - 1"
+          "date": "2026-11-05",
+          "close": 106.0,
+          "prev_date": "2026-11-04",
+          "prev_close": 104.25,
+          "daily_return_pct": 1.6787,
+          "formula": "(106.0000 / 104.2500) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 114.0,
-          "prev_date": "2026-12-01",
-          "prev_close": 109.75,
-          "daily_return_pct": 3.8724,
-          "formula": "(114.0000 / 109.7500) - 1"
+          "date": "2026-12-04",
+          "close": 111.0,
+          "prev_date": "2026-12-03",
+          "prev_close": 111.75,
+          "daily_return_pct": -0.6711,
+          "formula": "(111.0000 / 111.7500) - 1"
         }
       ],
       "is_benchmark": false
@@ -344,56 +344,56 @@
       "ticker": "FHI",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 64.07,
-      "last_price": 61.37,
-      "total_return_pct": -4.21,
-      "volatility_annual_pct": 26.71,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 63.16,
+      "last_price": 63.07,
+      "total_return_pct": -0.14,
+      "volatility_annual_pct": 26.85,
       "weights_by_profile": {
         "Agressif": 5.0,
         "Modéré": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 64.07,
+          "date": "2026-08-07",
+          "close": 63.16,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 62.16,
-          "prev_date": "2026-09-02",
-          "prev_close": 60.73,
-          "daily_return_pct": 2.3547,
-          "formula": "(62.1600 / 60.7300) - 1"
+          "date": "2026-09-07",
+          "close": 62.4,
+          "prev_date": "2026-09-04",
+          "prev_close": 62.4,
+          "daily_return_pct": 0.0,
+          "formula": "(62.4000 / 62.4000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 56.5,
-          "prev_date": "2026-10-02",
-          "prev_close": 56.07,
-          "daily_return_pct": 0.7669,
-          "formula": "(56.5000 / 56.0700) - 1"
+          "date": "2026-10-07",
+          "close": 55.85,
+          "prev_date": "2026-10-06",
+          "prev_close": 56.56,
+          "daily_return_pct": -1.2553,
+          "formula": "(55.8500 / 56.5600) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 62.16,
-          "prev_date": "2026-11-02",
-          "prev_close": 62.56,
-          "daily_return_pct": -0.6394,
-          "formula": "(62.1600 / 62.5600) - 1"
+          "date": "2026-11-05",
+          "close": 64.04,
+          "prev_date": "2026-11-04",
+          "prev_close": 65.73,
+          "daily_return_pct": -2.5711,
+          "formula": "(64.0400 / 65.7300) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 61.37,
-          "prev_date": "2026-12-01",
-          "prev_close": 60.97,
-          "daily_return_pct": 0.6561,
-          "formula": "(61.3700 / 60.9700) - 1"
+          "date": "2026-12-04",
+          "close": 63.07,
+          "prev_date": "2026-12-03",
+          "prev_close": 62.45,
+          "daily_return_pct": 0.9928,
+          "formula": "(63.0700 / 62.4500) - 1"
         }
       ],
       "is_benchmark": false
@@ -402,55 +402,55 @@
       "ticker": "FLT",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 394.53,
-      "last_price": 449.04,
-      "total_return_pct": 13.82,
-      "volatility_annual_pct": 25.26,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 392.94,
+      "last_price": 465.63,
+      "total_return_pct": 18.5,
+      "volatility_annual_pct": 25.6,
       "weights_by_profile": {
         "Agressif": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 394.53,
+          "date": "2026-08-07",
+          "close": 392.94,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 419.68,
-          "prev_date": "2026-09-02",
-          "prev_close": 416.4,
-          "daily_return_pct": 0.7877,
-          "formula": "(419.6800 / 416.4000) - 1"
-        },
-        {
-          "date": "2026-10-05",
-          "close": 401.72,
-          "prev_date": "2026-10-02",
-          "prev_close": 394.6,
-          "daily_return_pct": 1.8044,
-          "formula": "(401.7200 / 394.6000) - 1"
-        },
-        {
-          "date": "2026-11-03",
-          "close": 406.58,
-          "prev_date": "2026-11-02",
-          "prev_close": 409.29,
-          "daily_return_pct": -0.6621,
-          "formula": "(406.5800 / 409.2900) - 1"
-        },
-        {
-          "date": "2026-12-02",
-          "close": 449.04,
-          "prev_date": "2026-12-01",
-          "prev_close": 449.04,
+          "date": "2026-09-07",
+          "close": 416.37,
+          "prev_date": "2026-09-04",
+          "prev_close": 416.37,
           "daily_return_pct": 0.0,
-          "formula": "(449.0400 / 449.0400) - 1"
+          "formula": "(416.3700 / 416.3700) - 1"
+        },
+        {
+          "date": "2026-10-07",
+          "close": 402.43,
+          "prev_date": "2026-10-06",
+          "prev_close": 406.79,
+          "daily_return_pct": -1.0718,
+          "formula": "(402.4300 / 406.7900) - 1"
+        },
+        {
+          "date": "2026-11-05",
+          "close": 447.0,
+          "prev_date": "2026-11-04",
+          "prev_close": 418.6,
+          "daily_return_pct": 6.7845,
+          "formula": "(447.0000 / 418.6000) - 1"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 465.63,
+          "prev_date": "2026-12-03",
+          "prev_close": 463.55,
+          "daily_return_pct": 0.4487,
+          "formula": "(465.6300 / 463.5500) - 1"
         }
       ],
       "is_benchmark": false
@@ -459,55 +459,55 @@
       "ticker": "GTT",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 195.0,
-      "last_price": 199.3,
-      "total_return_pct": 2.21,
-      "volatility_annual_pct": 32.31,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 197.0,
+      "last_price": 200.2,
+      "total_return_pct": 1.62,
+      "volatility_annual_pct": 32.37,
       "weights_by_profile": {
         "Agressif": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 195.0,
+          "date": "2026-08-07",
+          "close": 197.0,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 208.0,
-          "prev_date": "2026-09-02",
-          "prev_close": 208.8,
-          "daily_return_pct": -0.3831,
-          "formula": "(208.0000 / 208.8000) - 1"
+          "date": "2026-09-07",
+          "close": 220.0,
+          "prev_date": "2026-09-04",
+          "prev_close": 216.2,
+          "daily_return_pct": 1.7576,
+          "formula": "(220.0000 / 216.2000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 213.0,
-          "prev_date": "2026-10-02",
-          "prev_close": 210.0,
-          "daily_return_pct": 1.4286,
-          "formula": "(213.0000 / 210.0000) - 1"
+          "date": "2026-10-07",
+          "close": 214.0,
+          "prev_date": "2026-10-06",
+          "prev_close": 213.2,
+          "daily_return_pct": 0.3752,
+          "formula": "(214.0000 / 213.2000) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 187.3,
-          "prev_date": "2026-11-02",
-          "prev_close": 184.6,
-          "daily_return_pct": 1.4626,
-          "formula": "(187.3000 / 184.6000) - 1"
+          "date": "2026-11-05",
+          "close": 181.8,
+          "prev_date": "2026-11-04",
+          "prev_close": 184.0,
+          "daily_return_pct": -1.1957,
+          "formula": "(181.8000 / 184.0000) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 199.3,
-          "prev_date": "2026-12-01",
-          "prev_close": 196.0,
-          "daily_return_pct": 1.6837,
-          "formula": "(199.3000 / 196.0000) - 1"
+          "date": "2026-12-04",
+          "close": 200.2,
+          "prev_date": "2026-12-03",
+          "prev_close": 201.8,
+          "daily_return_pct": -0.7929,
+          "formula": "(200.2000 / 201.8000) - 1"
         }
       ],
       "is_benchmark": false
@@ -516,55 +516,55 @@
       "ticker": "HNR1",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 249.0,
-      "last_price": 295.2,
-      "total_return_pct": 18.55,
-      "volatility_annual_pct": 18.95,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 253.6,
+      "last_price": 294.4,
+      "total_return_pct": 16.09,
+      "volatility_annual_pct": 19.09,
       "weights_by_profile": {
         "Stable": 2.5
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 249.0,
+          "date": "2026-08-07",
+          "close": 253.6,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 263.4,
-          "prev_date": "2026-09-02",
-          "prev_close": 260.2,
-          "daily_return_pct": 1.2298,
-          "formula": "(263.4000 / 260.2000) - 1"
+          "date": "2026-09-07",
+          "close": 253.6,
+          "prev_date": "2026-09-04",
+          "prev_close": 260.6,
+          "daily_return_pct": -2.6861,
+          "formula": "(253.6000 / 260.6000) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 255.4,
-          "prev_date": "2026-10-02",
-          "prev_close": 255.0,
-          "daily_return_pct": 0.1569,
-          "formula": "(255.4000 / 255.0000) - 1"
+          "date": "2026-10-07",
+          "close": 262.0,
+          "prev_date": "2026-10-06",
+          "prev_close": 258.8,
+          "daily_return_pct": 1.2365,
+          "formula": "(262.0000 / 258.8000) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 291.6,
-          "prev_date": "2026-11-02",
+          "date": "2026-11-05",
+          "close": 306.4,
+          "prev_date": "2026-11-04",
+          "prev_close": 298.8,
+          "daily_return_pct": 2.5435,
+          "formula": "(306.4000 / 298.8000) - 1"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 294.4,
+          "prev_date": "2026-12-03",
           "prev_close": 291.2,
-          "daily_return_pct": 0.1374,
-          "formula": "(291.6000 / 291.2000) - 1"
-        },
-        {
-          "date": "2026-12-02",
-          "close": 295.2,
-          "prev_date": "2026-12-01",
-          "prev_close": 296.6,
-          "daily_return_pct": -0.472,
-          "formula": "(295.2000 / 296.6000) - 1"
+          "daily_return_pct": 1.0989,
+          "formula": "(294.4000 / 291.2000) - 1"
         }
       ],
       "is_benchmark": false
@@ -573,55 +573,55 @@
       "ticker": "IEMG",
       "type": "ETF",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 79.96,
-      "last_price": 73.07,
-      "total_return_pct": -8.62,
-      "volatility_annual_pct": 28.11,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 79.99,
+      "last_price": 72.0,
+      "total_return_pct": -9.99,
+      "volatility_annual_pct": 28.39,
       "weights_by_profile": {
         "Agressif": 15.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 79.96,
+          "date": "2026-08-07",
+          "close": 79.99,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 82.29,
-          "prev_date": "2026-09-02",
-          "prev_close": 81.93,
-          "daily_return_pct": 0.4394,
-          "formula": "(82.2900 / 81.9300) - 1"
+          "date": "2026-09-07",
+          "close": 83.65,
+          "prev_date": "2026-09-04",
+          "prev_close": 83.65,
+          "daily_return_pct": 0.0,
+          "formula": "(83.6500 / 83.6500) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 83.58,
-          "prev_date": "2026-10-02",
-          "prev_close": 82.36,
-          "daily_return_pct": 1.4813,
-          "formula": "(83.5800 / 82.3600) - 1"
+          "date": "2026-10-07",
+          "close": 82.04,
+          "prev_date": "2026-10-06",
+          "prev_close": 83.05,
+          "daily_return_pct": -1.2161,
+          "formula": "(82.0400 / 83.0500) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 74.27,
-          "prev_date": "2026-11-02",
-          "prev_close": 74.38,
-          "daily_return_pct": -0.1479,
-          "formula": "(74.2700 / 74.3800) - 1"
+          "date": "2026-11-05",
+          "close": 70.71,
+          "prev_date": "2026-11-04",
+          "prev_close": 74.94,
+          "daily_return_pct": -5.6445,
+          "formula": "(70.7100 / 74.9400) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 73.07,
-          "prev_date": "2026-12-01",
-          "prev_close": 73.59,
-          "daily_return_pct": -0.7066,
-          "formula": "(73.0700 / 73.5900) - 1"
+          "date": "2026-12-04",
+          "close": 72.0,
+          "prev_date": "2026-12-03",
+          "prev_close": 73.78,
+          "daily_return_pct": -2.4126,
+          "formula": "(72.0000 / 73.7800) - 1"
         }
       ],
       "is_benchmark": false
@@ -630,55 +630,55 @@
       "ticker": "LAUR",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 38.05,
-      "last_price": 33.57,
-      "total_return_pct": -11.77,
-      "volatility_annual_pct": 30.1,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 38.34,
+      "last_price": 33.78,
+      "total_return_pct": -11.89,
+      "volatility_annual_pct": 29.61,
       "weights_by_profile": {
         "Agressif": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 38.05,
+          "date": "2026-08-07",
+          "close": 38.34,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 35.95,
-          "prev_date": "2026-09-02",
-          "prev_close": 36.185,
-          "daily_return_pct": -0.6494,
-          "formula": "(35.9500 / 36.1850) - 1"
+          "date": "2026-09-07",
+          "close": 36.76,
+          "prev_date": "2026-09-04",
+          "prev_close": 36.76,
+          "daily_return_pct": 0.0,
+          "formula": "(36.7600 / 36.7600) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 38.51,
-          "prev_date": "2026-10-02",
-          "prev_close": 38.62,
-          "daily_return_pct": -0.2848,
-          "formula": "(38.5100 / 38.6200) - 1"
+          "date": "2026-10-07",
+          "close": 38.56,
+          "prev_date": "2026-10-06",
+          "prev_close": 38.25,
+          "daily_return_pct": 0.8105,
+          "formula": "(38.5600 / 38.2500) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 35.49,
-          "prev_date": "2026-11-02",
-          "prev_close": 34.81,
-          "daily_return_pct": 1.9535,
-          "formula": "(35.4900 / 34.8100) - 1"
+          "date": "2026-11-05",
+          "close": 33.29,
+          "prev_date": "2026-11-04",
+          "prev_close": 35.15,
+          "daily_return_pct": -5.2916,
+          "formula": "(33.2900 / 35.1500) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 33.57,
-          "prev_date": "2026-12-01",
-          "prev_close": 33.72,
-          "daily_return_pct": -0.4448,
-          "formula": "(33.5700 / 33.7200) - 1"
+          "date": "2026-12-04",
+          "close": 33.78,
+          "prev_date": "2026-12-03",
+          "prev_close": 33.97,
+          "daily_return_pct": -0.5593,
+          "formula": "(33.7800 / 33.9700) - 1"
         }
       ],
       "is_benchmark": false
@@ -687,55 +687,55 @@
       "ticker": "LTC",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 38.72,
-      "last_price": 41.4,
-      "total_return_pct": 6.92,
-      "volatility_annual_pct": 22.3,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 39.85,
+      "last_price": 43.32,
+      "total_return_pct": 8.71,
+      "volatility_annual_pct": 22.69,
       "weights_by_profile": {
         "Stable": 2.5
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 38.72,
+          "date": "2026-08-07",
+          "close": 39.85,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 41.9,
-          "prev_date": "2026-09-02",
-          "prev_close": 41.57,
-          "daily_return_pct": 0.7938,
-          "formula": "(41.9000 / 41.5700) - 1"
+          "date": "2026-09-07",
+          "close": 41.21,
+          "prev_date": "2026-09-04",
+          "prev_close": 41.21,
+          "daily_return_pct": 0.0,
+          "formula": "(41.2100 / 41.2100) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 42.43,
-          "prev_date": "2026-10-02",
-          "prev_close": 43.0,
-          "daily_return_pct": -1.3256,
-          "formula": "(42.4300 / 43.0000) - 1"
+          "date": "2026-10-07",
+          "close": 41.81,
+          "prev_date": "2026-10-06",
+          "prev_close": 42.44,
+          "daily_return_pct": -1.4844,
+          "formula": "(41.8100 / 42.4400) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 45.8,
-          "prev_date": "2026-11-02",
-          "prev_close": 45.14,
-          "daily_return_pct": 1.4621,
-          "formula": "(45.8000 / 45.1400) - 1"
+          "date": "2026-11-05",
+          "close": 45.65,
+          "prev_date": "2026-11-04",
+          "prev_close": 46.33,
+          "daily_return_pct": -1.4677,
+          "formula": "(45.6500 / 46.3300) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 41.4,
-          "prev_date": "2026-12-01",
-          "prev_close": 41.37,
-          "daily_return_pct": 0.0725,
-          "formula": "(41.4000 / 41.3700) - 1"
+          "date": "2026-12-04",
+          "close": 43.32,
+          "prev_date": "2026-12-03",
+          "prev_close": 42.21,
+          "daily_return_pct": 2.6297,
+          "formula": "(43.3200 / 42.2100) - 1"
         }
       ],
       "is_benchmark": false
@@ -744,53 +744,53 @@
       "ticker": "QQQ",
       "type": "Benchmark",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 717.3,
-      "last_price": 666.26,
-      "total_return_pct": -7.12,
-      "volatility_annual_pct": 27.43,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 723.03,
+      "last_price": 654.41,
+      "total_return_pct": -9.49,
+      "volatility_annual_pct": 27.74,
       "weights_by_profile": {},
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 717.3,
+          "date": "2026-08-07",
+          "close": 723.03,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 717.67,
-          "prev_date": "2026-09-02",
-          "prev_close": 709.24,
-          "daily_return_pct": 1.1886,
-          "formula": "(717.6700 / 709.2400) - 1"
+          "date": "2026-09-07",
+          "close": 718.96,
+          "prev_date": "2026-09-04",
+          "prev_close": 718.96,
+          "daily_return_pct": 0.0,
+          "formula": "(718.9600 / 718.9600) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 756.2,
-          "prev_date": "2026-10-02",
-          "prev_close": 749.58,
-          "daily_return_pct": 0.8832,
-          "formula": "(756.2000 / 749.5800) - 1"
+          "date": "2026-10-07",
+          "close": 757.73,
+          "prev_date": "2026-10-06",
+          "prev_close": 759.66,
+          "daily_return_pct": -0.2541,
+          "formula": "(757.7300 / 759.6600) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 685.28,
-          "prev_date": "2026-11-02",
-          "prev_close": 681.09,
-          "daily_return_pct": 0.6152,
-          "formula": "(685.2800 / 681.0900) - 1"
+          "date": "2026-11-05",
+          "close": 647.05,
+          "prev_date": "2026-11-04",
+          "prev_close": 691.95,
+          "daily_return_pct": -6.4889,
+          "formula": "(647.0500 / 691.9500) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 666.26,
-          "prev_date": "2026-12-01",
-          "prev_close": 670.01,
-          "daily_return_pct": -0.5597,
-          "formula": "(666.2600 / 670.0100) - 1"
+          "date": "2026-12-04",
+          "close": 654.41,
+          "prev_date": "2026-12-03",
+          "prev_close": 672.16,
+          "daily_return_pct": -2.6407,
+          "formula": "(654.4100 / 672.1600) - 1"
         }
       ],
       "is_benchmark": true
@@ -799,56 +799,56 @@
       "ticker": "SEIC",
       "type": "Action",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 104.76,
-      "last_price": 106.29,
-      "total_return_pct": 1.46,
-      "volatility_annual_pct": 20.6,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 104.7,
+      "last_price": 108.26,
+      "total_return_pct": 3.4,
+      "volatility_annual_pct": 20.77,
       "weights_by_profile": {
         "Agressif": 5.0,
         "Modéré": 5.0
       },
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 104.76,
+          "date": "2026-08-07",
+          "close": 104.7,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 111.46,
-          "prev_date": "2026-09-02",
-          "prev_close": 109.12,
-          "daily_return_pct": 2.1444,
-          "formula": "(111.4600 / 109.1200) - 1"
+          "date": "2026-09-07",
+          "close": 110.39,
+          "prev_date": "2026-09-04",
+          "prev_close": 110.39,
+          "daily_return_pct": 0.0,
+          "formula": "(110.3900 / 110.3900) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 103.26,
-          "prev_date": "2026-10-02",
-          "prev_close": 102.43,
-          "daily_return_pct": 0.8103,
-          "formula": "(103.2600 / 102.4300) - 1"
+          "date": "2026-10-07",
+          "close": 102.07,
+          "prev_date": "2026-10-06",
+          "prev_close": 102.86,
+          "daily_return_pct": -0.768,
+          "formula": "(102.0700 / 102.8600) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 105.46,
-          "prev_date": "2026-11-02",
-          "prev_close": 105.89,
-          "daily_return_pct": -0.4061,
-          "formula": "(105.4600 / 105.8900) - 1"
+          "date": "2026-11-05",
+          "close": 105.18,
+          "prev_date": "2026-11-04",
+          "prev_close": 108.62,
+          "daily_return_pct": -3.167,
+          "formula": "(105.1800 / 108.6200) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 106.29,
-          "prev_date": "2026-12-01",
-          "prev_close": 104.69,
-          "daily_return_pct": 1.5283,
-          "formula": "(106.2900 / 104.6900) - 1"
+          "date": "2026-12-04",
+          "close": 108.26,
+          "prev_date": "2026-12-03",
+          "prev_close": 107.97,
+          "daily_return_pct": 0.2686,
+          "formula": "(108.2600 / 107.9700) - 1"
         }
       ],
       "is_benchmark": false
@@ -857,53 +857,53 @@
       "ticker": "SPY",
       "type": "Benchmark",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 769.79,
-      "last_price": 738.86,
-      "total_return_pct": -4.02,
-      "volatility_annual_pct": 17.48,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 773.26,
+      "last_price": 728.08,
+      "total_return_pct": -5.84,
+      "volatility_annual_pct": 17.62,
       "weights_by_profile": {},
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 769.79,
+          "date": "2026-08-07",
+          "close": 773.26,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 773.17,
-          "prev_date": "2026-09-02",
-          "prev_close": 765.16,
-          "daily_return_pct": 1.0468,
-          "formula": "(773.1700 / 765.1600) - 1"
+          "date": "2026-09-07",
+          "close": 770.19,
+          "prev_date": "2026-09-04",
+          "prev_close": 770.19,
+          "daily_return_pct": 0.0,
+          "formula": "(770.1900 / 770.1900) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 774.83,
-          "prev_date": "2026-10-02",
-          "prev_close": 769.64,
-          "daily_return_pct": 0.6743,
-          "formula": "(774.8300 / 769.6400) - 1"
+          "date": "2026-10-07",
+          "close": 777.22,
+          "prev_date": "2026-10-06",
+          "prev_close": 779.09,
+          "daily_return_pct": -0.24,
+          "formula": "(777.2200 / 779.0900) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 754.35,
-          "prev_date": "2026-11-02",
-          "prev_close": 752.1,
-          "daily_return_pct": 0.2992,
-          "formula": "(754.3500 / 752.1000) - 1"
+          "date": "2026-11-05",
+          "close": 733.0,
+          "prev_date": "2026-11-04",
+          "prev_close": 766.81,
+          "daily_return_pct": -4.4092,
+          "formula": "(733.0000 / 766.8100) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 738.86,
-          "prev_date": "2026-12-01",
-          "prev_close": 739.05,
-          "daily_return_pct": -0.0257,
-          "formula": "(738.8600 / 739.0500) - 1"
+          "date": "2026-12-04",
+          "close": 728.08,
+          "prev_date": "2026-12-03",
+          "prev_close": 739.18,
+          "daily_return_pct": -1.5017,
+          "formula": "(728.0800 / 739.1800) - 1"
         }
       ],
       "is_benchmark": true
@@ -912,53 +912,53 @@
       "ticker": "URTH",
       "type": "Benchmark",
       "n_days_data": 86,
-      "first_date": "2026-08-05",
-      "last_date": "2026-12-02",
-      "first_price": 209.15,
-      "last_price": 200.55,
-      "total_return_pct": -4.11,
-      "volatility_annual_pct": 16.49,
+      "first_date": "2026-08-07",
+      "last_date": "2026-12-04",
+      "first_price": 210.47,
+      "last_price": 198.25,
+      "total_return_pct": -5.81,
+      "volatility_annual_pct": 16.54,
       "weights_by_profile": {},
       "price_samples": [
         {
-          "date": "2026-08-05",
-          "close": 209.15,
+          "date": "2026-08-07",
+          "close": 210.47,
           "prev_date": null,
           "prev_close": null,
           "daily_return_pct": null,
           "formula": null
         },
         {
-          "date": "2026-09-03",
-          "close": 210.34,
-          "prev_date": "2026-09-02",
-          "prev_close": 208.0,
-          "daily_return_pct": 1.125,
-          "formula": "(210.3400 / 208.0000) - 1"
+          "date": "2026-09-07",
+          "close": 209.82,
+          "prev_date": "2026-09-04",
+          "prev_close": 209.82,
+          "daily_return_pct": 0.0,
+          "formula": "(209.8200 / 209.8200) - 1"
         },
         {
-          "date": "2026-10-05",
-          "close": 208.55,
-          "prev_date": "2026-10-02",
-          "prev_close": 207.53,
-          "daily_return_pct": 0.4915,
-          "formula": "(208.5500 / 207.5300) - 1"
+          "date": "2026-10-07",
+          "close": 208.67,
+          "prev_date": "2026-10-06",
+          "prev_close": 209.73,
+          "daily_return_pct": -0.5054,
+          "formula": "(208.6700 / 209.7300) - 1"
         },
         {
-          "date": "2026-11-03",
-          "close": 204.28,
-          "prev_date": "2026-11-02",
-          "prev_close": 204.15,
-          "daily_return_pct": 0.0637,
-          "formula": "(204.2800 / 204.1500) - 1"
+          "date": "2026-11-05",
+          "close": 199.63,
+          "prev_date": "2026-11-04",
+          "prev_close": 207.87,
+          "daily_return_pct": -3.964,
+          "formula": "(199.6300 / 207.8700) - 1"
         },
         {
-          "date": "2026-12-02",
-          "close": 200.55,
-          "prev_date": "2026-12-01",
-          "prev_close": 200.02,
-          "daily_return_pct": 0.265,
-          "formula": "(200.5500 / 200.0200) - 1"
+          "date": "2026-12-04",
+          "close": 198.25,
+          "prev_date": "2026-12-03",
+          "prev_close": 200.72,
+          "daily_return_pct": -1.2306,
+          "formula": "(198.2500 / 200.7200) - 1"
         }
       ],
       "is_benchmark": true
@@ -966,66 +966,66 @@
   },
   "daily_calculations": [
     {
-      "date": "2026-12-02",
-      "prev_date": "2026-12-01",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
       "profile": "Agressif",
       "assets": [
         {
           "ticker": "IEMG",
           "type": "ETF",
           "weight_pct": 15.0,
-          "price_prev": 73.59,
-          "price_today": 73.07,
-          "return_pct": -0.7066,
-          "contribution_pct": -0.106
+          "price_prev": 73.78,
+          "price_today": 72.0,
+          "return_pct": -2.4126,
+          "contribution_pct": -0.3619
         },
         {
           "ticker": "FHI",
           "type": "Action",
           "weight_pct": 5.0,
-          "price_prev": 60.97,
-          "price_today": 61.37,
-          "return_pct": 0.6561,
-          "contribution_pct": 0.0328
+          "price_prev": 62.45,
+          "price_today": 63.07,
+          "return_pct": 0.9928,
+          "contribution_pct": 0.0496
         },
         {
           "ticker": "SEIC",
           "type": "Action",
           "weight_pct": 5.0,
-          "price_prev": 104.69,
-          "price_today": 106.29,
-          "return_pct": 1.5283,
-          "contribution_pct": 0.0764
-        },
-        {
-          "ticker": "LAUR",
-          "type": "Action",
-          "weight_pct": 5.0,
-          "price_prev": 33.72,
-          "price_today": 33.57,
-          "return_pct": -0.4448,
-          "contribution_pct": -0.0222
-        },
-        {
-          "ticker": "FLT",
-          "type": "Action",
-          "weight_pct": 5.0,
-          "price_prev": 449.04,
-          "price_today": 449.04,
-          "return_pct": 0.0,
-          "contribution_pct": 0.0
+          "price_prev": 107.97,
+          "price_today": 108.26,
+          "return_pct": 0.2686,
+          "contribution_pct": 0.0134
         },
         {
           "ticker": "GTT",
           "type": "Action",
           "weight_pct": 5.0,
-          "price_prev": 196.0,
-          "price_today": 199.3,
-          "return_pct": 1.6837,
-          "contribution_pct": 0.0842
+          "price_prev": 201.8,
+          "price_today": 200.2,
+          "return_pct": -0.7929,
+          "contribution_pct": -0.0396
+        },
+        {
+          "ticker": "FLT",
+          "type": "Action",
+          "weight_pct": 5.0,
+          "price_prev": 463.55,
+          "price_today": 465.63,
+          "return_pct": 0.4487,
+          "contribution_pct": 0.0224
+        },
+        {
+          "ticker": "LAUR",
+          "type": "Action",
+          "weight_pct": 5.0,
+          "price_prev": 33.97,
+          "price_today": 33.78,
+          "return_pct": -0.5593,
+          "contribution_pct": -0.028
         }
       ],
-      "total_portfolio_return_pct": 0.0652,
+      "total_portfolio_return_pct": -0.344,
       "formula_explanation": "Σ (weight_i × return_i) pour tous les actifs"
     }
   ],
@@ -1033,41 +1033,41 @@
     {
       "asset_type": "Action",
       "ticker": "AENA",
-      "date": "2026-09-03",
-      "prev_date": "2026-09-02",
-      "close_J": 25.8,
-      "close_J_minus_1": 25.68,
-      "formula": "(25.8000 / 25.6800) - 1",
-      "daily_return_pct": 0.4673,
+      "date": "2026-09-07",
+      "prev_date": "2026-09-04",
+      "close_J": 25.48,
+      "close_J_minus_1": 25.82,
+      "formula": "(25.4800 / 25.8200) - 1",
+      "daily_return_pct": -1.3168,
       "weight_pct": 5.0,
-      "contribution_pct": 0.0234,
-      "explanation": "Le 2026-09-03, AENA (Action) a clôturé à 25.8 vs 25.68 le 2026-09-02, soit un rendement de 0.47%"
+      "contribution_pct": -0.0658,
+      "explanation": "Le 2026-09-07, AENA (Action) a clôturé à 25.48 vs 25.82 le 2026-09-04, soit un rendement de -1.32%"
     },
     {
       "asset_type": "ETF",
       "ticker": "IEMG",
-      "date": "2026-09-03",
-      "prev_date": "2026-09-02",
-      "close_J": 82.29,
-      "close_J_minus_1": 81.93,
-      "formula": "(82.2900 / 81.9300) - 1",
-      "daily_return_pct": 0.4394,
+      "date": "2026-09-07",
+      "prev_date": "2026-09-04",
+      "close_J": 83.65,
+      "close_J_minus_1": 83.65,
+      "formula": "(83.6500 / 83.6500) - 1",
+      "daily_return_pct": 0.0,
       "weight_pct": 15.0,
-      "contribution_pct": 0.0659,
-      "explanation": "Le 2026-09-03, IEMG (ETF) a clôturé à 82.29 vs 81.93 le 2026-09-02, soit un rendement de 0.44%"
+      "contribution_pct": 0.0,
+      "explanation": "Le 2026-09-07, IEMG (ETF) a clôturé à 83.65 vs 83.65 le 2026-09-04, soit un rendement de 0.00%"
     },
     {
       "asset_type": "Benchmark",
       "ticker": "AGG",
-      "date": "2026-09-03",
-      "prev_date": "2026-09-02",
-      "close_J": 96.95,
-      "close_J_minus_1": 96.84,
-      "formula": "(96.9500 / 96.8400) - 1",
-      "daily_return_pct": 0.1136,
+      "date": "2026-09-07",
+      "prev_date": "2026-09-04",
+      "close_J": 97.0,
+      "close_J_minus_1": 97.0,
+      "formula": "(97.0000 / 97.0000) - 1",
+      "daily_return_pct": 0.0,
       "weight_pct": 0,
       "contribution_pct": null,
-      "explanation": "Le 2026-09-03, AGG (Benchmark) a clôturé à 96.95 vs 96.84 le 2026-09-02, soit un rendement de 0.11%"
+      "explanation": "Le 2026-09-07, AGG (Benchmark) a clôturé à 97.0 vs 97.0 le 2026-09-04, soit un rendement de 0.00%"
     }
   ],
   "profiles_summary": {
@@ -1098,7 +1098,7 @@
           5.0
         ],
         [
-          "LAUR",
+          "GTT",
           5.0
         ]
       ]
@@ -1170,31 +1170,31 @@
   },
   "backtest_results_summary": {
     "Agressif": {
-      "gross_return_pct": -1.73,
-      "net_return_pct": -1.73,
-      "volatility_pct": 7.78,
+      "gross_return_pct": -1.55,
+      "net_return_pct": -1.55,
+      "volatility_pct": 7.81,
       "max_drawdown_pct": -4.92,
       "benchmark_symbol": "QQQ",
-      "benchmark_return_pct": -7.33,
-      "excess_return_pct": 5.6
+      "benchmark_return_pct": -8.98,
+      "excess_return_pct": 7.42
     },
     "Modéré": {
-      "gross_return_pct": 1.74,
-      "net_return_pct": 1.74,
-      "volatility_pct": 3.27,
+      "gross_return_pct": 2.07,
+      "net_return_pct": 2.07,
+      "volatility_pct": 3.25,
       "max_drawdown_pct": -1.1,
       "benchmark_symbol": "URTH",
-      "benchmark_return_pct": -4.42,
-      "excess_return_pct": 6.16
+      "benchmark_return_pct": -5.51,
+      "excess_return_pct": 7.58
     },
     "Stable": {
-      "gross_return_pct": 1.74,
-      "net_return_pct": 1.74,
-      "volatility_pct": 1.28,
+      "gross_return_pct": 1.97,
+      "net_return_pct": 1.97,
+      "volatility_pct": 1.26,
       "max_drawdown_pct": -0.25,
       "benchmark_symbol": "AGG",
-      "benchmark_return_pct": -1.85,
-      "excess_return_pct": 3.58
+      "benchmark_return_pct": -1.46,
+      "excess_return_pct": 3.43
     }
   },
   "uniformity_proof": {
