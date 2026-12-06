@@ -1,35 +1,55 @@
 {
   "Agressif": {
-    "Commentaire": "Ce portefeuille modèle Agressif présente une allocation orientée croissance avec une volatilité cible élevée. La diversification sectorielle et géographique vise à capturer le potentiel de hausse des marchés actions. Toutefois, ce profil comporte un risque de perte en capital significatif en cas de correction des marchés. La volatilité historique peut entraîner des variations importantes de la valeur du portefeuille à court terme. Ce portefeuille compte 11 lignes avec une volatilité estimée de 12.3%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille modèle Agressif présente une allocation orientée croissance avec une volatilité cible élevée. La diversification sectorielle et géographique vise à capturer le potentiel de hausse des marchés actions. Toutefois, ce profil comporte un risque de perte en capital significatif en cas de correction des marchés. La volatilité historique peut entraîner des variations importantes de la valeur du portefeuille à court terme. Ce portefeuille compte 10 lignes avec une volatilité estimée de 12.35%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
-      "TENARIS S.A. (TEN)": "13.1%",
-      "NEW YORK TIMES CO. (NYT)": "12.4%",
+      "NEW YORK TIMES CO. (NYT)": "13.0%",
+      "TENARIS S.A. (TEN)": "13.0%",
       "ARCH CAPITAL GROUP LTD (ACGL)": "12.1%",
       "VICTORY CAPITAL HOLDINGS, INC. CLASS A (VCTR)": "11.3%",
       "SNAP-ON INC. (SNA)": "5.2%",
-      "EOG RESOURCES, INC. (EOG)": "5.0%"
+      "EOG RESOURCES, INC. (EOG)": "4.8%"
     },
     "ETF": {
-      "Invesco Global Buyback Achievers UCITS ETF (BBCK)": "12.4%",
-      "Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": "10.2%",
-      "Amundi S&P World Utilities Screened UCITS ETF Acc (MWOH)": "5.4%",
-      "iShares MSCI Europe Health Care Sector UCITS ETF (ESIH)": "12.9%"
+      "iShares MSCI Europe Health Care Sector UCITS ETF (ESIH)": "13.0%",
+      "Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": "9.8%",
+      "Amundi S&P World Utilities Screened UCITS ETF Acc (MWOH)": "4.8%",
+      "Invesco Global Buyback Achievers UCITS ETF (BBCK)": "13.0%"
     },
     "Obligations": {},
     "Crypto": {},
     "_tickers": {
-      "TEN": 0.1307058113814599,
-      "BBCK": 0.12417052081238689,
-      "NYT": 0.12417052081238689,
-      "ACGL": 0.12075206113010255,
-      "VCTR": 0.11301025537904685,
-      "FLXX": 0.10164890408204302,
-      "MWOH": 0.05358938266639855,
-      "SNA": 0.05157852402976071,
-      "EOG": 0.04956766539312286,
-      "ESIH": 0.13080635431329177
+      "BBCK": 0.13,
+      "NYT": 0.13,
+      "TEN": 0.13,
+      "ACGL": 0.1211,
+      "VCTR": 0.113,
+      "FLXX": 0.09820000000000001,
+      "SNA": 0.0519,
+      "MWOH": 0.0479,
+      "EOG": 0.0479,
+      "ESIH": 0.13
     },
     "_tickers_meta": {
+      "BBCK": {
+        "weight": 0.13,
+        "category": "ETF",
+        "name": "Invesco Global Buyback Achievers UCITS ETF",
+        "asset_ids": [
+          "Invesco Global Buyback Achievers UCITS ETF"
+        ],
+        "industry": "",
+        "beta": null
+      },
+      "NYT": {
+        "weight": 0.13,
+        "category": "Actions",
+        "name": "NEW YORK TIMES CO.",
+        "asset_ids": [
+          "EQ_749"
+        ],
+        "industry": "Publishing",
+        "beta": 0.91
+      },
       "TEN": {
         "weight": 0.13,
         "category": "Actions",
@@ -40,28 +60,8 @@
         "industry": "Oil & Gas Equipment & Services",
         "beta": 1.01
       },
-      "BBCK": {
-        "weight": 0.1235,
-        "category": "ETF",
-        "name": "Invesco Global Buyback Achievers UCITS ETF",
-        "asset_ids": [
-          "Invesco Global Buyback Achievers UCITS ETF"
-        ],
-        "industry": "",
-        "beta": null
-      },
-      "NYT": {
-        "weight": 0.1235,
-        "category": "Actions",
-        "name": "NEW YORK TIMES CO.",
-        "asset_ids": [
-          "EQ_749"
-        ],
-        "industry": "Publishing",
-        "beta": 0.91
-      },
       "ACGL": {
-        "weight": 0.1201,
+        "weight": 0.1211,
         "category": "Actions",
         "name": "ARCH CAPITAL GROUP LTD",
         "asset_ids": [
@@ -71,7 +71,7 @@
         "beta": 0.46
       },
       "VCTR": {
-        "weight": 0.1124,
+        "weight": 0.113,
         "category": "Actions",
         "name": "VICTORY CAPITAL HOLDINGS, INC. CLASS A",
         "asset_ids": [
@@ -81,7 +81,7 @@
         "beta": 1.08
       },
       "FLXX": {
-        "weight": 0.1011,
+        "weight": 0.09820000000000001,
         "category": "ETF",
         "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
         "asset_ids": [
@@ -90,18 +90,8 @@
         "industry": "",
         "beta": null
       },
-      "MWOH": {
-        "weight": 0.0533,
-        "category": "ETF",
-        "name": "Amundi S&P World Utilities Screened UCITS ETF Acc",
-        "asset_ids": [
-          "Amundi S&P World Utilities Screened UCITS ETF Acc"
-        ],
-        "industry": "",
-        "beta": null
-      },
       "SNA": {
-        "weight": 0.0513,
+        "weight": 0.0519,
         "category": "Actions",
         "name": "SNAP-ON INC.",
         "asset_ids": [
@@ -110,8 +100,18 @@
         "industry": "Tools & Accessories",
         "beta": 0.83
       },
+      "MWOH": {
+        "weight": 0.0479,
+        "category": "ETF",
+        "name": "Amundi S&P World Utilities Screened UCITS ETF Acc",
+        "asset_ids": [
+          "Amundi S&P World Utilities Screened UCITS ETF Acc"
+        ],
+        "industry": "",
+        "beta": null
+      },
       "EOG": {
-        "weight": 0.0493,
+        "weight": 0.0479,
         "category": "Actions",
         "name": "EOG RESOURCES, INC.",
         "asset_ids": [
@@ -120,18 +120,8 @@
         "industry": "Oil & Gas E&P",
         "beta": 0.51
       },
-      "EXEL": {
-        "weight": 0.0054,
-        "category": "Actions",
-        "name": "EXELIXIS INC.",
-        "asset_ids": [
-          "EQ_2031"
-        ],
-        "industry": "Biotechnology",
-        "beta": 0.61
-      },
       "ESIH": {
-        "weight": 0.1301,
+        "weight": 0.13,
         "category": "ETF",
         "name": "iShares MSCI Europe Health Care Sector UCITS ETF",
         "asset_ids": [
@@ -144,7 +134,7 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 12.3,
+      "vol_realized": 12.35,
       "vol_target": 24.0,
       "covariance_trustworthy": true,
       "returns_coverage_pct": 96.0,
@@ -152,31 +142,30 @@
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Agressif) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique."
     },
     "_tickers_pricing": {
+      "BBCK": 0.13,
+      "NYT": 0.13,
       "TEN": 0.13,
-      "BBCK": 0.1235,
-      "NYT": 0.1235,
-      "ACGL": 0.1201,
-      "VCTR": 0.1124,
-      "FLXX": 0.1011,
-      "MWOH": 0.0533,
-      "SNA": 0.0513,
-      "EOG": 0.0493,
-      "EXEL": 0.0054,
-      "ESIH": 0.1301
+      "ACGL": 0.1211,
+      "VCTR": 0.113,
+      "FLXX": 0.09820000000000001,
+      "SNA": 0.0519,
+      "MWOH": 0.0479,
+      "EOG": 0.0479,
+      "ESIH": 0.13
     },
     "_unpriced_assets": [],
     "_pricing_coverage_pct": 100.0,
     "_numeric_weights": {
-      "Actions:TENARIS S.A. (TEN)": 13.1,
-      "ETF:Invesco Global Buyback Achievers UCITS ETF (BBCK)": 12.4,
-      "Actions:NEW YORK TIMES CO. (NYT)": 12.4,
+      "Actions:NEW YORK TIMES CO. (NYT)": 13.0,
+      "Actions:TENARIS S.A. (TEN)": 13.0,
+      "ETF:iShares MSCI Europe Health Care Sector UCITS ETF (ESIH)": 13.0,
       "Actions:ARCH CAPITAL GROUP LTD (ACGL)": 12.1,
       "Actions:VICTORY CAPITAL HOLDINGS, INC. CLASS A (VCTR)": 11.3,
-      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 10.2,
-      "ETF:Amundi S&P World Utilities Screened UCITS ETF Acc (MWOH)": 5.4,
+      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 9.8,
       "Actions:SNAP-ON INC. (SNA)": 5.2,
-      "Actions:EOG RESOURCES, INC. (EOG)": 5.0,
-      "ETF:iShares MSCI Europe Health Care Sector UCITS ETF (ESIH)": 12.9
+      "ETF:Amundi S&P World Utilities Screened UCITS ETF Acc (MWOH)": 4.8,
+      "Actions:EOG RESOURCES, INC. (EOG)": 4.8,
+      "ETF:Invesco Global Buyback Achievers UCITS ETF (BBCK)": 13.0
     },
     "_constraint_report": {
       "hard_constraints": [],
@@ -195,15 +184,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 24.0,
-            "observed": 12.3,
-            "slack": -5.7,
+            "observed": 12.35,
+            "slack": -5.65,
             "binding": false,
             "status": "CRITICAL",
             "details": {
               "tolerance": 6.0,
               "range_min": 18.0,
               "range_max": 30.0,
-              "diff_from_target": -11.7
+              "diff_from_target": -11.65
             }
           },
           {
@@ -235,44 +224,40 @@
             "name": "max_single_position",
             "constraint_type": "max",
             "cap": 13.0,
-            "observed": 13.1,
-            "slack": -0.1,
-            "binding": false,
-            "status": "VIOLATED",
+            "observed": 13.0,
+            "slack": 0.0,
+            "binding": true,
+            "status": "BINDING",
             "details": {
               "largest_position": {
                 "id": "iShares MSCI Europe Health Care Sector UCITS ETF",
                 "name": "iShares MSCI Europe Health Care Sector U",
-                "weight": 13.1
+                "weight": 13.0
               },
               "positions_above_10pct": [
                 {
-                  "id": "EQ_1422",
-                  "weight": 12.01
+                  "id": "iShares MSCI Europe Health Care Sector UCITS ETF",
+                  "weight": 13.0
                 },
                 {
                   "id": "Invesco Global Buyback Achievers UCITS ETF",
-                  "weight": 12.35
+                  "weight": 13.0
                 },
                 {
-                  "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
-                  "weight": 10.08
-                },
-                {
-                  "id": "iShares MSCI Europe Health Care Sector UCITS ETF",
-                  "weight": 13.1
-                },
-                {
-                  "id": "EQ_749",
-                  "weight": 12.35
+                  "id": "EQ_1422",
+                  "weight": 12.11
                 },
                 {
                   "id": "EQ_1676",
-                  "weight": 11.21
+                  "weight": 11.3
+                },
+                {
+                  "id": "EQ_749",
+                  "weight": 13.0
                 },
                 {
                   "id": "EQ_3315",
-                  "weight": 13.1
+                  "weight": 13.0
                 }
               ]
             }
@@ -281,21 +266,21 @@
             "name": "max_sector",
             "constraint_type": "max",
             "cap": 35.0,
-            "observed": 46.08,
-            "slack": -11.08,
+            "observed": 46.39,
+            "slack": -11.39,
             "binding": false,
             "status": "CRITICAL",
             "details": {
               "most_concentrated": "Unknown",
               "counts_in_max_sector": {
-                "Unknown": 46.08,
-                "Diversified": 40.83,
-                "Energie": 13.1
+                "Unknown": 46.39,
+                "Diversified": 40.61,
+                "Energie": 13.0
               },
               "all_sectors": {
-                "Unknown": 46.08,
-                "Diversified": 40.83,
-                "Energie": 13.1
+                "Unknown": 46.39,
+                "Diversified": 40.61,
+                "Energie": 13.0
               },
               "scope": "EQUITY_LIKE only (excludes Bonds)"
             }
@@ -304,21 +289,21 @@
             "name": "max_region",
             "constraint_type": "max",
             "cap": 50.0,
-            "observed": 46.08,
-            "slack": 3.92,
+            "observed": 46.39,
+            "slack": 3.61,
             "binding": false,
             "status": "OK",
             "details": {
               "most_concentrated": "Etats-Unis",
               "counts_in_max_region": {
-                "Etats-Unis": 46.08,
-                "Global": 40.83,
-                "Italie": 13.1
+                "Etats-Unis": 46.39,
+                "Global": 40.61,
+                "Italie": 13.0
               },
               "all_regions": {
-                "Etats-Unis": 46.08,
-                "Global": 40.83,
-                "Italie": 13.1
+                "Etats-Unis": 46.39,
+                "Global": 40.61,
+                "Italie": 13.0
               },
               "scope": "EQUITY_LIKE + LEVERAGED only"
             }
@@ -327,18 +312,18 @@
             "name": "min_assets",
             "constraint_type": "min",
             "cap": 10,
-            "observed": 11,
-            "slack": 1,
-            "binding": false,
-            "status": "OK",
+            "observed": 10,
+            "slack": 0,
+            "binding": true,
+            "status": "BINDING",
             "details": {}
           },
           {
             "name": "max_assets",
             "constraint_type": "max",
             "cap": 18,
-            "observed": 11,
-            "slack": 7,
+            "observed": 10,
+            "slack": 8,
             "binding": false,
             "status": "OK",
             "details": {}
@@ -347,15 +332,15 @@
             "name": "bucket_core",
             "constraint_type": "range",
             "cap": 50.0,
-            "observed": 40.83,
-            "slack": 9.17,
+            "observed": 40.61,
+            "slack": 9.39,
             "binding": false,
             "status": "OK",
             "details": {
               "range_min": 30.0,
               "range_max": 50.0,
-              "slack_from_min": 10.83,
-              "slack_from_max": 9.17,
+              "slack_from_min": 10.61,
+              "slack_from_max": 9.39,
               "outside_range": false,
               "is_indicator": true
             }
@@ -364,15 +349,15 @@
             "name": "bucket_satellite",
             "constraint_type": "range",
             "cap": 55.0,
-            "observed": 54.08,
-            "slack": 0.92,
+            "observed": 54.2,
+            "slack": 0.8,
             "binding": true,
             "status": "BINDING",
             "details": {
               "range_min": 35.0,
               "range_max": 55.0,
-              "slack_from_min": 19.08,
-              "slack_from_max": 0.92,
+              "slack_from_min": 19.2,
+              "slack_from_max": 0.8,
               "outside_range": false,
               "is_indicator": true
             }
@@ -381,15 +366,15 @@
             "name": "bucket_defensive",
             "constraint_type": "range",
             "cap": 15.0,
-            "observed": 5.1,
-            "slack": 0.1,
+            "observed": 5.19,
+            "slack": 0.19,
             "binding": true,
             "status": "BINDING",
             "details": {
               "range_min": 5.0,
               "range_max": 15.0,
-              "slack_from_min": 0.1,
-              "slack_from_max": 9.9,
+              "slack_from_min": 0.19,
+              "slack_from_max": 9.81,
               "outside_range": false,
               "is_indicator": true
             }
@@ -440,52 +425,52 @@
         ],
         "summary": {
           "total": 14,
-          "ok": 10,
-          "binding": 0,
-          "violated": 1,
+          "ok": 9,
+          "binding": 2,
+          "violated": 0,
           "critical": 3
         },
-        "quality_score": 67.1,
+        "quality_score": 71.4,
         "recommendations": [
           "🔴 CRITICAL: volatility violated by 5.7% — immediate action required",
           "🔴 CRITICAL: bonds_min violated by 10.0% — immediate action required",
-          "🟠 VIOLATED: max_single_position exceeded by 0.1% — reduce exposure",
-          "🔴 CRITICAL: max_sector violated by 11.1% — immediate action required"
+          "🟡 BINDING: max_single_position at 13.0% (cap=13.0%) — monitor closely",
+          "🔴 CRITICAL: max_sector violated by 11.4% — immediate action required"
         ],
         "exposures": {
           "by_category": {
-            "Actions": 59.18,
-            "ETF": 40.83
+            "Actions": 59.39,
+            "ETF": 40.61
           },
           "by_sector": {
-            "Unknown": 46.08,
-            "Diversified": 40.83,
-            "Energie": 13.1
+            "Unknown": 46.39,
+            "Diversified": 40.61,
+            "Energie": 13.0
           },
           "by_region": {
-            "Etats-Unis": 46.08,
-            "Global": 40.83,
-            "Italie": 13.1
+            "Etats-Unis": 46.39,
+            "Global": 40.61,
+            "Italie": 13.0
           },
           "by_risk_bucket": {
-            "equity_like": 100.01
+            "equity_like": 100.0
           },
           "by_role": {
-            "core": 40.83,
-            "satellite": 54.08,
-            "defensive": 5.1,
+            "core": 40.61,
+            "satellite": 54.2,
+            "defensive": 5.19,
             "lottery": 0.0,
             "unknown": 0.0
           },
           "concentration": {
-            "hhi": 1098.0,
+            "hhi": 1120.0,
             "hhi_interpretation": "diversified",
-            "effective_n": 9.11,
-            "n_positions": 11,
-            "top_5_weight": 62.91,
-            "top_10_weight": 99.5,
-            "largest_position": 13.1,
-            "smallest_position": 0.51,
+            "effective_n": 8.93,
+            "n_positions": 10,
+            "top_5_weight": 64.11,
+            "top_10_weight": 100.0,
+            "largest_position": 13.0,
+            "smallest_position": 4.79,
             "thresholds": {
               "well_diversified": "HHI < 1000",
               "diversified": "HHI 1000-1500",
@@ -500,7 +485,7 @@
             "id": "iShares MSCI Europe Health Care Sector UCITS ETF",
             "ticker": "ESIH",
             "name": "iShares MSCI Europe Health Care Sector UCITS ETF",
-            "weight_pct": 13.1,
+            "weight_pct": 13.0,
             "category": "ETF",
             "risk_bucket": "equity_like",
             "sector": "Diversified",
@@ -508,21 +493,10 @@
             "exchange": null
           },
           {
-            "id": "EQ_3315",
-            "ticker": "TEN",
-            "name": "TENARIS S.A.",
-            "weight_pct": 13.1,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Energie",
-            "region": "Italie",
-            "exchange": null
-          },
-          {
             "id": "Invesco Global Buyback Achievers UCITS ETF",
             "ticker": "BBCK",
             "name": "Invesco Global Buyback Achievers UCITS ETF",
-            "weight_pct": 12.35,
+            "weight_pct": 13.0,
             "category": "ETF",
             "risk_bucket": "equity_like",
             "sector": "Diversified",
@@ -533,7 +507,7 @@
             "id": "EQ_749",
             "ticker": "NYT",
             "name": "NEW YORK TIMES CO.",
-            "weight_pct": 12.35,
+            "weight_pct": 13.0,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -541,10 +515,21 @@
             "exchange": null
           },
           {
+            "id": "EQ_3315",
+            "ticker": "TEN",
+            "name": "TENARIS S.A.",
+            "weight_pct": 13.0,
+            "category": "Actions",
+            "risk_bucket": "equity_like",
+            "sector": "Energie",
+            "region": "Italie",
+            "exchange": null
+          },
+          {
             "id": "EQ_1422",
             "ticker": "ACGL",
             "name": "ARCH CAPITAL GROUP LTD",
-            "weight_pct": 12.01,
+            "weight_pct": 12.11,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -555,7 +540,7 @@
             "id": "EQ_1676",
             "ticker": "VCTR",
             "name": "VICTORY CAPITAL HOLDINGS, INC. CLASS A",
-            "weight_pct": 11.21,
+            "weight_pct": 11.3,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -566,18 +551,7 @@
             "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
             "ticker": "FLXX",
             "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
-            "weight_pct": 10.08,
-            "category": "ETF",
-            "risk_bucket": "equity_like",
-            "sector": "Diversified",
-            "region": "Global",
-            "exchange": null
-          },
-          {
-            "id": "Amundi S&P World Utilities Screened UCITS ETF Acc",
-            "ticker": "MWOH",
-            "name": "Amundi S&P World Utilities Screened UCITS ETF Acc",
-            "weight_pct": 5.3,
+            "weight_pct": 9.82,
             "category": "ETF",
             "risk_bucket": "equity_like",
             "sector": "Diversified",
@@ -588,29 +562,29 @@
             "id": "EQ_1192",
             "ticker": "SNA",
             "name": "SNAP-ON INC.",
-            "weight_pct": 5.1,
+            "weight_pct": 5.19,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
             "region": "Etats-Unis",
+            "exchange": null
+          },
+          {
+            "id": "Amundi S&P World Utilities Screened UCITS ETF Acc",
+            "ticker": "MWOH",
+            "name": "Amundi S&P World Utilities Screened UCITS ETF Acc",
+            "weight_pct": 4.79,
+            "category": "ETF",
+            "risk_bucket": "equity_like",
+            "sector": "Diversified",
+            "region": "Global",
             "exchange": null
           },
           {
             "id": "EQ_38",
             "ticker": "EOG",
             "name": "EOG RESOURCES, INC.",
-            "weight_pct": 4.9,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Unknown",
-            "region": "Etats-Unis",
-            "exchange": null
-          },
-          {
-            "id": "EQ_2031",
-            "ticker": "EXEL",
-            "name": "EXELIXIS INC.",
-            "weight_pct": 0.51,
+            "weight_pct": 4.79,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -619,14 +593,14 @@
           }
         ],
         "execution_summary": {
-          "n_positions": 11,
+          "n_positions": 10,
           "n_exchanges": 0,
           "exchanges": [],
-          "total_weight": 100.01,
-          "missing_isin": 7,
+          "total_weight": 100.0,
+          "missing_isin": 6,
           "missing_ticker": 0,
           "data_quality": {
-            "isin_coverage": 36.4,
+            "isin_coverage": 40.0,
             "ticker_coverage": 100.0
           },
           "ready_for_execution": true
@@ -635,38 +609,38 @@
     },
     "_exposures": {
       "by_category": {
-        "Actions": 59.18,
-        "ETF": 40.83
+        "Actions": 59.39,
+        "ETF": 40.61
       },
       "by_sector": {
-        "Unknown": 46.08,
-        "Diversified": 40.83,
-        "Energie": 13.1
+        "Unknown": 46.39,
+        "Diversified": 40.61,
+        "Energie": 13.0
       },
       "by_region": {
-        "Etats-Unis": 46.08,
-        "Global": 40.83,
-        "Italie": 13.1
+        "Etats-Unis": 46.39,
+        "Global": 40.61,
+        "Italie": 13.0
       },
       "by_risk_bucket": {
-        "equity_like": 100.01
+        "equity_like": 100.0
       },
       "by_role": {
-        "core": 40.83,
-        "satellite": 54.08,
-        "defensive": 5.1,
+        "core": 40.61,
+        "satellite": 54.2,
+        "defensive": 5.19,
         "lottery": 0.0,
         "unknown": 0.0
       },
       "concentration": {
-        "hhi": 1098.0,
+        "hhi": 1120.0,
         "hhi_interpretation": "diversified",
-        "effective_n": 9.11,
-        "n_positions": 11,
-        "top_5_weight": 62.91,
-        "top_10_weight": 99.5,
-        "largest_position": 13.1,
-        "smallest_position": 0.51,
+        "effective_n": 8.93,
+        "n_positions": 10,
+        "top_5_weight": 64.11,
+        "top_10_weight": 100.0,
+        "largest_position": 13.0,
+        "smallest_position": 4.79,
         "thresholds": {
           "well_diversified": "HHI < 1000",
           "diversified": "HHI 1000-1500",
@@ -677,14 +651,14 @@
       }
     },
     "_execution_summary": {
-      "n_positions": 11,
+      "n_positions": 10,
       "n_exchanges": 0,
       "exchanges": [],
-      "total_weight": 100.01,
-      "missing_isin": 7,
+      "total_weight": 100.0,
+      "missing_isin": 6,
       "missing_ticker": 0,
       "data_quality": {
-        "isin_coverage": 36.4,
+        "isin_coverage": 40.0,
         "ticker_coverage": 100.0
       },
       "ready_for_execution": true
@@ -695,44 +669,42 @@
     ]
   },
   "Modéré": {
-    "Commentaire": "Ce portefeuille modèle Modéré combine des actifs de croissance et des instruments à revenu fixe pour un équilibre rendement/risque. L'allocation vise une volatilité intermédiaire tout en maintenant un potentiel de performance. Le risque de perte en capital existe, notamment en période de stress de marché. La corrélation entre classes d'actifs peut augmenter en période de crise, réduisant les bénéfices de la diversification. Ce portefeuille compte 10 lignes avec une volatilité estimée de 11.39%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille modèle Modéré combine des actifs de croissance et des instruments à revenu fixe pour un équilibre rendement/risque. L'allocation vise une volatilité intermédiaire tout en maintenant un potentiel de performance. Le risque de perte en capital existe, notamment en période de stress de marché. La corrélation entre classes d'actifs peut augmenter en période de crise, réduisant les bénéfices de la diversification. Ce portefeuille compte 7 lignes avec une volatilité estimée de 11.31%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
-      "CINCINNATI FINANCIAL CORPORATION (CINF)": "15.0%",
       "SNAP-ON INC. (SNA)": "15.0%",
-      "SEI INVESTMENTS COMPANY (SEIC)": "11.8%",
-      "ESSENT GROUP LTD. (ESNT)": "9.1%",
-      "GAZTRANSPORT ET TECHNIGAZ SA (GTT)": "3.9%"
+      "CINCINNATI FINANCIAL CORPORATION (CINF)": "14.7%",
+      "SEI INVESTMENTS COMPANY (SEIC)": "14.0%",
+      "ESSENT GROUP LTD. (ESNT)": "11.3%"
     },
     "ETF": {
-      "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc) (JGSC)": "15.0%",
       "Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": "15.0%",
-      "Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": "15.2%"
+      "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc) (JGSC)": "15.0%",
+      "Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": "15.0%"
     },
     "Obligations": {},
     "Crypto": {},
     "_tickers": {
-      "SNA": 0.15076072554484396,
-      "FLXX": 0.15076072554484396,
-      "CINF": 0.15,
-      "JGSC": 0.14962477726504317,
-      "SEIC": 0.11822600173619044,
-      "ESNT": 0.09120596701238176,
-      "GTT": 0.0386610773518527,
-      "XSX7": 0.15076072554484396
+      "XSX7": 0.15,
+      "FLXX": 0.15,
+      "JGSC": 0.15,
+      "CINF": 0.1474,
+      "SEIC": 0.14,
+      "ESNT": 0.11259999999999999,
+      "SNA": 0.15
     },
     "_tickers_meta": {
-      "SNA": {
+      "XSX7": {
         "weight": 0.15,
-        "category": "Actions",
-        "name": "SNAP-ON INC.",
+        "category": "ETF",
+        "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
         "asset_ids": [
-          "EQ_1192"
+          "Xtrackers Stoxx Europe 600 UCITS ETF 1D"
         ],
-        "industry": "Tools & Accessories",
-        "beta": 0.83
+        "industry": "",
+        "beta": null
       },
       "FLXX": {
-        "weight": 0.14800000000000002,
+        "weight": 0.15,
         "category": "ETF",
         "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
         "asset_ids": [
@@ -741,18 +713,8 @@
         "industry": "",
         "beta": null
       },
-      "CINF": {
-        "weight": 0.1452,
-        "category": "Actions",
-        "name": "CINCINNATI FINANCIAL CORPORATION",
-        "asset_ids": [
-          "EQ_1985"
-        ],
-        "industry": "Insurance - Property & Casualty",
-        "beta": 0.65
-      },
       "JGSC": {
-        "weight": 0.1401,
+        "weight": 0.15,
         "category": "ETF",
         "name": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
         "asset_ids": [
@@ -761,8 +723,18 @@
         "industry": "",
         "beta": null
       },
+      "CINF": {
+        "weight": 0.1474,
+        "category": "Actions",
+        "name": "CINCINNATI FINANCIAL CORPORATION",
+        "asset_ids": [
+          "EQ_1985"
+        ],
+        "industry": "Insurance - Property & Casualty",
+        "beta": 0.65
+      },
       "SEIC": {
-        "weight": 0.1107,
+        "weight": 0.14,
         "category": "Actions",
         "name": "SEI INVESTMENTS COMPANY",
         "asset_ids": [
@@ -772,7 +744,7 @@
         "beta": 0.98
       },
       "ESNT": {
-        "weight": 0.08539999999999999,
+        "weight": 0.11259999999999999,
         "category": "Actions",
         "name": "ESSENT GROUP LTD.",
         "asset_ids": [
@@ -781,51 +753,21 @@
         "industry": "Insurance - Specialty",
         "beta": 0.8
       },
-      "GTT": {
-        "weight": 0.0362,
+      "SNA": {
+        "weight": 0.15,
         "category": "Actions",
-        "name": "GAZTRANSPORT ET TECHNIGAZ SA",
+        "name": "SNAP-ON INC.",
         "asset_ids": [
-          "EQ_2904"
+          "EQ_1192"
         ],
-        "industry": "Oil & Gas Equipment & Services",
-        "beta": 0.61
-      },
-      "TRV": {
-        "weight": 0.0179,
-        "category": "Actions",
-        "name": "THE TRAVELERS COMPANIES, INC.",
-        "asset_ids": [
-          "EQ_128"
-        ],
-        "industry": "Insurance - Property & Casualty",
-        "beta": 0.6
-      },
-      "ACGL": {
-        "weight": 0.0166,
-        "category": "Actions",
-        "name": "ARCH CAPITAL GROUP LTD",
-        "asset_ids": [
-          "EQ_1422"
-        ],
-        "industry": "Insurance - Diversified",
-        "beta": 0.46
-      },
-      "XSX7": {
-        "weight": 0.1499,
-        "category": "ETF",
-        "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
-        "asset_ids": [
-          "Xtrackers Stoxx Europe 600 UCITS ETF 1D"
-        ],
-        "industry": "",
-        "beta": null
+        "industry": "Tools & Accessories",
+        "beta": 0.83
       }
     },
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 11.39,
+      "vol_realized": 11.31,
       "vol_target": 11.0,
       "covariance_trustworthy": true,
       "returns_coverage_pct": 88.0,
@@ -833,28 +775,24 @@
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Modéré) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique."
     },
     "_tickers_pricing": {
-      "SNA": 0.15,
-      "FLXX": 0.14800000000000002,
-      "CINF": 0.1452,
-      "JGSC": 0.1401,
-      "SEIC": 0.1107,
-      "ESNT": 0.08539999999999999,
-      "GTT": 0.0362,
-      "TRV": 0.0179,
-      "ACGL": 0.0166,
-      "XSX7": 0.1499
+      "XSX7": 0.15,
+      "FLXX": 0.15,
+      "JGSC": 0.15,
+      "CINF": 0.1474,
+      "SEIC": 0.14,
+      "ESNT": 0.11259999999999999,
+      "SNA": 0.15
     },
     "_unpriced_assets": [],
     "_pricing_coverage_pct": 100.0,
     "_numeric_weights": {
-      "Actions:CINCINNATI FINANCIAL CORPORATION (CINF)": 15.0,
+      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 15.0,
       "ETF:JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc) (JGSC)": 15.0,
       "Actions:SNAP-ON INC. (SNA)": 15.0,
-      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 15.0,
-      "Actions:SEI INVESTMENTS COMPANY (SEIC)": 11.8,
-      "Actions:ESSENT GROUP LTD. (ESNT)": 9.1,
-      "Actions:GAZTRANSPORT ET TECHNIGAZ SA (GTT)": 3.9,
-      "ETF:Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": 15.2
+      "Actions:CINCINNATI FINANCIAL CORPORATION (CINF)": 14.7,
+      "Actions:SEI INVESTMENTS COMPANY (SEIC)": 14.0,
+      "Actions:ESSENT GROUP LTD. (ESNT)": 11.3,
+      "ETF:Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": 15.0
     },
     "_constraint_report": {
       "hard_constraints": [],
@@ -873,15 +811,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 11.0,
-            "observed": 11.39,
-            "slack": 2.61,
+            "observed": 11.31,
+            "slack": 2.69,
             "binding": false,
             "status": "OK",
             "details": {
               "tolerance": 3.0,
               "range_min": 8.0,
               "range_max": 14.0,
-              "diff_from_target": 0.39
+              "diff_from_target": 0.31
             }
           },
           {
@@ -913,40 +851,36 @@
             "name": "max_single_position",
             "constraint_type": "max",
             "cap": 15.0,
-            "observed": 18.74,
-            "slack": -3.74,
+            "observed": 25.0,
+            "slack": -10.0,
             "binding": false,
-            "status": "VIOLATED",
+            "status": "CRITICAL",
             "details": {
               "largest_position": {
-                "id": "EQ_1192",
-                "name": "SNAP-ON INC.",
-                "weight": 18.74
+                "id": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
+                "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
+                "weight": 25.0
               },
               "positions_above_10pct": [
                 {
-                  "id": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
-                  "weight": 13.1
-                },
-                {
-                  "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
-                  "weight": 14.8
-                },
-                {
-                  "id": "EQ_1760",
-                  "weight": 10.16
-                },
-                {
-                  "id": "EQ_1985",
-                  "weight": 13.61
+                  "id": "EQ_1192",
+                  "weight": 21.85
                 },
                 {
                   "id": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
-                  "weight": 17.61
+                  "weight": 25.0
                 },
                 {
-                  "id": "EQ_1192",
-                  "weight": 18.74
+                  "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
+                  "weight": 13.7
+                },
+                {
+                  "id": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
+                  "weight": 11.3
+                },
+                {
+                  "id": "EQ_1985",
+                  "weight": 13.37
                 }
               ]
             }
@@ -955,19 +889,19 @@
             "name": "max_sector",
             "constraint_type": "max",
             "cap": 30.0,
-            "observed": 54.48,
-            "slack": -24.48,
+            "observed": 50.0,
+            "slack": -20.0,
             "binding": false,
             "status": "CRITICAL",
             "details": {
               "most_concentrated": "Unknown",
               "counts_in_max_sector": {
-                "Unknown": 54.48,
-                "Diversified": 45.51
+                "Unknown": 50.0,
+                "Diversified": 50.0
               },
               "all_sectors": {
-                "Unknown": 54.48,
-                "Diversified": 45.51
+                "Unknown": 50.0,
+                "Diversified": 50.0
               },
               "scope": "EQUITY_LIKE only (excludes Bonds)"
             }
@@ -976,21 +910,19 @@
             "name": "max_region",
             "constraint_type": "max",
             "cap": 50.0,
-            "observed": 51.77,
-            "slack": -1.77,
-            "binding": false,
-            "status": "VIOLATED",
+            "observed": 50.0,
+            "slack": 0.0,
+            "binding": true,
+            "status": "BINDING",
             "details": {
               "most_concentrated": "Etats-Unis",
               "counts_in_max_region": {
-                "Etats-Unis": 51.77,
-                "Global": 45.51,
-                "France": 2.71
+                "Etats-Unis": 50.0,
+                "Global": 50.0
               },
               "all_regions": {
-                "Etats-Unis": 51.77,
-                "Global": 45.51,
-                "France": 2.71
+                "Etats-Unis": 50.0,
+                "Global": 50.0
               },
               "scope": "EQUITY_LIKE + LEVERAGED only"
             }
@@ -999,18 +931,18 @@
             "name": "min_assets",
             "constraint_type": "min",
             "cap": 10,
-            "observed": 10,
-            "slack": 0,
-            "binding": true,
-            "status": "BINDING",
+            "observed": 7,
+            "slack": -3,
+            "binding": false,
+            "status": "VIOLATED",
             "details": {}
           },
           {
             "name": "max_assets",
             "constraint_type": "max",
             "cap": 18,
-            "observed": 10,
-            "slack": 8,
+            "observed": 7,
+            "slack": 11,
             "binding": false,
             "status": "OK",
             "details": {}
@@ -1019,15 +951,15 @@
             "name": "bucket_core",
             "constraint_type": "range",
             "cap": 70.0,
-            "observed": 80.5,
-            "slack": -10.5,
+            "observed": 78.15,
+            "slack": -8.15,
             "binding": false,
             "status": "OK",
             "details": {
               "range_min": 50.0,
               "range_max": 70.0,
-              "slack_from_min": 30.5,
-              "slack_from_max": -10.5,
+              "slack_from_min": 28.15,
+              "slack_from_max": -8.15,
               "outside_range": true,
               "is_indicator": true
             }
@@ -1036,15 +968,15 @@
             "name": "bucket_satellite",
             "constraint_type": "range",
             "cap": 25.0,
-            "observed": 0.75,
-            "slack": -9.25,
+            "observed": 0,
+            "slack": -10.0,
             "binding": false,
             "status": "OK",
             "details": {
               "range_min": 10.0,
               "range_max": 25.0,
-              "slack_from_min": -9.25,
-              "slack_from_max": 24.25,
+              "slack_from_min": -10.0,
+              "slack_from_max": 25.0,
               "outside_range": true,
               "is_indicator": true
             }
@@ -1053,15 +985,15 @@
             "name": "bucket_defensive",
             "constraint_type": "range",
             "cap": 25.0,
-            "observed": 18.74,
-            "slack": 6.26,
+            "observed": 21.85,
+            "slack": 3.15,
             "binding": false,
             "status": "OK",
             "details": {
               "range_min": 10.0,
               "range_max": 25.0,
-              "slack_from_min": 8.74,
-              "slack_from_max": 6.26,
+              "slack_from_min": 11.85,
+              "slack_from_max": 3.15,
               "outside_range": false,
               "is_indicator": true
             }
@@ -1104,50 +1036,49 @@
           "total": 13,
           "ok": 8,
           "binding": 1,
-          "violated": 2,
-          "critical": 2
+          "violated": 1,
+          "critical": 3
         },
-        "quality_score": 64.6,
+        "quality_score": 63.1,
         "recommendations": [
           "🔴 CRITICAL: bonds_min violated by 15.0% — immediate action required",
-          "🟠 VIOLATED: max_single_position exceeded by 3.7% — reduce exposure",
-          "🔴 CRITICAL: max_sector violated by 24.5% — immediate action required",
-          "🟠 VIOLATED: max_region exceeded by 1.8% — reduce exposure",
-          "ℹ️ INFO: bucket_core is 10.5% outside target range (indicator only)"
+          "🔴 CRITICAL: max_single_position violated by 10.0% — immediate action required",
+          "🔴 CRITICAL: max_sector violated by 20.0% — immediate action required",
+          "🟡 BINDING: max_region at 50.0% (cap=50.0%) — monitor closely",
+          "🟠 VIOLATED: min_assets exceeded by 3.0% — reduce exposure"
         ],
         "exposures": {
           "by_category": {
-            "Actions": 54.48,
-            "ETF": 45.51
+            "Actions": 50.0,
+            "ETF": 50.0
           },
           "by_sector": {
-            "Unknown": 54.48,
-            "Diversified": 45.51
+            "Unknown": 50.0,
+            "Diversified": 50.0
           },
           "by_region": {
-            "Etats-Unis": 51.77,
-            "Global": 45.51,
-            "France": 2.71
+            "Etats-Unis": 50.0,
+            "Global": 50.0
           },
           "by_risk_bucket": {
-            "equity_like": 99.99
+            "equity_like": 100.0
           },
           "by_role": {
-            "core": 80.5,
-            "satellite": 0.75,
-            "defensive": 18.74,
+            "core": 78.15,
+            "satellite": 0.0,
+            "defensive": 21.85,
             "lottery": 0.0,
             "unknown": 0.0
           },
           "concentration": {
-            "hhi": 1407.0,
-            "hhi_interpretation": "diversified",
-            "effective_n": 7.11,
-            "n_positions": 10,
-            "top_5_weight": 77.86,
-            "top_10_weight": 99.99,
-            "largest_position": 18.74,
-            "smallest_position": 0.75,
+            "hhi": 1713.0,
+            "hhi_interpretation": "moderately_concentrated",
+            "effective_n": 5.84,
+            "n_positions": 7,
+            "top_5_weight": 85.22,
+            "top_10_weight": 100.0,
+            "largest_position": 25.0,
+            "smallest_position": 5.48,
             "thresholds": {
               "well_diversified": "HHI < 1000",
               "diversified": "HHI 1000-1500",
@@ -1159,21 +1090,10 @@
         },
         "ticker_mapping": [
           {
-            "id": "EQ_1192",
-            "ticker": "SNA",
-            "name": "SNAP-ON INC.",
-            "weight_pct": 18.74,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Unknown",
-            "region": "Etats-Unis",
-            "exchange": null
-          },
-          {
             "id": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
             "ticker": "XSX7",
             "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
-            "weight_pct": 17.61,
+            "weight_pct": 25.0,
             "category": "ETF",
             "risk_bucket": "equity_like",
             "sector": "Diversified",
@@ -1181,10 +1101,21 @@
             "exchange": null
           },
           {
+            "id": "EQ_1192",
+            "ticker": "SNA",
+            "name": "SNAP-ON INC.",
+            "weight_pct": 21.85,
+            "category": "Actions",
+            "risk_bucket": "equity_like",
+            "sector": "Unknown",
+            "region": "Etats-Unis",
+            "exchange": null
+          },
+          {
             "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
             "ticker": "FLXX",
             "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
-            "weight_pct": 14.8,
+            "weight_pct": 13.7,
             "category": "ETF",
             "risk_bucket": "equity_like",
             "sector": "Diversified",
@@ -1195,7 +1126,7 @@
             "id": "EQ_1985",
             "ticker": "CINF",
             "name": "CINCINNATI FINANCIAL CORPORATION",
-            "weight_pct": 13.61,
+            "weight_pct": 13.37,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -1206,7 +1137,7 @@
             "id": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
             "ticker": "JGSC",
             "name": "JPMorgan Global Research Enhanced Index Equity SRI Paris Ali",
-            "weight_pct": 13.1,
+            "weight_pct": 11.3,
             "category": "ETF",
             "risk_bucket": "equity_like",
             "sector": "Diversified",
@@ -1217,7 +1148,7 @@
             "id": "EQ_1760",
             "ticker": "SEIC",
             "name": "SEI INVESTMENTS COMPANY",
-            "weight_pct": 10.16,
+            "weight_pct": 9.3,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -1228,40 +1159,7 @@
             "id": "EQ_297",
             "ticker": "ESNT",
             "name": "ESSENT GROUP LTD.",
-            "weight_pct": 7.63,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Unknown",
-            "region": "Etats-Unis",
-            "exchange": null
-          },
-          {
-            "id": "EQ_2904",
-            "ticker": "GTT",
-            "name": "GAZTRANSPORT ET TECHNIGAZ SA",
-            "weight_pct": 2.71,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Unknown",
-            "region": "France",
-            "exchange": null
-          },
-          {
-            "id": "EQ_128",
-            "ticker": "TRV",
-            "name": "THE TRAVELERS COMPANIES, INC.",
-            "weight_pct": 0.88,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Unknown",
-            "region": "Etats-Unis",
-            "exchange": null
-          },
-          {
-            "id": "EQ_1422",
-            "ticker": "ACGL",
-            "name": "ARCH CAPITAL GROUP LTD",
-            "weight_pct": 0.75,
+            "weight_pct": 5.48,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
@@ -1270,14 +1168,14 @@
           }
         ],
         "execution_summary": {
-          "n_positions": 10,
+          "n_positions": 7,
           "n_exchanges": 0,
           "exchanges": [],
-          "total_weight": 99.99,
-          "missing_isin": 7,
+          "total_weight": 100.0,
+          "missing_isin": 4,
           "missing_ticker": 0,
           "data_quality": {
-            "isin_coverage": 30.0,
+            "isin_coverage": 42.9,
             "ticker_coverage": 100.0
           },
           "ready_for_execution": true
@@ -1286,37 +1184,36 @@
     },
     "_exposures": {
       "by_category": {
-        "Actions": 54.48,
-        "ETF": 45.51
+        "Actions": 50.0,
+        "ETF": 50.0
       },
       "by_sector": {
-        "Unknown": 54.48,
-        "Diversified": 45.51
+        "Unknown": 50.0,
+        "Diversified": 50.0
       },
       "by_region": {
-        "Etats-Unis": 51.77,
-        "Global": 45.51,
-        "France": 2.71
+        "Etats-Unis": 50.0,
+        "Global": 50.0
       },
       "by_risk_bucket": {
-        "equity_like": 99.99
+        "equity_like": 100.0
       },
       "by_role": {
-        "core": 80.5,
-        "satellite": 0.75,
-        "defensive": 18.74,
+        "core": 78.15,
+        "satellite": 0.0,
+        "defensive": 21.85,
         "lottery": 0.0,
         "unknown": 0.0
       },
       "concentration": {
-        "hhi": 1407.0,
-        "hhi_interpretation": "diversified",
-        "effective_n": 7.11,
-        "n_positions": 10,
-        "top_5_weight": 77.86,
-        "top_10_weight": 99.99,
-        "largest_position": 18.74,
-        "smallest_position": 0.75,
+        "hhi": 1713.0,
+        "hhi_interpretation": "moderately_concentrated",
+        "effective_n": 5.84,
+        "n_positions": 7,
+        "top_5_weight": 85.22,
+        "top_10_weight": 100.0,
+        "largest_position": 25.0,
+        "smallest_position": 5.48,
         "thresholds": {
           "well_diversified": "HHI < 1000",
           "diversified": "HHI 1000-1500",
@@ -1327,14 +1224,14 @@
       }
     },
     "_execution_summary": {
-      "n_positions": 10,
+      "n_positions": 7,
       "n_exchanges": 0,
       "exchanges": [],
-      "total_weight": 99.99,
-      "missing_isin": 7,
+      "total_weight": 100.0,
+      "missing_isin": 4,
       "missing_ticker": 0,
       "data_quality": {
-        "isin_coverage": 30.0,
+        "isin_coverage": 42.9,
         "ticker_coverage": 100.0
       },
       "ready_for_execution": true
@@ -2011,7 +1908,7 @@
     ]
   },
   "_meta": {
-    "generated_at": "2026-12-05T16:47:34.193350",
+    "generated_at": "2026-12-06T16:47:28.115730",
     "version": "v4.15.0",
     "buffett_mode": "soft",
     "buffett_min_score": 50,
