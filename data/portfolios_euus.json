@@ -1,6 +1,6 @@
 {
   "Agressif": {
-    "Commentaire": "Ce portefeuille modèle Agressif présente une allocation orientée croissance avec une volatilité cible élevée. La diversification sectorielle et géographique vise à capturer le potentiel de hausse des marchés actions. Toutefois, ce profil comporte un risque de perte en capital significatif en cas de correction des marchés. La volatilité historique peut entraîner des variations importantes de la valeur du portefeuille à court terme. Ce portefeuille compte 10 lignes avec une volatilité estimée de 12.35%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille modèle Agressif présente une allocation orientée croissance avec une volatilité cible élevée. La diversification sectorielle et géographique vise à capturer le potentiel de hausse des marchés actions. Toutefois, ce profil comporte un risque de perte en capital significatif en cas de correction des marchés. La volatilité historique peut entraîner des variations importantes de la valeur du portefeuille à court terme. Ce portefeuille compte 10 lignes avec une volatilité estimée de 12.36%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
       "NEW YORK TIMES CO. (NYT)": "13.0%",
       "TENARIS S.A. (TEN)": "13.0%",
@@ -134,7 +134,7 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 12.35,
+      "vol_realized": 12.36,
       "vol_target": 24.0,
       "covariance_trustworthy": true,
       "returns_coverage_pct": 96.0,
@@ -184,15 +184,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 24.0,
-            "observed": 12.35,
-            "slack": -5.65,
+            "observed": 12.36,
+            "slack": -5.64,
             "binding": false,
             "status": "CRITICAL",
             "details": {
               "tolerance": 6.0,
               "range_min": 18.0,
               "range_max": 30.0,
-              "diff_from_target": -11.65
+              "diff_from_target": -11.64
             }
           },
           {
@@ -432,7 +432,7 @@
         },
         "quality_score": 71.4,
         "recommendations": [
-          "🔴 CRITICAL: volatility violated by 5.7% — immediate action required",
+          "🔴 CRITICAL: volatility violated by 5.6% — immediate action required",
           "🔴 CRITICAL: bonds_min violated by 10.0% — immediate action required",
           "🟡 BINDING: max_single_position at 13.0% (cap=13.0%) — monitor closely",
           "🔴 CRITICAL: max_sector violated by 11.4% — immediate action required"
@@ -665,11 +665,11 @@
     },
     "_limitations": [
       "Allocation heuristique (fallback_slsqp_failed): les contraintes du profil Agressif sont incompatibles avec l'optimisation Markowitz classique.",
-      "Volatilité réalisée (12.3%) éloignée de la cible (24.0%) - écart de 11.7%."
+      "Volatilité réalisée (12.4%) éloignée de la cible (24.0%) - écart de 11.6%."
     ]
   },
   "Modéré": {
-    "Commentaire": "Ce portefeuille modèle Modéré combine des actifs de croissance et des instruments à revenu fixe pour un équilibre rendement/risque. L'allocation vise une volatilité intermédiaire tout en maintenant un potentiel de performance. Le risque de perte en capital existe, notamment en période de stress de marché. La corrélation entre classes d'actifs peut augmenter en période de crise, réduisant les bénéfices de la diversification. Ce portefeuille compte 7 lignes avec une volatilité estimée de 11.31%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille modèle Modéré combine des actifs de croissance et des instruments à revenu fixe pour un équilibre rendement/risque. L'allocation vise une volatilité intermédiaire tout en maintenant un potentiel de performance. Le risque de perte en capital existe, notamment en période de stress de marché. La corrélation entre classes d'actifs peut augmenter en période de crise, réduisant les bénéfices de la diversification. Ce portefeuille compte 7 lignes avec une volatilité estimée de 11.33%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
       "SNAP-ON INC. (SNA)": "15.0%",
       "CINCINNATI FINANCIAL CORPORATION (CINF)": "14.7%",
@@ -767,7 +767,7 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 11.31,
+      "vol_realized": 11.33,
       "vol_target": 11.0,
       "covariance_trustworthy": true,
       "returns_coverage_pct": 88.0,
@@ -811,15 +811,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 11.0,
-            "observed": 11.31,
-            "slack": 2.69,
+            "observed": 11.33,
+            "slack": 2.67,
             "binding": false,
             "status": "OK",
             "details": {
               "tolerance": 3.0,
               "range_min": 8.0,
               "range_max": 14.0,
-              "diff_from_target": 0.31
+              "diff_from_target": 0.33
             }
           },
           {
@@ -1241,7 +1241,7 @@
     ]
   },
   "Stable": {
-    "Commentaire": "Ce portefeuille modèle Stable privilégie la préservation du capital avec une allocation majoritairement obligataire et des actifs à faible volatilité historique. L'objectif est de limiter les fluctuations tout en générant un rendement modéré. Malgré son profil défensif, ce portefeuille reste exposé au risque de taux et au risque de crédit. En période de hausse des taux, la valeur des obligations peut diminuer significativement. Ce portefeuille compte 10 lignes avec une volatilité estimée de 10.11%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille modèle Stable privilégie la préservation du capital avec une allocation majoritairement obligataire et des actifs à faible volatilité historique. L'objectif est de limiter les fluctuations tout en générant un rendement modéré. Malgré son profil défensif, ce portefeuille reste exposé au risque de taux et au risque de crédit. En période de hausse des taux, la valeur des obligations peut diminuer significativement. Ce portefeuille compte 10 lignes avec une volatilité estimée de 10.09%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
       "HALEON PLC (HLN)": "15.0%",
       "NATURGY ENERGY GROUP, S.A. (NTGY)": "15.0%",
@@ -1375,7 +1375,7 @@
     "_optimization": {
       "mode": "fallback_heuristic",
       "is_heuristic": true,
-      "vol_realized": 10.11,
+      "vol_realized": 10.09,
       "vol_target": 6.0,
       "covariance_trustworthy": true,
       "returns_coverage_pct": 80.0,
@@ -1450,15 +1450,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 6.0,
-            "observed": 10.11,
-            "slack": -1.11,
+            "observed": 10.09,
+            "slack": -1.09,
             "binding": false,
             "status": "VIOLATED",
             "details": {
               "tolerance": 3.0,
               "range_min": 3.0,
               "range_max": 9.0,
-              "diff_from_target": 4.11
+              "diff_from_target": 4.09
             }
           },
           {
@@ -1908,7 +1908,7 @@
     ]
   },
   "_meta": {
-    "generated_at": "2026-12-06T16:47:28.115730",
+    "generated_at": "2026-12-07T21:14:12.564263",
     "version": "v4.15.0",
     "buffett_mode": "soft",
     "buffett_min_score": 50,
