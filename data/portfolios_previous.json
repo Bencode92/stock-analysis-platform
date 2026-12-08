@@ -1,6 +1,6 @@
 {
   "Dividende-PEA": {
-    "Commentaire": "Ce portefeuille Dividende PEA cible le rendement et la qualité sur l'univers des actions UE/EEE éligibles au PEA (UK exclu depuis Brexit). Sélection filtrée anti value-trap : yield ≥ 2.5%, payout ≤ 75% (sauf REITs), ROE ≥ 10%, FCF yield ≥ 2% (sauf banques), croissance dividende positive. Construction à faible turnover (turnover penalty élevé) pour bénéficier du réinvestissement composé en PEA > 5 ans (0% IR sur dividendes et plus-values, 17.2% prélèvements sociaux à la sortie). Plafond versements PEA : 150 000€. Risques : concentration sectorielle Finance/Utilities/Industries, sensibilité aux taux d'intérêt, exposition macro européenne. Ce portefeuille compte 3 lignes avec une volatilité estimée de 16.68%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille Dividende PEA cible le rendement et la qualité sur l'univers des actions UE/EEE éligibles au PEA (UK exclu depuis Brexit). Sélection filtrée anti value-trap : yield ≥ 2.5%, payout ≤ 75% (sauf REITs), ROE ≥ 10%, FCF yield ≥ 2% (sauf banques), croissance dividende positive. Construction à faible turnover (turnover penalty élevé) pour bénéficier du réinvestissement composé en PEA > 5 ans (0% IR sur dividendes et plus-values, 17.2% prélèvements sociaux à la sortie). Plafond versements PEA : 150 000€. Risques : concentration sectorielle Finance/Utilities/Industries, sensibilité aux taux d'intérêt, exposition macro européenne. Ce portefeuille compte 3 lignes avec une volatilité estimée de 20.26%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
       "WOLTERS KLUWER N.V. (WKL)": "9.3%",
       "CAPGEMINI SE (CAP)": "9.3%",
@@ -59,11 +59,11 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 16.68,
+      "vol_realized": 20.26,
       "vol_target": 11.0,
       "covariance_trustworthy": false,
-      "returns_coverage_pct": 66.7,
-      "covariance_empirical_weight": 0.85,
+      "returns_coverage_pct": 0.0,
+      "covariance_empirical_weight": 0.0,
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Dividende-PEA) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique."
     },
     "_tickers_pricing": {
@@ -95,15 +95,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 11.0,
-            "observed": 16.68,
-            "slack": -1.68,
+            "observed": 20.26,
+            "slack": -5.26,
             "binding": false,
-            "status": "VIOLATED",
+            "status": "CRITICAL",
             "details": {
               "tolerance": 4.0,
               "range_min": 7.0,
               "range_max": 15.0,
-              "diff_from_target": 5.68
+              "diff_from_target": 9.26
             }
           },
           {
@@ -232,12 +232,12 @@
           "total": 8,
           "ok": 3,
           "binding": 3,
-          "violated": 1,
-          "critical": 1
+          "violated": 0,
+          "critical": 2
         },
-        "quality_score": 65.0,
+        "quality_score": 62.5,
         "recommendations": [
-          "🟠 VIOLATED: volatility exceeded by 1.7% — reduce exposure",
+          "🔴 CRITICAL: volatility violated by 5.3% — immediate action required",
           "🟡 BINDING: max_single_position at 30.0% (cap=30.0%) — monitor closely",
           "🔴 CRITICAL: max_sector violated by 40.0% — immediate action required",
           "⚠️ 3 constraints are binding — consider relaxing profile or reducing positions"
@@ -387,20 +387,20 @@
     },
     "_limitations": [
       "Allocation heuristique (fallback_slsqp_failed): les contraintes du profil Dividende-PEA sont incompatibles avec l'optimisation Markowitz classique.",
-      "Volatilité réalisée (16.7%) éloignée de la cible (11.0%) - écart de 5.7%.",
+      "Volatilité réalisée (20.3%) éloignée de la cible (11.0%) - écart de 9.3%.",
       "Faisabilité limitée: Min available vol 21% > target 11.0% + 4.0%"
     ],
     "risk_analysis": {
       "version": "1.2.7",
-      "timestamp": "2026-12-06T16:44:10.055720+00:00",
+      "timestamp": "2026-12-07T21:09:43.234260+00:00",
       "profile": "Dividende-PEA",
       "data_limits": {
-        "data_window": "5_years_daily",
-        "data_points": 1535,
-        "var_95_method": "historical",
-        "var_99_method": "historical",
-        "var99_confidence": "high",
-        "confidence_level": "high",
+        "data_window": "short_window",
+        "data_points": 0,
+        "var_95_method": "parametric",
+        "var_99_method": "parametric",
+        "var99_confidence": "low_parametric",
+        "confidence_level": "low",
         "stress_tests_calibration": "indicative_scenarios_not_historical",
         "thresholds": {
           "var_95_min_obs": 252,
@@ -410,262 +410,10 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "disclaimer": "VaR95 method: historical. VaR99 method: historical. Based on 1535 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
+        "disclaimer": "VaR95 method: parametric. VaR99 method: parametric. Based on 0 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
       },
       "stress_tests": {
-        "stress_test_pack": {
-          "version": "1.1.1",
-          "n_scenarios": 5,
-          "timestamp": "2026-12-06T16:44:10.057803+00:00"
-        },
-        "summary": {
-          "n_scenarios": 5,
-          "avg_var_impact": -0.7145561806256098,
-          "max_var_impact": -1.5740622765160024,
-          "avg_expected_loss": -0.192,
-          "worst_expected_loss": -0.45000000000000007,
-          "total_warnings": 10
-        },
-        "worst_case": {
-          "scenario": "market_crash",
-          "expected_loss_pct": -45.00000000000001,
-          "vol_after_pct": 86.22780332707758
-        },
-        "risk_budget_impact": {
-          "base_volatility": 0.1789575004343001,
-          "avg_stressed_volatility": 0.49662083212160085,
-          "max_stressed_volatility": 0.8622780332707758,
-          "vol_budget_breach_scenarios": 3
-        },
-        "scenarios": [
-          {
-            "scenario": "correlation_spike",
-            "parameters": {
-              "correlation_delta": 0.3,
-              "volatility_multiplier": 1.5,
-              "return_shock": -0.05,
-              "liquidity_impact": 1.0,
-              "probability": 0.1
-            },
-            "base_metrics": {
-              "expected_return": 0.0,
-              "volatility": 0.1789575004343001,
-              "sharpe_ratio": -0.11175837811471062,
-              "var_95": -0.29438508821442366,
-              "var_99": -0.41625514601018204,
-              "cvar_95": -0.3691893233959611,
-              "diversification_ratio": 1.3791481835256632
-            },
-            "stressed_metrics": {
-              "expected_return": -0.08,
-              "volatility": 0.3025855179987501,
-              "sharpe_ratio": -0.33048508289948325,
-              "var_95": -0.5777531771079439,
-              "var_99": -0.7838139148650928,
-              "cvar_95": -0.7042339236314215,
-              "diversification_ratio": 1.2234999544159162
-            },
-            "impact": {
-              "expected_return": -0.08,
-              "volatility": 0.12362801756445002,
-              "sharpe_ratio": -0.21872670478477263,
-              "var_95": -0.2833680888935203,
-              "var_99": -0.36755876885491073,
-              "cvar_95": -0.33504460023546034,
-              "diversification_ratio": -0.15564822910974696
-            },
-            "var_impact_pct": -28.336808889352028,
-            "expected_loss_pct": -8.0,
-            "vol_after_pct": 30.25855179987501,
-            "warnings": [
-              "Severe volatility increase: +12.4%",
-              "Severe VaR deterioration: -28.3%"
-            ],
-            "timestamp": "2026-12-06T16:44:10.056416+00:00"
-          },
-          {
-            "scenario": "volatility_shock",
-            "parameters": {
-              "correlation_delta": 0.15,
-              "volatility_multiplier": 3.0,
-              "return_shock": -0.1,
-              "liquidity_impact": 1.0,
-              "probability": 0.05
-            },
-            "base_metrics": {
-              "expected_return": 0.0,
-              "volatility": 0.1789575004343001,
-              "sharpe_ratio": -0.11175837811471062,
-              "var_95": -0.29438508821442366,
-              "var_99": -0.41625514601018204,
-              "cvar_95": -0.3691893233959611,
-              "diversification_ratio": 1.3791481835256632
-            },
-            "stressed_metrics": {
-              "expected_return": -0.15000000000000002,
-              "volatility": 0.5720419851136456,
-              "sharpe_ratio": -0.2971809839556212,
-              "var_95": -1.091009065511947,
-              "var_99": -1.4805696573743394,
-              "cvar_95": -1.3301226152894507,
-              "diversification_ratio": 1.2943573273029536
-            },
-            "impact": {
-              "expected_return": -0.15000000000000002,
-              "volatility": 0.3930844846793455,
-              "sharpe_ratio": -0.18542260584091058,
-              "var_95": -0.7966239772975234,
-              "var_99": -1.0643145113641574,
-              "cvar_95": -0.9609332918934896,
-              "diversification_ratio": -0.08479085622270954
-            },
-            "var_impact_pct": -79.66239772975234,
-            "expected_loss_pct": -15.000000000000002,
-            "vol_after_pct": 57.20419851136456,
-            "warnings": [
-              "Severe volatility increase: +39.3%",
-              "Severe VaR deterioration: -79.7%"
-            ],
-            "timestamp": "2026-12-06T16:44:10.056760+00:00"
-          },
-          {
-            "scenario": "liquidity_crisis",
-            "parameters": {
-              "correlation_delta": 0.25,
-              "volatility_multiplier": 2.0,
-              "return_shock": -0.15,
-              "liquidity_impact": 3.0,
-              "probability": 0.05
-            },
-            "base_metrics": {
-              "expected_return": 0.0,
-              "volatility": 0.1789575004343001,
-              "sharpe_ratio": -0.11175837811471062,
-              "var_95": -0.29438508821442366,
-              "var_99": -0.41625514601018204,
-              "cvar_95": -0.3691893233959611,
-              "diversification_ratio": 1.3791481835256632
-            },
-            "stressed_metrics": {
-              "expected_return": -0.18,
-              "volatility": 0.39622215959742807,
-              "sharpe_ratio": -0.5047673259951062,
-              "var_95": -0.8317854525377693,
-              "var_99": -1.1016127432236178,
-              "cvar_95": -0.9974063152494941,
-              "diversification_ratio": 1.2458107436647277
-            },
-            "impact": {
-              "expected_return": -0.18,
-              "volatility": 0.21726465916312798,
-              "sharpe_ratio": -0.3930089478803956,
-              "var_95": -0.5374003643233456,
-              "var_99": -0.6853575972134358,
-              "cvar_95": -0.628216991853533,
-              "diversification_ratio": -0.1333374398609355
-            },
-            "var_impact_pct": -53.74003643233456,
-            "expected_loss_pct": -18.0,
-            "vol_after_pct": 39.62221595974281,
-            "warnings": [
-              "Severe volatility increase: +21.7%",
-              "Severe VaR deterioration: -53.7%"
-            ],
-            "timestamp": "2026-12-06T16:44:10.057081+00:00"
-          },
-          {
-            "scenario": "rate_shock",
-            "parameters": {
-              "correlation_delta": 0.2,
-              "volatility_multiplier": 1.8,
-              "return_shock": -0.08,
-              "liquidity_impact": 1.0,
-              "probability": 0.08
-            },
-            "base_metrics": {
-              "expected_return": 0.0,
-              "volatility": 0.1789575004343001,
-              "sharpe_ratio": -0.11175837811471062,
-              "var_95": -0.29438508821442366,
-              "var_99": -0.41625514601018204,
-              "cvar_95": -0.3691893233959611,
-              "diversification_ratio": 1.3791481835256632
-            },
-            "stressed_metrics": {
-              "expected_return": -0.10000000000000002,
-              "volatility": 0.34997646462740456,
-              "sharpe_ratio": -0.3428801994664288,
-              "var_95": -0.6757112843120805,
-              "var_99": -0.914045256723343,
-              "cvar_95": -0.8220014465263357,
-              "diversification_ratio": 1.2693883328612763
-            },
-            "impact": {
-              "expected_return": -0.10000000000000002,
-              "volatility": 0.17101896419310447,
-              "sharpe_ratio": -0.23112182135171816,
-              "var_95": -0.38132619609765683,
-              "var_99": -0.497790110713161,
-              "cvar_95": -0.45281212313037456,
-              "diversification_ratio": -0.10975985066438687
-            },
-            "var_impact_pct": -38.13261960976568,
-            "expected_loss_pct": -10.000000000000002,
-            "vol_after_pct": 34.997646462740455,
-            "warnings": [
-              "Severe volatility increase: +17.1%",
-              "Severe VaR deterioration: -38.1%"
-            ],
-            "timestamp": "2026-12-06T16:44:10.057375+00:00"
-          },
-          {
-            "scenario": "market_crash",
-            "parameters": {
-              "correlation_delta": 0.5,
-              "volatility_multiplier": 4.0,
-              "return_shock": -0.4,
-              "liquidity_impact": 5.0,
-              "probability": 0.02
-            },
-            "base_metrics": {
-              "expected_return": 0.0,
-              "volatility": 0.1789575004343001,
-              "sharpe_ratio": -0.11175837811471062,
-              "var_95": -0.29438508821442366,
-              "var_99": -0.41625514601018204,
-              "cvar_95": -0.3691893233959611,
-              "diversification_ratio": 1.3791481835256632
-            },
-            "stressed_metrics": {
-              "expected_return": -0.45000000000000007,
-              "volatility": 0.8622780332707758,
-              "sharpe_ratio": -0.5450678109208065,
-              "var_95": -1.868447364730426,
-              "var_99": -2.4556587053878247,
-              "cvar_95": -2.2288795826376107,
-              "diversification_ratio": 1.1449156867237702
-            },
-            "impact": {
-              "expected_return": -0.45000000000000007,
-              "volatility": 0.6833205328364758,
-              "sharpe_ratio": -0.43330943280609585,
-              "var_95": -1.5740622765160024,
-              "var_99": -2.0394035593776425,
-              "cvar_95": -1.8596902592416495,
-              "diversification_ratio": -0.23423249680189295
-            },
-            "var_impact_pct": -157.40622765160023,
-            "expected_loss_pct": -45.00000000000001,
-            "vol_after_pct": 86.22780332707758,
-            "warnings": [
-              "Severe volatility increase: +68.3%",
-              "Severe VaR deterioration: -157.4%"
-            ],
-            "timestamp": "2026-12-06T16:44:10.057664+00:00"
-          }
-        ],
-        "source": "stress_testing.py",
-        "calibration_note": "Indicative scenarios, not calibrated on historical crises",
+        "error": "cov_matrix and weights required",
         "allocation_breakdown": {
           "by_category": {
             "Actions": 100.0
@@ -711,24 +459,20 @@
         "details": {}
       },
       "tail_risk": {
-        "var_95_pct": -1.75,
-        "var_99_pct": -3.08,
-        "cvar_95_pct": -2.64,
-        "cvar_99_pct": -4.09,
-        "max_drawdown_expected_pct": 45.63,
-        "skewness": -0.328,
-        "kurtosis": 6.316,
-        "fat_tails": true,
+        "var_95_pct": -0.0,
+        "var_99_pct": -0.0,
+        "cvar_95_pct": -0.0,
+        "cvar_99_pct": -0.0,
+        "max_drawdown_expected_pct": 0.0,
+        "skewness": 0.0,
+        "kurtosis": 3.0,
+        "fat_tails": false,
         "method": {
-          "var_95": "historical",
-          "var_99": "historical"
+          "var_95": "parametric",
+          "var_99": "parametric"
         },
-        "n_obs": 1535,
-        "confidence_level": "high",
-        "data_period": {
-          "start": "2020-11-26",
-          "end": "2026-12-04"
-        }
+        "n_obs": 0,
+        "confidence_level": "low"
       },
       "liquidity": {
         "portfolio_score": 50.0,
@@ -750,63 +494,15 @@
           "type": "liquidity",
           "message": "Concentration elevee",
           "recommendation": "Diversifier"
-        },
-        {
-          "level": "info",
-          "type": "tail_risk",
-          "message": "Kurtosis eleve (6.3) - fat tails"
         }
       ],
       "alert_summary": {
-        "total": 3,
+        "total": 2,
         "critical": 0,
         "warning": 2,
-        "info": 1
+        "info": 0
       },
       "history_metadata": {
-        "version": "1.1.0",
-        "n_obs": 1535,
-        "n_tickers": 3,
-        "tickers": [
-          "HNR1",
-          "WKL",
-          "CAP"
-        ],
-        "first_date": "2020-11-26",
-        "last_date": "2026-12-04",
-        "date_coverage_pct": 98.3,
-        "tickers_with_short_history": [],
-        "tickers_with_errors": [],
-        "leveraged_tickers": [],
-        "min_obs_across_tickers": 1561,
-        "confidence_level": "high",
-        "var_95_method": "historical",
-        "var_99_method": "historical",
-        "thresholds": {
-          "var_95_min_obs": 252,
-          "var_99_min_obs": 1000,
-          "moments_min_obs": 252,
-          "confidence_high": 1000,
-          "confidence_medium": 252
-        },
-        "fetch_timestamp": "2026-12-06T16:44:10.055033Z",
-        "resolutions_used": {
-          "HNR1": {
-            "mic": "XETR",
-            "exchange": "XETR",
-            "resolved": null
-          },
-          "WKL": {
-            "mic": "XAMS",
-            "exchange": "Euronext",
-            "resolved": null
-          },
-          "CAP": {
-            "mic": "XPAR",
-            "exchange": "Euronext",
-            "resolved": null
-          }
-        },
         "allocation": [
           {
             "ticker": "HNR1",
@@ -889,10 +585,10 @@
     }
   },
   "Dividende-CTO": {
-    "Commentaire": "Ce portefeuille Dividende CTO complète le sleeve PEA en exposant aux dividend payers US, UK et suisses non-éligibles PEA. Mêmes filtres qualité que le PEA (payout, ROE, FCF) avec exceptions sectorielles (banques, REITs). Détention en compte-titres ordinaire personne physique : PFU 30% sur dividendes et plus-values (12.8% IR + 17.2% PS). Buy-and-hold privilégié pour éviter la friction fiscale de rotation. Risques : sensibilité au taux de change EUR/USD, concentration sur quelques marchés matures, retenue à la source variable selon pays. Ce portefeuille compte 2 lignes avec une volatilité estimée de 18.39%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
+    "Commentaire": "Ce portefeuille Dividende CTO complète le sleeve PEA en exposant aux dividend payers US, UK et suisses non-éligibles PEA. Mêmes filtres qualité que le PEA (payout, ROE, FCF) avec exceptions sectorielles (banques, REITs). Détention en compte-titres ordinaire personne physique : PFU 30% sur dividendes et plus-values (12.8% IR + 17.2% PS). Buy-and-hold privilégié pour éviter la friction fiscale de rotation. Risques : sensibilité au taux de change EUR/USD, concentration sur quelques marchés matures, retenue à la source variable selon pays. Ce portefeuille compte 2 lignes avec une volatilité estimée de 24.05%. ⚠️ Performances calculées sur 90 jours, hors frais de transaction et fiscalité. Sharpe ratio annualisé sur période courte (non représentatif long terme). Les performances passées ne préjugent pas des performances futures.",
     "Actions": {
-      "ZOETIS INC. (ZTS)": "16.5%",
-      "SYSCO CORPORATION (SYY)": "16.5%"
+      "PRUDENTIAL FINANCIAL, INC. (PRU)": "16.5%",
+      "ZOETIS INC. (ZTS)": "16.5%"
     },
     "ETF": {
       "SCHWAB US DIVIDEND EQUITY ETF (SCHD)": "67.0%"
@@ -900,13 +596,23 @@
     "Obligations": {},
     "Crypto": {},
     "_tickers": {
+      "PRU": 0.165,
       "ZTS": 0.165,
-      "SYY": 0.165,
       "SCHD": 0.67
     },
     "_tickers_meta": {
-      "ZTS": {
+      "PRU": {
         "weight": 0.18030000000000002,
+        "category": "Actions",
+        "name": "PRUDENTIAL FINANCIAL, INC.",
+        "asset_ids": [
+          "EQ_1027"
+        ],
+        "industry": "Insurance - Life",
+        "beta": 0.88
+      },
+      "ZTS": {
+        "weight": 0.8197,
         "category": "Actions",
         "name": "ZOETIS INC.",
         "asset_ids": [
@@ -914,16 +620,6 @@
         ],
         "industry": "Drug Manufacturers - Specialty & Generic",
         "beta": 0.78
-      },
-      "SYY": {
-        "weight": 0.8197,
-        "category": "Actions",
-        "name": "SYSCO CORPORATION",
-        "asset_ids": [
-          "EQ_380"
-        ],
-        "industry": "Food Distribution",
-        "beta": 0.76
       },
       "SCHD": {
         "weight": 0.67,
@@ -936,22 +632,22 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 18.39,
+      "vol_realized": 24.05,
       "vol_target": 11.0,
-      "covariance_trustworthy": true,
-      "returns_coverage_pct": 100.0,
-      "covariance_empirical_weight": 0.85,
+      "covariance_trustworthy": false,
+      "returns_coverage_pct": 20.0,
+      "covariance_empirical_weight": 0.0,
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Dividende-CTO) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique."
     },
     "_tickers_pricing": {
-      "ZTS": 0.18030000000000002,
-      "SYY": 0.8197
+      "PRU": 0.18030000000000002,
+      "ZTS": 0.8197
     },
     "_unpriced_assets": [],
     "_pricing_coverage_pct": 100.0,
     "_numeric_weights": {
-      "Actions:ZOETIS INC. (ZTS)": 50.0,
-      "Actions:SYSCO CORPORATION (SYY)": 50.0
+      "Actions:PRUDENTIAL FINANCIAL, INC. (PRU)": 50.0,
+      "Actions:ZOETIS INC. (ZTS)": 50.0
     },
     "_constraint_report": {
       "hard_constraints": [],
@@ -970,15 +666,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 11.0,
-            "observed": 18.39,
-            "slack": -3.39,
+            "observed": 24.05,
+            "slack": -9.05,
             "binding": false,
-            "status": "VIOLATED",
+            "status": "CRITICAL",
             "details": {
               "tolerance": 4.0,
               "range_min": 7.0,
               "range_max": 15.0,
-              "diff_from_target": 7.39
+              "diff_from_target": 13.05
             }
           },
           {
@@ -1099,12 +795,12 @@
           "total": 8,
           "ok": 3,
           "binding": 2,
-          "violated": 1,
-          "critical": 2
+          "violated": 0,
+          "critical": 3
         },
-        "quality_score": 52.5,
+        "quality_score": 50.0,
         "recommendations": [
-          "🟠 VIOLATED: volatility exceeded by 3.4% — reduce exposure",
+          "🔴 CRITICAL: volatility violated by 9.1% — immediate action required",
           "🔴 CRITICAL: max_sector violated by 30.0% — immediate action required",
           "🔴 CRITICAL: max_region violated by 50.0% — immediate action required"
         ],
@@ -1238,16 +934,16 @@
     },
     "_limitations": [
       "Allocation heuristique (fallback_slsqp_failed): les contraintes du profil Dividende-CTO sont incompatibles avec l'optimisation Markowitz classique.",
-      "Volatilité réalisée (18.4%) éloignée de la cible (11.0%) - écart de 7.4%.",
+      "Volatilité réalisée (24.1%) éloignée de la cible (11.0%) - écart de 13.1%.",
       "Faisabilité limitée: Min available vol 18% > target 11.0% + 4.0%"
     ],
     "risk_analysis": {
       "version": "1.2.7",
-      "timestamp": "2026-12-06T16:44:23.480140+00:00",
+      "timestamp": "2026-12-07T21:10:03.295307+00:00",
       "profile": "Dividende-CTO",
       "data_limits": {
         "data_window": "5_years_daily",
-        "data_points": 1561,
+        "data_points": 1520,
         "var_95_method": "historical",
         "var_99_method": "historical",
         "var99_confidence": "high",
@@ -1261,31 +957,31 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "disclaimer": "VaR95 method: historical. VaR99 method: historical. Based on 1561 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
+        "disclaimer": "VaR95 method: historical. VaR99 method: historical. Based on 1520 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
       },
       "stress_tests": {
         "stress_test_pack": {
           "version": "1.1.1",
           "n_scenarios": 5,
-          "timestamp": "2026-12-06T16:44:23.482047+00:00"
+          "timestamp": "2026-12-07T21:10:03.297207+00:00"
         },
         "summary": {
           "n_scenarios": 5,
-          "avg_var_impact": -0.7138038658411601,
-          "max_var_impact": -1.467022898419661,
-          "avg_expected_loss": -0.11166939999999999,
-          "worst_expected_loss": -0.20409,
+          "avg_var_impact": -0.8633545693293527,
+          "max_var_impact": -1.8625817619852385,
+          "avg_expected_loss": -0.192,
+          "worst_expected_loss": -0.45,
           "total_warnings": 10
         },
         "worst_case": {
           "scenario": "market_crash",
-          "expected_loss_pct": -20.409,
-          "vol_after_pct": 100.00210734964242
+          "expected_loss_pct": -45.0,
+          "vol_after_pct": 111.4316078309163
         },
         "risk_budget_impact": {
-          "base_volatility": 0.23228070971547515,
-          "avg_stressed_volatility": 0.5983198986766667,
-          "max_stressed_volatility": 1.000021073496424,
+          "base_volatility": 0.25560376099290855,
+          "avg_stressed_volatility": 0.6637220402204786,
+          "max_stressed_volatility": 1.114316078309163,
           "vol_budget_breach_scenarios": 3
         },
         "scenarios": [
@@ -1300,39 +996,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.23228070971547515,
-              "sharpe_ratio": -0.08610271608218506,
-              "var_95": -0.3821017674819566,
-              "var_99": -0.5402849307981952,
-              "cvar_95": -0.4791951041430253,
-              "diversification_ratio": 1.1475504052441758
+              "volatility": 0.25560376099290855,
+              "sharpe_ratio": -0.07824611000365866,
+              "var_95": -0.4204681868333346,
+              "var_99": -0.5945343480695053,
+              "cvar_95": -0.5273105589283704,
+              "diversification_ratio": 1.1729040843087764
             },
             "stressed_metrics": {
-              "expected_return": -0.047212,
-              "volatility": 0.3646058851490527,
-              "sharpe_ratio": -0.18434151158180948,
-              "var_95": -0.6469886810701917,
-              "var_99": -0.8952852888566966,
-              "cvar_95": -0.7993939410624957,
-              "diversification_ratio": 1.0966107518619583
+              "expected_return": -0.08,
+              "volatility": 0.4044359270280251,
+              "sharpe_ratio": -0.24725795439303436,
+              "var_95": -0.7452970999611013,
+              "var_99": -1.0207179662671864,
+              "cvar_95": -0.9143513174588158,
+              "diversification_ratio": 1.1119141816961742
             },
             "impact": {
-              "expected_return": -0.047212,
-              "volatility": 0.13232517543357752,
-              "sharpe_ratio": -0.09823879549962442,
-              "var_95": -0.2648869135882351,
-              "var_99": -0.3550003580585014,
-              "cvar_95": -0.32019883691947043,
-              "diversification_ratio": -0.05093965338221751
+              "expected_return": -0.08,
+              "volatility": 0.14883216603511656,
+              "sharpe_ratio": -0.1690118443893757,
+              "var_95": -0.3248289131277667,
+              "var_99": -0.426183618197681,
+              "cvar_95": -0.3870407585304454,
+              "diversification_ratio": -0.060989902612602176
             },
-            "var_impact_pct": -26.48869135882351,
-            "expected_loss_pct": -4.7212,
-            "vol_after_pct": 36.46058851490527,
+            "var_impact_pct": -32.482891312776665,
+            "expected_loss_pct": -8.0,
+            "vol_after_pct": 40.44359270280251,
             "warnings": [
-              "Severe volatility increase: +13.2%",
-              "Severe VaR deterioration: -26.5%"
+              "Severe volatility increase: +14.9%",
+              "Severe VaR deterioration: -32.5%"
             ],
-            "timestamp": "2026-12-06T16:44:23.480754+00:00"
+            "timestamp": "2026-12-07T21:10:03.295944+00:00"
           },
           {
             "scenario": "volatility_shock",
@@ -1345,39 +1041,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.23228070971547515,
-              "sharpe_ratio": -0.08610271608218506,
-              "var_95": -0.3821017674819566,
-              "var_99": -0.5402849307981952,
-              "cvar_95": -0.4791951041430253,
-              "diversification_ratio": 1.1475504052441758
+              "volatility": 0.25560376099290855,
+              "sharpe_ratio": -0.07824611000365866,
+              "var_95": -0.4204681868333346,
+              "var_99": -0.5945343480695053,
+              "cvar_95": -0.5273105589283704,
+              "diversification_ratio": 1.1729040843087764
             },
             "stressed_metrics": {
-              "expected_return": -0.076227,
-              "volatility": 0.713210613667036,
-              "sharpe_ratio": -0.1349208749225426,
-              "var_95": -1.2494584594822742,
-              "var_99": -1.7351548873895257,
-              "cvar_95": -1.5475804959950954,
-              "diversification_ratio": 1.1212136392385752
+              "expected_return": -0.15,
+              "volatility": 0.7881222049871299,
+              "sharpe_ratio": -0.21570258891865138,
+              "var_95": -1.4464610272038287,
+              "var_99": -1.9831722488000643,
+              "cvar_95": -1.775896108888449,
+              "diversification_ratio": 1.141188612639695
             },
             "impact": {
-              "expected_return": -0.076227,
-              "volatility": 0.4809299039515608,
-              "sharpe_ratio": -0.048818158840357534,
-              "var_95": -0.8673566920003175,
-              "var_99": -1.1948699565913306,
-              "cvar_95": -1.06838539185207,
-              "diversification_ratio": -0.026336766005600643
+              "expected_return": -0.15,
+              "volatility": 0.5325184439942214,
+              "sharpe_ratio": -0.1374564789149927,
+              "var_95": -1.025992840370494,
+              "var_99": -1.388637900730559,
+              "cvar_95": -1.2485855499600786,
+              "diversification_ratio": -0.031715471669081285
             },
-            "var_impact_pct": -86.73566920003175,
-            "expected_loss_pct": -7.6227,
-            "vol_after_pct": 71.3210613667036,
+            "var_impact_pct": -102.59928403704942,
+            "expected_loss_pct": -15.0,
+            "vol_after_pct": 78.81222049871299,
             "warnings": [
-              "Severe volatility increase: +48.1%",
-              "Severe VaR deterioration: -86.7%"
+              "Severe volatility increase: +53.3%",
+              "Severe VaR deterioration: -102.6%"
             ],
-            "timestamp": "2026-12-06T16:44:23.481075+00:00"
+            "timestamp": "2026-12-07T21:10:03.296262+00:00"
           },
           {
             "scenario": "liquidity_crisis",
@@ -1390,39 +1086,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.23228070971547515,
-              "sharpe_ratio": -0.08610271608218506,
-              "var_95": -0.3821017674819566,
-              "var_99": -0.5402849307981952,
-              "cvar_95": -0.4791951041430253,
-              "diversification_ratio": 1.1475504052441758
+              "volatility": 0.25560376099290855,
+              "sharpe_ratio": -0.07824611000365866,
+              "var_95": -0.4204681868333346,
+              "var_99": -0.5945343480695053,
+              "cvar_95": -0.5273105589283704,
+              "diversification_ratio": 1.1729040843087764
             },
             "stressed_metrics": {
-              "expected_return": -0.114424,
-              "volatility": 0.4826115670406867,
-              "sharpe_ratio": -0.2785345590124808,
-              "var_95": -0.9083200277819296,
-              "var_99": -1.2369785049366373,
-              "cvar_95": -1.1100516628049368,
-              "diversification_ratio": 1.1046308906306277
+              "expected_return": -0.18,
+              "volatility": 0.5346766364492928,
+              "sharpe_ratio": -0.3740578629509042,
+              "var_95": -1.0595430669590866,
+              "var_99": -1.423657856381055,
+              "cvar_95": -1.283037900994891,
+              "diversification_ratio": 1.1214205925442524
             },
             "impact": {
-              "expected_return": -0.114424,
-              "volatility": 0.25033085732521154,
-              "sharpe_ratio": -0.19243184293029575,
-              "var_95": -0.526218260299973,
-              "var_99": -0.6966935741384421,
-              "cvar_95": -0.6308565586619115,
-              "diversification_ratio": -0.04291951461354815
+              "expected_return": -0.18,
+              "volatility": 0.2790728754563842,
+              "sharpe_ratio": -0.29581175294724554,
+              "var_95": -0.639074880125752,
+              "var_99": -0.8291235083115496,
+              "cvar_95": -0.7557273420665205,
+              "diversification_ratio": -0.051483491764523936
             },
-            "var_impact_pct": -52.6218260299973,
-            "expected_loss_pct": -11.4424,
-            "vol_after_pct": 48.26115670406867,
+            "var_impact_pct": -63.9074880125752,
+            "expected_loss_pct": -18.0,
+            "vol_after_pct": 53.467663644929274,
             "warnings": [
-              "Severe volatility increase: +25.0%",
-              "Severe VaR deterioration: -52.6%"
+              "Severe volatility increase: +27.9%",
+              "Severe VaR deterioration: -63.9%"
             ],
-            "timestamp": "2026-12-06T16:44:23.481346+00:00"
+            "timestamp": "2026-12-07T21:10:03.296548+00:00"
           },
           {
             "scenario": "rate_shock",
@@ -1435,39 +1131,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.23228070971547515,
-              "sharpe_ratio": -0.08610271608218506,
-              "var_95": -0.3821017674819566,
-              "var_99": -0.5402849307981952,
-              "cvar_95": -0.4791951041430253,
-              "diversification_ratio": 1.1475504052441758
+              "volatility": 0.25560376099290855,
+              "sharpe_ratio": -0.07824611000365866,
+              "var_95": -0.4204681868333346,
+              "var_99": -0.5945343480695053,
+              "cvar_95": -0.5273105589283704,
+              "diversification_ratio": 1.1729040843087764
             },
             "stressed_metrics": {
-              "expected_return": -0.116394,
-              "volatility": 0.4311503540301341,
-              "sharpe_ratio": -0.3163490386243939,
-              "var_95": -0.8256363323795706,
-              "var_99": -1.1192497234740917,
-              "cvar_95": -1.0058571803641667,
-              "diversification_ratio": 1.1128296106707656
+              "expected_return": -0.1,
+              "volatility": 0.47705935432878255,
+              "sharpe_ratio": -0.25154102715130433,
+              "var_95": -0.8847626378708473,
+              "var_99": -1.2096400581687483,
+              "cvar_95": -1.0841734479802785,
+              "diversification_ratio": 1.1311750760639514
             },
             "impact": {
-              "expected_return": -0.116394,
-              "volatility": 0.19886964431465892,
-              "sharpe_ratio": -0.23024632254220884,
-              "var_95": -0.44353456489761395,
-              "var_99": -0.5789647926758965,
-              "cvar_95": -0.5266620762211414,
-              "diversification_ratio": -0.03472079457341026
+              "expected_return": -0.1,
+              "volatility": 0.221455593335874,
+              "sharpe_ratio": -0.17329491714764567,
+              "var_95": -0.4642944510375127,
+              "var_99": -0.615105710099243,
+              "cvar_95": -0.5568628890519081,
+              "diversification_ratio": -0.04172900824482495
             },
-            "var_impact_pct": -44.35345648976139,
-            "expected_loss_pct": -11.6394,
-            "vol_after_pct": 43.11503540301341,
+            "var_impact_pct": -46.42944510375127,
+            "expected_loss_pct": -10.0,
+            "vol_after_pct": 47.705935432878256,
             "warnings": [
-              "Severe volatility increase: +19.9%",
-              "Severe VaR deterioration: -44.4%"
+              "Severe volatility increase: +22.1%",
+              "Severe VaR deterioration: -46.4%"
             ],
-            "timestamp": "2026-12-06T16:44:23.481608+00:00"
+            "timestamp": "2026-12-07T21:10:03.296796+00:00"
           },
           {
             "scenario": "market_crash",
@@ -1480,39 +1176,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.23228070971547515,
-              "sharpe_ratio": -0.08610271608218506,
-              "var_95": -0.3821017674819566,
-              "var_99": -0.5402849307981952,
-              "cvar_95": -0.4791951041430253,
-              "diversification_ratio": 1.1475504052441758
+              "volatility": 0.25560376099290855,
+              "sharpe_ratio": -0.07824611000365866,
+              "var_95": -0.4204681868333346,
+              "var_99": -0.5945343480695053,
+              "cvar_95": -0.5273105589283704,
+              "diversification_ratio": 1.1729040843087764
             },
             "stressed_metrics": {
-              "expected_return": -0.20409,
-              "volatility": 1.000021073496424,
-              "sharpe_ratio": -0.22408527773970083,
-              "var_95": -1.8491246659016176,
-              "var_99": -2.5301390169526825,
-              "cvar_95": -2.267133474623123,
-              "diversification_ratio": 1.0661928218469743
+              "expected_return": -0.45,
+              "volatility": 1.114316078309163,
+              "sharpe_ratio": -0.4217833782970869,
+              "var_95": -2.283049948818573,
+              "var_99": -3.0418991981471133,
+              "cvar_95": -2.748834069551804,
+              "diversification_ratio": 1.0761711190174128
             },
             "impact": {
-              "expected_return": -0.20409,
-              "volatility": 0.767740363780949,
-              "sharpe_ratio": -0.13798256165751577,
-              "var_95": -1.467022898419661,
-              "var_99": -1.9898540861544873,
-              "cvar_95": -1.7879383704800975,
-              "diversification_ratio": -0.08135758339720156
+              "expected_return": -0.45,
+              "volatility": 0.8587123173162545,
+              "sharpe_ratio": -0.34353726829342823,
+              "var_95": -1.8625817619852385,
+              "var_99": -2.4473648500776077,
+              "cvar_95": -2.2215235106234337,
+              "diversification_ratio": -0.09673296529136355
             },
-            "var_impact_pct": -146.7022898419661,
-            "expected_loss_pct": -20.409,
-            "vol_after_pct": 100.00210734964242,
+            "var_impact_pct": -186.25817619852384,
+            "expected_loss_pct": -45.0,
+            "vol_after_pct": 111.4316078309163,
             "warnings": [
-              "Severe volatility increase: +76.8%",
-              "Severe VaR deterioration: -146.7%"
+              "Severe volatility increase: +85.9%",
+              "Severe VaR deterioration: -186.3%"
             ],
-            "timestamp": "2026-12-06T16:44:23.481900+00:00"
+            "timestamp": "2026-12-07T21:10:03.297054+00:00"
           }
         ],
         "source": "stress_testing.py",
@@ -1525,12 +1221,12 @@
           "n_positions": 2,
           "top_positions": [
             {
-              "ticker": "SYY",
+              "ticker": "ZTS",
               "category": "Actions",
               "weight_pct": 81.97
             },
             {
-              "ticker": "ZTS",
+              "ticker": "PRU",
               "category": "Actions",
               "weight_pct": 18.03
             }
@@ -1557,23 +1253,23 @@
         "details": {}
       },
       "tail_risk": {
-        "var_95_pct": -2.27,
-        "var_99_pct": -4.07,
-        "cvar_95_pct": -3.41,
-        "cvar_99_pct": -5.8,
-        "max_drawdown_expected_pct": 35.59,
-        "skewness": -0.241,
-        "kurtosis": 12.896,
+        "var_95_pct": -2.53,
+        "var_99_pct": -4.2,
+        "cvar_95_pct": -3.88,
+        "cvar_99_pct": -6.91,
+        "max_drawdown_expected_pct": 70.5,
+        "skewness": -1.765,
+        "kurtosis": 22.356,
         "fat_tails": true,
         "method": {
           "var_95": "historical",
           "var_99": "historical"
         },
-        "n_obs": 1561,
+        "n_obs": 1520,
         "confidence_level": "high",
         "data_period": {
-          "start": "2020-09-18",
-          "end": "2026-12-04"
+          "start": "2020-10-06",
+          "end": "2026-12-07"
         }
       },
       "liquidity": {
@@ -1600,26 +1296,31 @@
         {
           "level": "info",
           "type": "tail_risk",
-          "message": "Kurtosis eleve (12.9) - fat tails"
+          "message": "Kurtosis eleve (22.4) - fat tails"
+        },
+        {
+          "level": "info",
+          "type": "tail_risk",
+          "message": "Skewness negatif (-1.77)"
         }
       ],
       "alert_summary": {
-        "total": 3,
+        "total": 4,
         "critical": 0,
         "warning": 2,
-        "info": 1
+        "info": 2
       },
       "history_metadata": {
         "version": "1.1.0",
-        "n_obs": 1561,
+        "n_obs": 1520,
         "n_tickers": 2,
         "tickers": [
           "ZTS",
-          "SYY"
+          "PRU"
         ],
-        "first_date": "2020-09-18",
-        "last_date": "2026-12-04",
-        "date_coverage_pct": 100.0,
+        "first_date": "2020-10-06",
+        "last_date": "2026-12-07",
+        "date_coverage_pct": 97.4,
         "tickers_with_short_history": [],
         "tickers_with_errors": [],
         "leveraged_tickers": [],
@@ -1634,38 +1335,38 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "fetch_timestamp": "2026-12-06T16:44:23.479455Z",
+        "fetch_timestamp": "2026-12-07T21:10:03.294628Z",
         "resolutions_used": {
           "ZTS": {
             "mic": "XNYS",
             "exchange": "NYSE",
             "resolved": null
           },
-          "SYY": {
-            "mic": "XNYS",
-            "exchange": "NYSE",
+          "PRU": {
+            "mic": "XLON",
+            "exchange": "LSE",
             "resolved": null
           }
         },
         "allocation": [
           {
-            "ticker": "ZTS",
-            "name": "ZOETIS INC.",
+            "ticker": "PRU",
+            "name": "PRUDENTIAL FINANCIAL, INC.",
             "category": "Actions",
             "weight": 0.18030000000000002,
             "weight_pct": 18.03,
             "asset_ids": [
-              "EQ_366"
+              "EQ_1027"
             ]
           },
           {
-            "ticker": "SYY",
-            "name": "SYSCO CORPORATION",
+            "ticker": "ZTS",
+            "name": "ZOETIS INC.",
             "category": "Actions",
             "weight": 0.8197,
             "weight_pct": 81.97,
             "asset_ids": [
-              "EQ_380"
+              "EQ_366"
             ]
           }
         ]
@@ -1724,7 +1425,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-06T16:44:28.879290",
+    "generated_at": "2026-12-07T21:10:08.816010",
     "version": "v4.15.0",
     "buffett_mode": "soft",
     "buffett_min_score": 50,
@@ -1913,7 +1614,7 @@
       "vol_realized": 18.48,
       "vol_target": 6.0,
       "covariance_trustworthy": false,
-      "returns_coverage_pct": 40.0,
+      "returns_coverage_pct": 28.0,
       "covariance_empirical_weight": 0.0,
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Stable) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique.",
       "heuristic_name": "stable_rules_v1",
@@ -1956,20 +1657,19 @@
     "_unpriced_assets": [],
     "_pricing_coverage_pct": 100.0,
     "_numeric_weights": {
-      "ETF:iShares Edge MSCI World Quality Factor UCITS ETF USD (Accumulating) (IS3Q)": 7.0,
-      "ETF:Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": 7.0,
-      "ETF:Amundi Core MSCI Europe UCITS ETF Dist (10AI)": 7.0,
-      "ETF:Fidelity US Quality Income UCITS ETF Inc-USD (FUSD)": 7.0,
-      "ETF:HSBC MSCI World UCITS ETF EUR Hedged (Acc) (H41H)": 7.0,
-      "Actions:HANNOVER RÃ¼CK SE (HNR1)": 5.4,
-      "Actions:TTY BIOPHARM COMPANY LIMITED (4105)": 3.4,
-      "Actions:TTET UNION CORPORATION (1232)": 7.2,
-      "Actions:GFC LTD. (4506)": 6.9,
-      "ETF:iShares Edge MSCI Europe Minimum Volatility UCITS ETF (EUN0)": 7.0,
-      "ETF:Health Care Select Sector SPDR Fund (XLV)": 2.6,
-      "ETF:SPDR Gold Shares (GLD)": 4.4,
-      "Obligations:Schwab Short-Term U.S. Treasury ETF (SCHO)": 14.0,
-      "Obligations:iShares 0-5 Year TIPS Bond ETF (STIP)": 14.1
+      "ETF:iShares Edge MSCI Europe Minimum Volatility UCITS ETF (EUN0)": 7.6,
+      "ETF:Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": 7.6,
+      "ETF:Fidelity US Quality Income UCITS ETF Inc-USD (FUSD)": 7.6,
+      "ETF:HSBC MSCI World UCITS ETF EUR Hedged (Acc) (H41H)": 7.6,
+      "ETF:Amundi Core MSCI Europe UCITS ETF Dist (10AI)": 7.6,
+      "Actions:HANNOVER RÃ¼CK SE (HNR1)": 6.0,
+      "Actions:PUBLICIS GROUPE S.A.": 4.0,
+      "Actions:TTY BIOPHARM COMPANY LIMITED (4105)": 6.3,
+      "Actions:GFC LTD. (4506)": 7.5,
+      "ETF:iShares Edge MSCI World Quality Factor UCITS ETF USD (Accumulating) (IS3Q)": 7.6,
+      "ETF:Health Care Select Sector SPDR Fund (XLV)": 2.7,
+      "Obligations:Vanguard Intermediate-Term Corporate Bond ETF (VCIT)": 14.0,
+      "Obligations:Schwab Short-Term U.S. Treasury ETF (SCHO)": 14.0
     },
     "_constraint_report": {
       "hard_constraints": [],
@@ -2289,17 +1989,6 @@
             "exchange": null
           },
           {
-            "id": "Amundi Core MSCI Europe UCITS ETF Dist",
-            "ticker": "10AI",
-            "name": "Amundi Core MSCI Europe UCITS ETF Dist",
-            "weight_pct": 1.71,
-            "category": "ETF",
-            "risk_bucket": "equity_like",
-            "sector": "Diversified",
-            "region": "Global",
-            "exchange": null
-          },
-          {
             "id": "Fidelity US Quality Income UCITS ETF Inc-USD",
             "ticker": "FUSD",
             "name": "Fidelity US Quality Income UCITS ETF Inc-USD",
@@ -2314,6 +2003,17 @@
             "id": "HSBC MSCI World UCITS ETF EUR Hedged (Acc)",
             "ticker": "H41H",
             "name": "HSBC MSCI World UCITS ETF EUR Hedged (Acc)",
+            "weight_pct": 1.71,
+            "category": "ETF",
+            "risk_bucket": "equity_like",
+            "sector": "Diversified",
+            "region": "Global",
+            "exchange": null
+          },
+          {
+            "id": "Amundi Core MSCI Europe UCITS ETF Dist",
+            "ticker": "10AI",
+            "name": "Amundi Core MSCI Europe UCITS ETF Dist",
             "weight_pct": 1.71,
             "category": "ETF",
             "risk_bucket": "equity_like",
@@ -2433,7 +2133,7 @@
     ],
     "risk_analysis": {
       "version": "1.2.7",
-      "timestamp": "2026-12-06T16:45:44.180525+00:00",
+      "timestamp": "2026-12-07T21:11:26.796482+00:00",
       "profile": "Stable",
       "data_limits": {
         "data_window": "short_window",
@@ -2457,25 +2157,25 @@
         "stress_test_pack": {
           "version": "1.1.1",
           "n_scenarios": 5,
-          "timestamp": "2026-12-06T16:45:44.183439+00:00"
+          "timestamp": "2026-12-07T21:11:26.798880+00:00"
         },
         "summary": {
           "n_scenarios": 5,
-          "avg_var_impact": -0.4529162506437455,
-          "max_var_impact": -1.0144036396940652,
-          "avg_expected_loss": -0.18428329856154607,
-          "worst_expected_loss": -0.41929834193477544,
-          "total_warnings": 11
+          "avg_var_impact": -0.46768549314169483,
+          "max_var_impact": -1.051604473079663,
+          "avg_expected_loss": -0.19431250686285276,
+          "worst_expected_loss": -0.45,
+          "total_warnings": 10
         },
         "worst_case": {
           "scenario": "market_crash",
-          "expected_loss_pct": -41.92983419347755,
-          "vol_after_pct": 43.62306494824072
+          "expected_loss_pct": -45.0,
+          "vol_after_pct": 44.6144970091871
         },
         "risk_budget_impact": {
-          "base_volatility": 0.07446451102691184,
-          "avg_stressed_volatility": 0.23776721745985988,
-          "max_stressed_volatility": 0.43623064948240714,
+          "base_volatility": 0.08042796518022172,
+          "avg_stressed_volatility": 0.24661215136796769,
+          "max_stressed_volatility": 0.446144970091871,
           "vol_budget_breach_scenarios": 4
         },
         "scenarios": [
@@ -2490,38 +2190,38 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.07446451102691184,
-              "sharpe_ratio": -0.26858431921713555,
-              "var_95": -0.12249412063926998,
-              "var_99": -0.17320445264859696,
-              "cvar_95": -0.15362028624851914,
-              "diversification_ratio": 1.8137986503693506
+              "volatility": 0.08042796518022172,
+              "sharpe_ratio": -0.2486697252029728,
+              "var_95": -0.13230400272146473,
+              "var_99": -0.1870754470091957,
+              "cvar_95": -0.16592289216679743,
+              "diversification_ratio": 1.687110430687943
             },
             "stressed_metrics": {
-              "expected_return": -0.07820687383331504,
-              "volatility": 0.14507512394128286,
-              "sharpe_ratio": -0.6769380660537151,
-              "var_95": -0.3168554527167253,
-              "var_99": -0.415651612120739,
-              "cvar_95": -0.3774968545241816,
-              "diversification_ratio": 1.396486447142635
+              "expected_return": -0.08230042824201166,
+              "volatility": 0.15038697386914832,
+              "sharpe_ratio": -0.6802479337806427,
+              "var_95": -0.3296870002567606,
+              "var_99": -0.4321005294616507,
+              "cvar_95": -0.3925487553340647,
+              "diversification_ratio": 1.3534170096336595
             },
             "impact": {
-              "expected_return": -0.07820687383331504,
-              "volatility": 0.07061061291437101,
-              "sharpe_ratio": -0.40835374683657955,
-              "var_95": -0.19436133207745535,
-              "var_99": -0.24244715947214202,
-              "cvar_95": -0.22387656827566244,
-              "diversification_ratio": -0.4173122032267156
+              "expected_return": -0.08230042824201166,
+              "volatility": 0.0699590086889266,
+              "sharpe_ratio": -0.43157820857766993,
+              "var_95": -0.1973829975352959,
+              "var_99": -0.24502508245245497,
+              "cvar_95": -0.22662586316726727,
+              "diversification_ratio": -0.33369342105428346
             },
-            "var_impact_pct": -19.436133207745534,
-            "expected_loss_pct": -7.820687383331504,
-            "vol_after_pct": 14.507512394128286,
+            "var_impact_pct": -19.73829975352959,
+            "expected_loss_pct": -8.230042824201165,
+            "vol_after_pct": 15.038697386914832,
             "warnings": [
-              "Severe VaR deterioration: -19.4%"
+              "Severe VaR deterioration: -19.7%"
             ],
-            "timestamp": "2026-12-06T16:45:44.181352+00:00"
+            "timestamp": "2026-12-07T21:11:26.797192+00:00"
           },
           {
             "scenario": "volatility_shock",
@@ -2534,39 +2234,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.07446451102691184,
-              "sharpe_ratio": -0.26858431921713555,
-              "var_95": -0.12249412063926998,
-              "var_99": -0.17320445264859696,
-              "cvar_95": -0.15362028624851914,
-              "diversification_ratio": 1.8137986503693506
+              "volatility": 0.08042796518022172,
+              "sharpe_ratio": -0.2486697252029728,
+              "var_95": -0.13230400272146473,
+              "var_99": -0.1870754470091957,
+              "cvar_95": -0.16592289216679743,
+              "diversification_ratio": 1.687110430687943
             },
             "stressed_metrics": {
-              "expected_return": -0.14308993082244428,
-              "volatility": 0.2589322662093389,
-              "sharpe_ratio": -0.629855572694795,
-              "var_95": -0.5690335087368068,
-              "var_99": -0.7453663820253665,
-              "cvar_95": -0.6772671960123104,
-              "diversification_ratio": 1.5648528270922188
+              "expected_return": -0.15230042824201165,
+              "volatility": 0.2726562725166599,
+              "sharpe_ratio": -0.6319327505347734,
+              "var_95": -0.6008199965319172,
+              "var_99": -0.7864989181157626,
+              "cvar_95": -0.7147903184438811,
+              "diversification_ratio": 1.492988124448166
             },
             "impact": {
-              "expected_return": -0.14308993082244428,
-              "volatility": 0.18446775518242706,
-              "sharpe_ratio": -0.3612712534776594,
-              "var_95": -0.4465393880975368,
-              "var_99": -0.5721619293767696,
-              "cvar_95": -0.5236469097637912,
-              "diversification_ratio": -0.24894582327713177
+              "expected_return": -0.15230042824201165,
+              "volatility": 0.1922283073364382,
+              "sharpe_ratio": -0.38326302533180057,
+              "var_95": -0.4685159938104525,
+              "var_99": -0.5994234711065669,
+              "cvar_95": -0.5488674262770836,
+              "diversification_ratio": -0.194122306239777
             },
-            "var_impact_pct": -44.65393880975368,
-            "expected_loss_pct": -14.30899308224443,
-            "vol_after_pct": 25.89322662093389,
+            "var_impact_pct": -46.85159938104525,
+            "expected_loss_pct": -15.230042824201165,
+            "vol_after_pct": 27.26562725166599,
             "warnings": [
-              "Severe volatility increase: +18.4%",
-              "Severe VaR deterioration: -44.7%"
+              "Severe volatility increase: +19.2%",
+              "Severe VaR deterioration: -46.9%"
             ],
-            "timestamp": "2026-12-06T16:45:44.181879+00:00"
+            "timestamp": "2026-12-07T21:11:26.797591+00:00"
           },
           {
             "scenario": "liquidity_crisis",
@@ -2579,40 +2279,40 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.07446451102691184,
-              "sharpe_ratio": -0.26858431921713555,
-              "var_95": -0.12249412063926998,
-              "var_99": -0.17320445264859696,
-              "cvar_95": -0.15362028624851914,
-              "diversification_ratio": 1.8137986503693506
+              "volatility": 0.08042796518022172,
+              "sharpe_ratio": -0.2486697252029728,
+              "var_95": -0.13230400272146473,
+              "var_99": -0.1870754470091957,
+              "cvar_95": -0.16592289216679743,
+              "diversification_ratio": 1.687110430687943
             },
             "stressed_metrics": {
-              "expected_return": -0.17641374766663007,
-              "volatility": 0.18675404747537463,
-              "sharpe_ratio": -1.0517241811989597,
-              "var_95": -0.4836241557636214,
-              "var_99": -0.6108036620943514,
-              "cvar_95": -0.561687347608328,
-              "diversification_ratio": 1.446433225163014
+              "expected_return": -0.18460085648402327,
+              "volatility": 0.19446846006061352,
+              "sharpe_ratio": -1.052103032133085,
+              "var_95": -0.5045014732837325,
+              "var_99": -0.6369344945850104,
+              "cvar_95": -0.585789289589069,
+              "diversification_ratio": 1.3955050493253816
             },
             "impact": {
-              "expected_return": -0.17641374766663007,
-              "volatility": 0.11228953644846279,
-              "sharpe_ratio": -0.7831398619818242,
-              "var_95": -0.3611300351243514,
-              "var_99": -0.4375992094457545,
-              "cvar_95": -0.4080670613598088,
-              "diversification_ratio": -0.3673654252063365
+              "expected_return": -0.18460085648402327,
+              "volatility": 0.11404049488039181,
+              "sharpe_ratio": -0.8034333069301123,
+              "var_95": -0.3721974705622678,
+              "var_99": -0.4498590475758147,
+              "cvar_95": -0.4198663974222715,
+              "diversification_ratio": -0.2916053813625614
             },
-            "var_impact_pct": -36.113003512435135,
-            "expected_loss_pct": -17.641374766663006,
-            "vol_after_pct": 18.675404747537463,
+            "var_impact_pct": -37.21974705622678,
+            "expected_loss_pct": -18.460085648402327,
+            "vol_after_pct": 19.446846006061353,
             "warnings": [
-              "Severe volatility increase: +11.2%",
-              "Severe VaR deterioration: -36.1%",
-              "Sharpe ratio collapse: -0.78"
+              "Severe volatility increase: +11.4%",
+              "Severe VaR deterioration: -37.2%",
+              "Sharpe ratio collapse: -0.80"
             ],
-            "timestamp": "2026-12-06T16:45:44.182340+00:00"
+            "timestamp": "2026-12-07T21:11:26.797990+00:00"
           },
           {
             "scenario": "rate_shock",
@@ -2625,39 +2325,38 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.07446451102691184,
-              "sharpe_ratio": -0.26858431921713555,
-              "var_95": -0.12249412063926998,
-              "var_99": -0.17320445264859696,
-              "cvar_95": -0.15362028624851914,
-              "diversification_ratio": 1.8137986503693506
+              "volatility": 0.08042796518022172,
+              "sharpe_ratio": -0.2486697252029728,
+              "var_95": -0.13230400272146473,
+              "var_99": -0.1870754470091957,
+              "cvar_95": -0.16592289216679743,
+              "diversification_ratio": 1.687110430687943
             },
             "stressed_metrics": {
-              "expected_return": -0.1044075985505655,
-              "volatility": 0.16184400019089576,
-              "sharpe_ratio": -0.7686883567127984,
-              "var_95": -0.370640978864589,
-              "var_99": -0.480856742994589,
-              "cvar_95": -0.43829177094438343,
-              "diversification_ratio": 1.502153511993603
+              "expected_return": -0.10236082134621721,
+              "volatility": 0.1694040803015457,
+              "sharpe_ratio": -0.7223015002260295,
+              "var_95": -0.3810305334422599,
+              "var_99": -0.4963947121276125,
+              "cvar_95": -0.451841439008306,
+              "diversification_ratio": 1.4417807748163023
             },
             "impact": {
-              "expected_return": -0.1044075985505655,
-              "volatility": 0.08737948916398391,
-              "sharpe_ratio": -0.5001040374956629,
-              "var_95": -0.24814685822531904,
-              "var_99": -0.30765229034599206,
-              "cvar_95": -0.2846714846958643,
-              "diversification_ratio": -0.3116451383757477
+              "expected_return": -0.10236082134621721,
+              "volatility": 0.08897611512132397,
+              "sharpe_ratio": -0.47363177502305664,
+              "var_95": -0.24872653072079517,
+              "var_99": -0.3093192651184168,
+              "cvar_95": -0.2859185468415085,
+              "diversification_ratio": -0.24532965587164068
             },
-            "var_impact_pct": -24.814685822531903,
-            "expected_loss_pct": -10.44075985505655,
-            "vol_after_pct": 16.184400019089576,
+            "var_impact_pct": -24.87265307207952,
+            "expected_loss_pct": -10.236082134621721,
+            "vol_after_pct": 16.94040803015457,
             "warnings": [
-              "Severe VaR deterioration: -24.8%",
-              "Sharpe ratio collapse: -0.50"
+              "Severe VaR deterioration: -24.9%"
             ],
-            "timestamp": "2026-12-06T16:45:44.182778+00:00"
+            "timestamp": "2026-12-07T21:11:26.798357+00:00"
           },
           {
             "scenario": "market_crash",
@@ -2670,40 +2369,40 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.07446451102691184,
-              "sharpe_ratio": -0.26858431921713555,
-              "var_95": -0.12249412063926998,
-              "var_99": -0.17320445264859696,
-              "cvar_95": -0.15362028624851914,
-              "diversification_ratio": 1.8137986503693506
+              "volatility": 0.08042796518022172,
+              "sharpe_ratio": -0.2486697252029728,
+              "var_95": -0.13230400272146473,
+              "var_99": -0.1870754470091957,
+              "cvar_95": -0.16592289216679743,
+              "diversification_ratio": 1.687110430687943
             },
             "stressed_metrics": {
-              "expected_return": -0.41929834193477544,
-              "volatility": 0.43623064948240714,
-              "sharpe_ratio": -1.007032271703073,
-              "var_95": -1.1368977603333352,
-              "var_99": -1.4339708326308545,
-              "cvar_95": -1.3192421718169816,
-              "diversification_ratio": 1.238460706612715
+              "expected_return": -0.45,
+              "volatility": 0.446144970091871,
+              "sharpe_ratio": -1.0534692342339236,
+              "var_95": -1.1839084758011278,
+              "var_99": -1.4877332004336918,
+              "cvar_95": -1.3703970732995299,
+              "diversification_ratio": 1.2165629386933763
             },
             "impact": {
-              "expected_return": -0.41929834193477544,
-              "volatility": 0.3617661384554953,
-              "sharpe_ratio": -0.7384479524859375,
-              "var_95": -1.0144036396940652,
-              "var_99": -1.2607663799822575,
-              "cvar_95": -1.1656218855684624,
-              "diversification_ratio": -0.5753379437566357
+              "expected_return": -0.45,
+              "volatility": 0.36571700491164927,
+              "sharpe_ratio": -0.8047995090309508,
+              "var_95": -1.051604473079663,
+              "var_99": -1.300657753424496,
+              "cvar_95": -1.2044741811327324,
+              "diversification_ratio": -0.4705474919945667
             },
-            "var_impact_pct": -101.44036396940652,
-            "expected_loss_pct": -41.92983419347755,
-            "vol_after_pct": 43.62306494824072,
+            "var_impact_pct": -105.1604473079663,
+            "expected_loss_pct": -45.0,
+            "vol_after_pct": 44.6144970091871,
             "warnings": [
-              "Severe volatility increase: +36.2%",
-              "Severe VaR deterioration: -101.4%",
-              "Sharpe ratio collapse: -0.74"
+              "Severe volatility increase: +36.6%",
+              "Severe VaR deterioration: -105.2%",
+              "Sharpe ratio collapse: -0.80"
             ],
-            "timestamp": "2026-12-06T16:45:44.183269+00:00"
+            "timestamp": "2026-12-07T21:11:26.798712+00:00"
           }
         ],
         "source": "stress_testing.py",
@@ -2732,11 +2431,6 @@
               "weight_pct": 10.32
             },
             {
-              "ticker": "10AI",
-              "category": "ETF",
-              "weight_pct": 10.2
-            },
-            {
               "ticker": "FUSD",
               "category": "ETF",
               "weight_pct": 10.2
@@ -2747,17 +2441,22 @@
               "weight_pct": 10.2
             },
             {
+              "ticker": "10AI",
+              "category": "ETF",
+              "weight_pct": 10.2
+            },
+            {
               "ticker": "HNR1",
               "category": "Actions",
               "weight_pct": 10.0
             },
             {
-              "ticker": "4105",
+              "ticker": "PUB",
               "category": "Actions",
               "weight_pct": 9.32
             },
             {
-              "ticker": "1232",
+              "ticker": "4105",
               "category": "Actions",
               "weight_pct": 9.32
             }
@@ -2784,11 +2483,11 @@
         "details": {}
       },
       "tail_risk": {
-        "var_95_pct": -12.25,
-        "var_99_pct": -17.32,
-        "cvar_95_pct": -15.36,
-        "cvar_99_pct": -19.84,
-        "max_drawdown_expected_pct": 24.76,
+        "var_95_pct": -13.23,
+        "var_99_pct": -18.71,
+        "cvar_95_pct": -16.59,
+        "cvar_99_pct": -21.43,
+        "max_drawdown_expected_pct": 26.75,
         "skewness": 0.0,
         "kurtosis": 3.0,
         "fat_tails": false,
@@ -2805,11 +2504,10 @@
         "weight_alignment_report": {
           "missing_in_allocation": [],
           "extra_in_allocation": [
-            "XLV",
-            "STIP",
-            "GLD",
             "SCHO",
-            "4506"
+            "VCIT",
+            "4506",
+            "XLV"
           ],
           "duplicates_in_allocation": []
         }
@@ -2825,15 +2523,15 @@
         {
           "level": "warning",
           "type": "tail_risk",
-          "message": "VaR 99% (-17.3%) depasse seuil",
-          "value": -17.320445264859696,
+          "message": "VaR 99% (-18.7%) depasse seuil",
+          "value": -18.70754470091957,
           "threshold": -15.0
         },
         {
           "level": "warning",
           "type": "liquidity",
           "message": "Score liquidite (50) < seuil",
-          "value": 50.00000000000001,
+          "value": 50.0,
           "threshold": 70.0
         },
         {
@@ -2845,7 +2543,7 @@
         {
           "level": "info",
           "type": "data_quality",
-          "message": "Tickers en trop dans allocation: XLV, STIP, GLD",
+          "message": "Tickers en trop dans allocation: SCHO, VCIT, 4506",
           "recommendation": "Ces tickers ne sont pas dans l'historique et sont exclus du calcul VaR"
         }
       ],
@@ -2860,15 +2558,15 @@
         "n_obs": 110,
         "n_tickers": 9,
         "tickers": [
-          "IS3Q",
+          "EUN0",
           "XSX7",
-          "10AI",
           "FUSD",
           "H41H",
+          "10AI",
           "HNR1",
+          "PUB",
           "4105",
-          "1232",
-          "EUN0"
+          "IS3Q"
         ],
         "first_date": "2026-06-25",
         "last_date": "2026-12-04",
@@ -2891,19 +2589,19 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "fetch_timestamp": "2026-12-06T16:45:44.179356Z",
+        "fetch_timestamp": "2026-12-07T21:11:26.795307Z",
         "resolutions_used": {
           "HNR1": {
             "mic": "XETR",
             "exchange": "XETR",
             "resolved": null
           },
-          "4105": {
-            "mic": "XTAI",
-            "exchange": "TWSE",
+          "PUB": {
+            "mic": "XPAR",
+            "exchange": "Euronext",
             "resolved": null
           },
-          "1232": {
+          "4105": {
             "mic": "XTAI",
             "exchange": "TWSE",
             "resolved": null
@@ -2916,13 +2614,13 @@
         },
         "allocation": [
           {
-            "ticker": "IS3Q",
-            "name": "iShares Edge MSCI World Quality Factor UCITS ETF USD (Accumulating)",
+            "ticker": "EUN0",
+            "name": "iShares Edge MSCI Europe Minimum Volatility UCITS ETF",
             "category": "ETF",
-            "weight": 0.1075,
-            "weight_pct": 10.75,
+            "weight": 0.1076,
+            "weight_pct": 10.76,
             "asset_ids": [
-              "iShares Edge MSCI World Quality Factor UCITS ETF USD (Accumulating)"
+              "iShares Edge MSCI Europe Minimum Volatility UCITS ETF"
             ]
           },
           {
@@ -2933,16 +2631,6 @@
             "weight_pct": 10.32,
             "asset_ids": [
               "Xtrackers Stoxx Europe 600 UCITS ETF 1D"
-            ]
-          },
-          {
-            "ticker": "10AI",
-            "name": "Amundi Core MSCI Europe UCITS ETF Dist",
-            "category": "ETF",
-            "weight": 0.102,
-            "weight_pct": 10.2,
-            "asset_ids": [
-              "Amundi Core MSCI Europe UCITS ETF Dist"
             ]
           },
           {
@@ -2966,6 +2654,16 @@
             ]
           },
           {
+            "ticker": "10AI",
+            "name": "Amundi Core MSCI Europe UCITS ETF Dist",
+            "category": "ETF",
+            "weight": 0.102,
+            "weight_pct": 10.2,
+            "asset_ids": [
+              "Amundi Core MSCI Europe UCITS ETF Dist"
+            ]
+          },
+          {
             "ticker": "HNR1",
             "name": "HANNOVER RÃ¼CK SE",
             "category": "Actions",
@@ -2973,6 +2671,16 @@
             "weight_pct": 10.0,
             "asset_ids": [
               "EQ_4259"
+            ]
+          },
+          {
+            "ticker": "PUB",
+            "name": "PUBLICIS GROUPE S.A.",
+            "category": "Actions",
+            "weight": 0.0932,
+            "weight_pct": 9.32,
+            "asset_ids": [
+              "EQ_2993"
             ]
           },
           {
@@ -2986,16 +2694,6 @@
             ]
           },
           {
-            "ticker": "1232",
-            "name": "TTET UNION CORPORATION",
-            "category": "Actions",
-            "weight": 0.0932,
-            "weight_pct": 9.32,
-            "asset_ids": [
-              "EQ_9417"
-            ]
-          },
-          {
             "ticker": "4506",
             "name": "GFC LTD.",
             "category": "Actions",
@@ -3006,13 +2704,13 @@
             ]
           },
           {
-            "ticker": "EUN0",
-            "name": "iShares Edge MSCI Europe Minimum Volatility UCITS ETF",
+            "ticker": "IS3Q",
+            "name": "iShares Edge MSCI World Quality Factor UCITS ETF USD (Accumulating)",
             "category": "ETF",
-            "weight": 0.1076,
-            "weight_pct": 10.76,
+            "weight": 0.1075,
+            "weight_pct": 10.75,
             "asset_ids": [
-              "iShares Edge MSCI Europe Minimum Volatility UCITS ETF"
+              "iShares Edge MSCI World Quality Factor UCITS ETF USD (Accumulating)"
             ]
           },
           {
@@ -3024,27 +2722,19 @@
             "asset_ids": []
           },
           {
-            "ticker": "GLD",
-            "name": "SPDR Gold Shares",
-            "category": "ETF",
-            "weight": 0.05,
-            "weight_pct": 5.0,
+            "ticker": "VCIT",
+            "name": "Vanguard Intermediate-Term Corporate Bond ETF",
+            "category": "Obligations",
+            "weight": 0.1,
+            "weight_pct": 10.0,
             "asset_ids": []
           },
           {
             "ticker": "SCHO",
             "name": "Schwab Short-Term U.S. Treasury ETF",
             "category": "Obligations",
-            "weight": 0.23644425030031674,
-            "weight_pct": 23.644425030031673,
-            "asset_ids": []
-          },
-          {
-            "ticker": "STIP",
-            "name": "iShares 0-5 Year TIPS Bond ETF",
-            "category": "Obligations",
-            "weight": 0.14,
-            "weight_pct": 14.000000000000002,
+            "weight": 0.23644425030031657,
+            "weight_pct": 23.644425030031655,
             "asset_ids": []
           }
         ]
@@ -3066,17 +2756,12 @@
       "weighted_yield": NaN,
       "n_positions": 10
     },
-    "_cash_tactical": {
-      "pct": 5.7,
-      "label": "Cash Tactique (non investi): 5.7%",
-      "rationale": "VIX à 22 avec Nasdaq en chute de -2.6% et LQD -0.73% signalent une dislocation en cours; le cash permet d'acheter le dip si le sell-off tech s'accélère, mais les T-bills à ~4.8% rendent le cash productif."
-    },
     "_alternates": {
       "Actions": [
         {
           "ticker": "SNA",
           "name": "SNAP-ON INC.",
-          "score": 87.29,
+          "score": 87.03,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Tools & Accessories",
@@ -3087,40 +2772,29 @@
         {
           "ticker": "6024",
           "name": "CAPITAL FUTURES CORP.",
-          "score": 85.74,
+          "score": 85.49,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Capital Markets",
           "region": "Taïwan",
-          "vol_annual": 19.35,
+          "vol_annual": 19.37,
           "exposure_family": null
         },
         {
           "ticker": "9911",
           "name": "TAIWAN SAKURA CORP.",
-          "score": 85.01,
+          "score": 84.74,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Furnishings, Fixtures & Appliances",
           "region": "Taïwan",
-          "vol_annual": 17.64,
-          "exposure_family": null
-        },
-        {
-          "ticker": "5609",
-          "name": "DIMERCO EXPRESS CORPORATION",
-          "score": 82.54,
-          "category": "Actions",
-          "sector": "Unknown",
-          "industry": "Integrated Freight & Logistics",
-          "region": "Taïwan",
-          "vol_annual": 19.92,
+          "vol_annual": 17.65,
           "exposure_family": null
         },
         {
           "ticker": "TROW",
           "name": "T. ROWE PRICE GROUP, INC.",
-          "score": 80.93,
+          "score": 80.83,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Asset Management",
@@ -3129,9 +2803,20 @@
           "exposure_family": null
         },
         {
+          "ticker": "1232",
+          "name": "TTET UNION CORPORATION",
+          "score": 79.66,
+          "category": "Actions",
+          "sector": "Unknown",
+          "industry": "Packaged Foods",
+          "region": "Taïwan",
+          "vol_annual": 14.31,
+          "exposure_family": null
+        },
+        {
           "ticker": "ALV",
           "name": "ALLIANZ SE",
-          "score": 79.11,
+          "score": 78.58,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Insurance - Diversified",
@@ -3140,9 +2825,31 @@
           "exposure_family": null
         },
         {
+          "ticker": "1720",
+          "name": "STANDARD CHEMICAL & PHARMACEUTICAL CO., LTD.",
+          "score": 78.51,
+          "category": "Actions",
+          "sector": "Unknown",
+          "industry": "Drug Manufacturers - Specialty & Generic",
+          "region": "Taïwan",
+          "vol_annual": 19.67,
+          "exposure_family": null
+        },
+        {
+          "ticker": "2801",
+          "name": "CHANG HWA COMMERCIAL BANK LTD.",
+          "score": 74.68,
+          "category": "Actions",
+          "sector": "Unknown",
+          "industry": "Banks - Regional",
+          "region": "Taïwan",
+          "vol_annual": 17.53,
+          "exposure_family": null
+        },
+        {
           "ticker": "EOG",
           "name": "EOG RESOURCES, INC.",
-          "score": 75.71,
+          "score": 74.59,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Oil & Gas E&P",
@@ -3151,20 +2858,9 @@
           "exposure_family": null
         },
         {
-          "ticker": "2801",
-          "name": "CHANG HWA COMMERCIAL BANK LTD.",
-          "score": 75.19,
-          "category": "Actions",
-          "sector": "Unknown",
-          "industry": "Banks - Regional",
-          "region": "Taïwan",
-          "vol_annual": 17.5,
-          "exposure_family": null
-        },
-        {
           "ticker": "1707",
           "name": "GRAPE KING BIO LTD.",
-          "score": 74.65,
+          "score": 73.93,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Packaged Foods",
@@ -3519,11 +3215,11 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 14.73,
+      "vol_realized": 18.73,
       "vol_target": 11.0,
-      "covariance_trustworthy": true,
-      "returns_coverage_pct": 84.0,
-      "covariance_empirical_weight": 0.85,
+      "covariance_trustworthy": false,
+      "returns_coverage_pct": 4.0,
+      "covariance_empirical_weight": 0.0,
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Modéré) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique."
     },
     "_tickers_pricing": {
@@ -3540,18 +3236,18 @@
     "_unpriced_assets": [],
     "_pricing_coverage_pct": 100.0,
     "_numeric_weights": {
-      "ETF:Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": 9.0,
-      "ETF:JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc) (JGSC)": 9.0,
-      "Actions:THE TRAVELERS COMPANIES, INC. (TRV)": 6.4,
-      "Actions:SEI INVESTMENTS COMPANY (SEIC)": 7.2,
-      "Actions:CINCINNATI FINANCIAL CORPORATION (CINF)": 7.2,
+      "ETF:JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc) (JGSC)": 9.1,
+      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 9.1,
+      "Actions:GAZTRANSPORT ET TECHNIGAZ SA (GTT)": 8.5,
+      "Actions:EXPEDITORS INTERNATIONAL OF WASHINGTON, INC. (EXPD)": 9.0,
+      "Actions:SEI INVESTMENTS COMPANY (SEIC)": 8.6,
+      "Actions:CINCINNATI FINANCIAL CORPORATION (CINF)": 8.6,
       "Actions:RESMED INC. (RMD)": 9.0,
-      "Actions:SOUTHERN COPPER CORPORATION (SCCO)": 9.0,
-      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 9.0,
-      "ETF:SPDR Gold Shares (GLD)": 8.7,
-      "ETF:Health Care Select Sector SPDR Fund (XLV)": 7.5,
+      "ETF:Xtrackers Stoxx Europe 600 UCITS ETF 1D (XSX7)": 9.1,
+      "ETF:SPDR Gold Shares (GLD)": 5.6,
+      "ETF:Health Care Select Sector SPDR Fund (XLV)": 5.6,
       "Obligations:Schwab Short-Term U.S. Treasury ETF (SCHO)": 9.0,
-      "Obligations:Treasury Anchor (SGOV)": 9.0
+      "Obligations:Treasury Anchor (SGOV)": 8.8
     },
     "_constraint_report": {
       "hard_constraints": [],
@@ -3570,15 +3266,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 11.0,
-            "observed": 14.73,
-            "slack": -0.73,
+            "observed": 18.73,
+            "slack": -4.73,
             "binding": false,
             "status": "VIOLATED",
             "details": {
               "tolerance": 3.0,
               "range_min": 8.0,
               "range_max": 14.0,
-              "diff_from_target": 3.73
+              "diff_from_target": 7.73
             }
           },
           {
@@ -3616,21 +3312,21 @@
             "status": "CRITICAL",
             "details": {
               "largest_position": {
-                "id": "EQ_1760",
-                "name": "SEI INVESTMENTS COMPANY",
+                "id": "EQ_3482",
+                "name": "AENA SME SA",
                 "weight": 27.53
               },
               "positions_above_10pct": [
+                {
+                  "id": "EQ_3482",
+                  "weight": 27.53
+                },
                 {
                   "id": "EQ_346",
                   "weight": 23.18
                 },
                 {
                   "id": "EQ_1760",
-                  "weight": 27.53
-                },
-                {
-                  "id": "EQ_3482",
                   "weight": 27.53
                 }
               ]
@@ -3661,21 +3357,23 @@
             "name": "max_region",
             "constraint_type": "max",
             "cap": 50.0,
-            "observed": 59.41,
-            "slack": -9.41,
+            "observed": 55.06,
+            "slack": -5.06,
             "binding": false,
             "status": "CRITICAL",
             "details": {
               "most_concentrated": "Etats-Unis",
               "counts_in_max_region": {
-                "Etats-Unis": 59.41,
+                "Etats-Unis": 55.06,
                 "Espagne": 27.53,
-                "Global": 13.05
+                "Global": 13.05,
+                "France": 4.35
               },
               "all_regions": {
-                "Etats-Unis": 59.41,
+                "Etats-Unis": 55.06,
                 "Espagne": 27.53,
-                "Global": 13.05
+                "Global": 13.05,
+                "France": 4.35
               },
               "scope": "EQUITY_LIKE + LEVERAGED only"
             }
@@ -3794,11 +3492,11 @@
         },
         "quality_score": 47.7,
         "recommendations": [
-          "🟠 VIOLATED: volatility exceeded by 0.7% — reduce exposure",
+          "🟠 VIOLATED: volatility exceeded by 4.7% — reduce exposure",
           "🔴 CRITICAL: bonds_min violated by 22.0% — immediate action required",
           "🔴 CRITICAL: max_single_position violated by 17.5% — immediate action required",
           "🔴 CRITICAL: max_sector violated by 56.9% — immediate action required",
-          "🔴 CRITICAL: max_region violated by 9.4% — immediate action required",
+          "🔴 CRITICAL: max_region violated by 5.1% — immediate action required",
           "🟠 VIOLATED: min_assets exceeded by 2.0% — reduce exposure"
         ],
         "exposures": {
@@ -3811,9 +3509,10 @@
             "Diversified": 13.05
           },
           "by_region": {
-            "Etats-Unis": 59.41,
+            "Etats-Unis": 55.06,
             "Espagne": 27.53,
-            "Global": 13.05
+            "Global": 13.05,
+            "France": 4.35
           },
           "by_risk_bucket": {
             "equity_like": 99.99
@@ -3845,17 +3544,6 @@
         },
         "ticker_mapping": [
           {
-            "id": "EQ_1760",
-            "ticker": "SEIC",
-            "name": "SEI INVESTMENTS COMPANY",
-            "weight_pct": 27.53,
-            "category": "Actions",
-            "risk_bucket": "equity_like",
-            "sector": "Unknown",
-            "region": "Etats-Unis",
-            "exchange": null
-          },
-          {
             "id": "EQ_3482",
             "ticker": "AENA",
             "name": "AENA SME SA",
@@ -3864,6 +3552,17 @@
             "risk_bucket": "equity_like",
             "sector": "Unknown",
             "region": "Espagne",
+            "exchange": null
+          },
+          {
+            "id": "EQ_1760",
+            "ticker": "SEIC",
+            "name": "SEI INVESTMENTS COMPANY",
+            "weight_pct": 27.53,
+            "category": "Actions",
+            "risk_bucket": "equity_like",
+            "sector": "Unknown",
+            "region": "Etats-Unis",
             "exchange": null
           },
           {
@@ -3878,20 +3577,20 @@
             "exchange": null
           },
           {
-            "id": "EQ_128",
-            "ticker": "TRV",
-            "name": "THE TRAVELERS COMPANIES, INC.",
+            "id": "EQ_2905",
+            "ticker": "GTT",
+            "name": "GAZTRANSPORT ET TECHNIGAZ SA",
             "weight_pct": 4.35,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
-            "region": "Etats-Unis",
+            "region": "France",
             "exchange": null
           },
           {
-            "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
-            "ticker": "FLXX",
-            "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
+            "id": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
+            "ticker": "XSX7",
+            "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
             "weight_pct": 4.35,
             "category": "ETF",
             "risk_bucket": "equity_like",
@@ -3900,9 +3599,9 @@
             "exchange": null
           },
           {
-            "id": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
-            "ticker": "XSX7",
-            "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
+            "id": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
+            "ticker": "JGSC",
+            "name": "JPMorgan Global Research Enhanced Index Equity SRI Paris Ali",
             "weight_pct": 4.35,
             "category": "ETF",
             "risk_bucket": "equity_like",
@@ -3922,9 +3621,9 @@
             "exchange": null
           },
           {
-            "id": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
-            "ticker": "JGSC",
-            "name": "JPMorgan Global Research Enhanced Index Equity SRI Paris Ali",
+            "id": "Franklin Global Quality Dividend UCITS ETF (Dist)",
+            "ticker": "FLXX",
+            "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
             "weight_pct": 4.35,
             "category": "ETF",
             "risk_bucket": "equity_like",
@@ -3958,9 +3657,10 @@
         "Diversified": 13.05
       },
       "by_region": {
-        "Etats-Unis": 59.41,
+        "Etats-Unis": 55.06,
         "Espagne": 27.53,
-        "Global": 13.05
+        "Global": 13.05,
+        "France": 4.35
       },
       "by_risk_bucket": {
         "equity_like": 99.99
@@ -4005,16 +3705,16 @@
     },
     "_limitations": [
       "Allocation heuristique (fallback_slsqp_failed): les contraintes du profil Modéré sont incompatibles avec l'optimisation Markowitz classique.",
-      "Volatilité réalisée (14.7%) éloignée de la cible (11.0%) - écart de 3.7%.",
+      "Volatilité réalisée (18.7%) éloignée de la cible (11.0%) - écart de 7.7%.",
       "Faisabilité limitée: Bonds capacity 0% < required 22% (need 1 bonds)"
     ],
     "risk_analysis": {
       "version": "1.2.7",
-      "timestamp": "2026-12-06T16:45:36.252983+00:00",
+      "timestamp": "2026-12-07T21:11:17.763923+00:00",
       "profile": "Modéré",
       "data_limits": {
         "data_window": "1_year_daily",
-        "data_points": 677,
+        "data_points": 678,
         "var_95_method": "historical",
         "var_99_method": "parametric",
         "var99_confidence": "medium_parametric_var99",
@@ -4028,31 +3728,31 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "disclaimer": "VaR95 method: historical. VaR99 method: parametric. Based on 677 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
+        "disclaimer": "VaR95 method: historical. VaR99 method: parametric. Based on 678 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
       },
       "stress_tests": {
         "stress_test_pack": {
           "version": "1.1.1",
           "n_scenarios": 5,
-          "timestamp": "2026-12-06T16:45:36.255410+00:00"
+          "timestamp": "2026-12-07T21:11:17.766685+00:00"
         },
         "summary": {
           "n_scenarios": 5,
-          "avg_var_impact": -0.6467603279805259,
-          "max_var_impact": -1.4249829307185116,
-          "avg_expected_loss": -0.16816378178345476,
-          "worst_expected_loss": -0.37121284469380456,
+          "avg_var_impact": -0.6195559789628501,
+          "max_var_impact": -1.3732587305631474,
+          "avg_expected_loss": -0.18821302593659944,
+          "worst_expected_loss": -0.418299711815562,
           "total_warnings": 10
         },
         "worst_case": {
           "scenario": "market_crash",
-          "expected_loss_pct": -37.121284469380456,
-          "vol_after_pct": 78.08023420358109
+          "expected_loss_pct": -41.8299711815562,
+          "vol_after_pct": 70.08214639615395
         },
         "risk_budget_impact": {
-          "base_volatility": 0.14021262408766066,
-          "avg_stressed_volatility": 0.43115277375153366,
-          "max_stressed_volatility": 0.7808023420358108,
+          "base_volatility": 0.120299264114983,
+          "avg_stressed_volatility": 0.38251382522516575,
+          "max_stressed_volatility": 0.7008214639615394,
           "vol_budget_breach_scenarios": 4
         },
         "scenarios": [
@@ -4067,39 +3767,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.14021262408766066,
-              "sharpe_ratio": -0.1426405085143834,
-              "var_95": -0.2306497666242018,
-              "var_99": -0.3261345636278987,
-              "cvar_95": -0.28925864349284397,
-              "diversification_ratio": 1.6959674120057988
+              "volatility": 0.120299264114983,
+              "sharpe_ratio": -0.1662520560465261,
+              "var_95": -0.19789228946914703,
+              "var_99": -0.27981608833145044,
+              "cvar_95": -0.24817738186920996,
+              "diversification_ratio": 1.8006319495995862
             },
             "stressed_metrics": {
-              "expected_return": -0.07107914527873942,
-              "volatility": 0.2629316157203128,
-              "sharpe_ratio": -0.3463986064559945,
-              "var_95": -0.503601653138654,
-              "var_99": -0.682658083444187,
-              "cvar_95": -0.6135070685097448,
-              "diversification_ratio": 1.3566039246728034
+              "expected_return": -0.08043688760806916,
+              "volatility": 0.23337858517633767,
+              "sharpe_ratio": -0.4303603414691216,
+              "var_95": -0.46434466022314463,
+              "var_99": -0.6232754767282307,
+              "cvar_95": -0.5618969088268537,
+              "diversification_ratio": 1.3922530530066808
             },
             "impact": {
-              "expected_return": -0.07107914527873942,
-              "volatility": 0.12271899163265215,
-              "sharpe_ratio": -0.20375809794161112,
-              "var_95": -0.27295188651445224,
-              "var_99": -0.35652351981628827,
-              "cvar_95": -0.3242484250169008,
-              "diversification_ratio": -0.3393634873329954
+              "expected_return": -0.08043688760806916,
+              "volatility": 0.11307932106135467,
+              "sharpe_ratio": -0.2641082854225955,
+              "var_95": -0.26645237075399764,
+              "var_99": -0.34345938839678025,
+              "cvar_95": -0.31371952695764377,
+              "diversification_ratio": -0.4083788965929054
             },
-            "var_impact_pct": -27.295188651445223,
-            "expected_loss_pct": -7.107914527873942,
-            "vol_after_pct": 26.29316157203128,
+            "var_impact_pct": -26.645237075399763,
+            "expected_loss_pct": -8.043688760806916,
+            "vol_after_pct": 23.337858517633766,
             "warnings": [
-              "Severe volatility increase: +12.3%",
-              "Severe VaR deterioration: -27.3%"
+              "Severe volatility increase: +11.3%",
+              "Severe VaR deterioration: -26.6%"
             ],
-            "timestamp": "2026-12-06T16:45:36.253782+00:00"
+            "timestamp": "2026-12-07T21:11:17.764768+00:00"
           },
           {
             "scenario": "volatility_shock",
@@ -4112,39 +3812,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.14021262408766066,
-              "sharpe_ratio": -0.1426405085143834,
-              "var_95": -0.2306497666242018,
-              "var_99": -0.3261345636278987,
-              "cvar_95": -0.28925864349284397,
-              "diversification_ratio": 1.6959674120057988
+              "volatility": 0.120299264114983,
+              "sharpe_ratio": -0.1662520560465261,
+              "var_95": -0.19789228946914703,
+              "var_99": -0.27981608833145044,
+              "cvar_95": -0.24817738186920996,
+              "diversification_ratio": 1.8006319495995862
             },
             "stressed_metrics": {
-              "expected_return": -0.12794795272770684,
-              "volatility": 0.47616612529825403,
-              "sharpe_ratio": -0.31070658929178835,
-              "var_95": -0.9112412288433348,
-              "var_99": -1.2355103601714457,
-              "cvar_95": -1.1102786692180049,
-              "diversification_ratio": 1.4981916724265787
+              "expected_return": -0.1479008645533141,
+              "volatility": 0.41719867724807963,
+              "sharpe_ratio": -0.4024482188218322,
+              "var_95": -0.834192688626405,
+              "var_99": -1.1183049878323474,
+              "cvar_95": -1.0085817357161024,
+              "diversification_ratio": 1.5576369985704772
             },
             "impact": {
-              "expected_return": -0.12794795272770684,
-              "volatility": 0.33595350121059336,
-              "sharpe_ratio": -0.16806608077740495,
-              "var_95": -0.680591462219133,
-              "var_99": -0.9093757965435469,
-              "cvar_95": -0.821020025725161,
-              "diversification_ratio": -0.19777573957922012
+              "expected_return": -0.1479008645533141,
+              "volatility": 0.29689941313309665,
+              "sharpe_ratio": -0.23619616277530608,
+              "var_95": -0.636300399157258,
+              "var_99": -0.838488899500897,
+              "cvar_95": -0.7604043538468925,
+              "diversification_ratio": -0.24299495102910895
             },
-            "var_impact_pct": -68.05914622191331,
-            "expected_loss_pct": -12.794795272770685,
-            "vol_after_pct": 47.6166125298254,
+            "var_impact_pct": -63.6300399157258,
+            "expected_loss_pct": -14.79008645533141,
+            "vol_after_pct": 41.71986772480796,
             "warnings": [
-              "Severe volatility increase: +33.6%",
-              "Severe VaR deterioration: -68.1%"
+              "Severe volatility increase: +29.7%",
+              "Severe VaR deterioration: -63.6%"
             ],
-            "timestamp": "2026-12-06T16:45:36.254192+00:00"
+            "timestamp": "2026-12-07T21:11:17.765254+00:00"
           },
           {
             "scenario": "liquidity_crisis",
@@ -4157,39 +3857,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.14021262408766066,
-              "sharpe_ratio": -0.1426405085143834,
-              "var_95": -0.2306497666242018,
-              "var_99": -0.3261345636278987,
-              "cvar_95": -0.28925864349284397,
-              "diversification_ratio": 1.6959674120057988
+              "volatility": 0.120299264114983,
+              "sharpe_ratio": -0.1662520560465261,
+              "var_95": -0.19789228946914703,
+              "var_99": -0.27981608833145044,
+              "cvar_95": -0.24817738186920996,
+              "diversification_ratio": 1.8006319495995862
             },
             "stressed_metrics": {
-              "expected_return": -0.16215829055747885,
-              "volatility": 0.3398907134259059,
-              "sharpe_ratio": -0.5359319433044417,
-              "var_95": -0.7212785141430941,
-              "var_99": -0.952744089986136,
-              "cvar_95": -0.8633528323551227,
-              "diversification_ratio": 1.3992500048479837
+              "expected_return": -0.17833775216138328,
+              "volatility": 0.3005622505186941,
+              "sharpe_ratio": -0.6598890972472514,
+              "var_95": -0.6727626542646351,
+              "var_99": -0.8774455468678658,
+              "cvar_95": -0.7983976749814493,
+              "diversification_ratio": 1.4413965699613664
             },
             "impact": {
-              "expected_return": -0.16215829055747885,
-              "volatility": 0.1996780893382452,
-              "sharpe_ratio": -0.39329143479005835,
-              "var_95": -0.4906287475188923,
-              "var_99": -0.6266095263582373,
-              "cvar_95": -0.5740941888622788,
-              "diversification_ratio": -0.29671740715781514
+              "expected_return": -0.17833775216138328,
+              "volatility": 0.18026298640371113,
+              "sharpe_ratio": -0.4936370412007253,
+              "var_95": -0.47487036479548805,
+              "var_99": -0.5976294585364154,
+              "cvar_95": -0.5502202931122393,
+              "diversification_ratio": -0.3592353796382197
             },
-            "var_impact_pct": -49.06287475188923,
-            "expected_loss_pct": -16.215829055747886,
-            "vol_after_pct": 33.989071342590584,
+            "var_impact_pct": -47.487036479548806,
+            "expected_loss_pct": -17.833775216138328,
+            "vol_after_pct": 30.05622505186941,
             "warnings": [
-              "Severe volatility increase: +20.0%",
-              "Severe VaR deterioration: -49.1%"
+              "Severe volatility increase: +18.0%",
+              "Severe VaR deterioration: -47.5%"
             ],
-            "timestamp": "2026-12-06T16:45:36.254544+00:00"
+            "timestamp": "2026-12-07T21:11:17.765696+00:00"
           },
           {
             "scenario": "rate_shock",
@@ -4202,39 +3902,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.14021262408766066,
-              "sharpe_ratio": -0.1426405085143834,
-              "var_95": -0.2306497666242018,
-              "var_99": -0.3261345636278987,
-              "cvar_95": -0.28925864349284397,
-              "diversification_ratio": 1.6959674120057988
+              "volatility": 0.120299264114983,
+              "sharpe_ratio": -0.1662520560465261,
+              "var_95": -0.19789228946914703,
+              "var_99": -0.27981608833145044,
+              "cvar_95": -0.24817738186920996,
+              "diversification_ratio": 1.8006319495995862
             },
             "stressed_metrics": {
-              "expected_return": -0.10842067565954402,
-              "volatility": 0.29597307227738473,
-              "sharpe_ratio": -0.43389310612415677,
-              "var_95": -0.5952963795558419,
-              "var_99": -0.7968540417767409,
-              "cvar_95": -0.7190131237677888,
-              "diversification_ratio": 1.4461885700430706
+              "expected_return": -0.1160899135446686,
+              "volatility": 0.260608149221178,
+              "sharpe_ratio": -0.5222012970483482,
+              "var_95": -0.5447903190135064,
+              "var_99": -0.7222644686331285,
+              "cvar_95": -0.6537245253879588,
+              "diversification_ratio": 1.496140694091841
             },
             "impact": {
-              "expected_return": -0.10842067565954402,
-              "volatility": 0.15576044818972407,
-              "sharpe_ratio": -0.2912525976097734,
-              "var_95": -0.36464661293164014,
-              "var_99": -0.4707194781488422,
-              "cvar_95": -0.42975448027494484,
-              "diversification_ratio": -0.24977884196272826
+              "expected_return": -0.1160899135446686,
+              "volatility": 0.140308885106195,
+              "sharpe_ratio": -0.35594924100182207,
+              "var_95": -0.34689802954435933,
+              "var_99": -0.4424483803016781,
+              "cvar_95": -0.4055471435187488,
+              "diversification_ratio": -0.30449125550774525
             },
-            "var_impact_pct": -36.46466129316401,
-            "expected_loss_pct": -10.842067565954402,
-            "vol_after_pct": 29.597307227738472,
+            "var_impact_pct": -34.68980295443593,
+            "expected_loss_pct": -11.60899135446686,
+            "vol_after_pct": 26.060814922117796,
             "warnings": [
-              "Severe volatility increase: +15.6%",
-              "Severe VaR deterioration: -36.5%"
+              "Severe volatility increase: +14.0%",
+              "Severe VaR deterioration: -34.7%"
             ],
-            "timestamp": "2026-12-06T16:45:36.254921+00:00"
+            "timestamp": "2026-12-07T21:11:17.766138+00:00"
           },
           {
             "scenario": "market_crash",
@@ -4247,63 +3947,68 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.14021262408766066,
-              "sharpe_ratio": -0.1426405085143834,
-              "var_95": -0.2306497666242018,
-              "var_99": -0.3261345636278987,
-              "cvar_95": -0.28925864349284397,
-              "diversification_ratio": 1.6959674120057988
+              "volatility": 0.120299264114983,
+              "sharpe_ratio": -0.1662520560465261,
+              "var_95": -0.19789228946914703,
+              "var_99": -0.27981608833145044,
+              "cvar_95": -0.24817738186920996,
+              "diversification_ratio": 1.8006319495995862
             },
             "stressed_metrics": {
-              "expected_return": -0.37121284469380456,
-              "volatility": 0.7808023420358108,
-              "sharpe_ratio": -0.5010395379626845,
-              "var_95": -1.6556326973427133,
-              "var_99": -2.1873590922691006,
-              "cvar_95": -1.9820080763136823,
-              "diversification_ratio": 1.2182137701302405
+              "expected_return": -0.418299711815562,
+              "volatility": 0.7008214639615394,
+              "sharpe_ratio": -0.625408516083371,
+              "var_95": -1.5711510200322945,
+              "var_99": -2.048410436990103,
+              "cvar_95": -1.864094391968218,
+              "diversification_ratio": 1.2363473986900892
             },
             "impact": {
-              "expected_return": -0.37121284469380456,
-              "volatility": 0.6405897179481501,
-              "sharpe_ratio": -0.35839902944830115,
-              "var_95": -1.4249829307185116,
-              "var_99": -1.861224528641202,
-              "cvar_95": -1.6927494328208383,
-              "diversification_ratio": -0.47775364187555835
+              "expected_return": -0.418299711815562,
+              "volatility": 0.5805221998465564,
+              "sharpe_ratio": -0.4591564600368449,
+              "var_95": -1.3732587305631474,
+              "var_99": -1.7685943486586524,
+              "cvar_95": -1.6159170100990081,
+              "diversification_ratio": -0.5642845509094969
             },
-            "var_impact_pct": -142.49829307185115,
-            "expected_loss_pct": -37.121284469380456,
-            "vol_after_pct": 78.08023420358109,
+            "var_impact_pct": -137.32587305631475,
+            "expected_loss_pct": -41.8299711815562,
+            "vol_after_pct": 70.08214639615395,
             "warnings": [
-              "Severe volatility increase: +64.1%",
-              "Severe VaR deterioration: -142.5%"
+              "Severe volatility increase: +58.1%",
+              "Severe VaR deterioration: -137.3%"
             ],
-            "timestamp": "2026-12-06T16:45:36.255266+00:00"
+            "timestamp": "2026-12-07T21:11:17.766542+00:00"
           }
         ],
         "source": "stress_testing.py",
         "calibration_note": "Indicative scenarios, not calibrated on historical crises",
         "allocation_breakdown": {
           "by_category": {
-            "ETF": 28.77,
+            "ETF": 31.75,
             "Actions": 55.0
           },
-          "total_weight_pct": 83.77,
+          "total_weight_pct": 86.75,
           "n_positions": 7,
           "top_positions": [
             {
               "ticker": "XSX7",
               "category": "ETF",
-              "weight_pct": 15.5
+              "weight_pct": 16.96
             },
             {
               "ticker": "JGSC",
               "category": "ETF",
-              "weight_pct": 13.27
+              "weight_pct": 14.79
             },
             {
-              "ticker": "TRV",
+              "ticker": "GTT",
+              "category": "Actions",
+              "weight_pct": 11.0
+            },
+            {
+              "ticker": "EXPD",
               "category": "Actions",
               "weight_pct": 11.0
             },
@@ -4319,11 +4024,6 @@
             },
             {
               "ticker": "RMD",
-              "category": "Actions",
-              "weight_pct": 11.0
-            },
-            {
-              "ticker": "SCCO",
               "category": "Actions",
               "weight_pct": 11.0
             }
@@ -4350,32 +4050,32 @@
         "details": {}
       },
       "tail_risk": {
-        "var_95_pct": -1.25,
-        "var_99_pct": -32.61,
-        "cvar_95_pct": -2.01,
-        "cvar_99_pct": -37.37,
-        "max_drawdown_expected_pct": 17.28,
-        "skewness": -0.349,
-        "kurtosis": 12.171,
+        "var_95_pct": -1.04,
+        "var_99_pct": -27.98,
+        "cvar_95_pct": -1.76,
+        "cvar_99_pct": -32.06,
+        "max_drawdown_expected_pct": 15.53,
+        "skewness": -0.509,
+        "kurtosis": 11.339,
         "fat_tails": true,
         "method": {
           "var_95": "historical",
           "var_99": "parametric"
         },
-        "n_obs": 677,
+        "n_obs": 678,
         "confidence_level": "medium",
         "data_period": {
           "start": "2024-03-08",
-          "end": "2026-12-04"
+          "end": "2026-12-07"
         },
         "weight_alignment_report": {
           "missing_in_allocation": [],
           "extra_in_allocation": [
-            "SGOV",
-            "XLV",
-            "GLD",
             "SCHO",
-            "FLXX"
+            "SGOV",
+            "FLXX",
+            "XLV",
+            "GLD"
           ],
           "duplicates_in_allocation": []
         }
@@ -4391,8 +4091,8 @@
         {
           "level": "warning",
           "type": "tail_risk",
-          "message": "VaR 99% (-32.6%) depasse seuil",
-          "value": -32.613456362789876,
+          "message": "VaR 99% (-28.0%) depasse seuil",
+          "value": -27.981608833145046,
           "threshold": -20.0
         },
         {
@@ -4405,49 +4105,54 @@
         {
           "level": "info",
           "type": "tail_risk",
-          "message": "Kurtosis eleve (12.2) - fat tails"
+          "message": "Kurtosis eleve (11.3) - fat tails"
         },
         {
           "level": "info",
           "type": "tail_risk",
-          "message": "VaR99 parametrique (n_obs=677 < 1000)",
+          "message": "Skewness negatif (-0.51)"
+        },
+        {
+          "level": "info",
+          "type": "tail_risk",
+          "message": "VaR99 parametrique (n_obs=678 < 1000)",
           "recommendation": "Interpreter avec prudence - VaR99 historique requiert 4+ ans de donnees"
         },
         {
           "level": "info",
           "type": "data_quality",
-          "message": "Tickers en trop dans allocation: SGOV, XLV, GLD",
+          "message": "Tickers en trop dans allocation: SCHO, SGOV, FLXX",
           "recommendation": "Ces tickers ne sont pas dans l'historique et sont exclus du calcul VaR"
         }
       ],
       "alert_summary": {
-        "total": 5,
+        "total": 6,
         "critical": 0,
         "warning": 2,
-        "info": 3
+        "info": 4
       },
       "history_metadata": {
         "version": "1.1.0",
-        "n_obs": 677,
+        "n_obs": 678,
         "n_tickers": 7,
         "tickers": [
-          "XSX7",
           "JGSC",
-          "TRV",
+          "GTT",
+          "EXPD",
           "SEIC",
           "CINF",
           "RMD",
-          "SCCO"
+          "XSX7"
         ],
         "first_date": "2024-03-08",
-        "last_date": "2026-12-04",
+        "last_date": "2026-12-07",
         "date_coverage_pct": 43.4,
         "tickers_with_short_history": [],
         "tickers_with_errors": [
           "FLXX"
         ],
         "leveraged_tickers": [],
-        "min_obs_across_tickers": 697,
+        "min_obs_across_tickers": 698,
         "confidence_level": "medium",
         "var_95_method": "historical",
         "var_99_method": "parametric",
@@ -4458,9 +4163,14 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "fetch_timestamp": "2026-12-06T16:45:36.251955Z",
+        "fetch_timestamp": "2026-12-07T21:11:17.762836Z",
         "resolutions_used": {
-          "TRV": {
+          "GTT": {
+            "mic": "XPAR",
+            "exchange": "Euronext",
+            "resolved": null
+          },
+          "EXPD": {
             "mic": "XNYS",
             "exchange": "NYSE",
             "resolved": null
@@ -4479,42 +4189,47 @@
             "mic": "XNYS",
             "exchange": "NYSE",
             "resolved": null
-          },
-          "SCCO": {
-            "mic": "XNYS",
-            "exchange": "NYSE",
-            "resolved": null
           }
         },
         "allocation": [
           {
-            "ticker": "XSX7",
-            "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
-            "category": "ETF",
-            "weight": 0.155,
-            "weight_pct": 15.5,
-            "asset_ids": [
-              "Xtrackers Stoxx Europe 600 UCITS ETF 1D"
-            ]
-          },
-          {
             "ticker": "JGSC",
             "name": "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)",
             "category": "ETF",
-            "weight": 0.13269999999999998,
-            "weight_pct": 13.269999999999998,
+            "weight": 0.1479,
+            "weight_pct": 14.790000000000001,
             "asset_ids": [
               "JPMorgan Global Research Enhanced Index Equity SRI Paris Aligned Active UCITS ETF USD (acc)"
             ]
           },
           {
-            "ticker": "TRV",
-            "name": "THE TRAVELERS COMPANIES, INC.",
+            "ticker": "FLXX",
+            "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
+            "category": "ETF",
+            "weight": 0.1325,
+            "weight_pct": 13.25,
+            "asset_ids": [
+              "Franklin Global Quality Dividend UCITS ETF (Dist)"
+            ]
+          },
+          {
+            "ticker": "GTT",
+            "name": "GAZTRANSPORT ET TECHNIGAZ SA",
             "category": "Actions",
             "weight": 0.11,
             "weight_pct": 11.0,
             "asset_ids": [
-              "EQ_128"
+              "EQ_2905"
+            ]
+          },
+          {
+            "ticker": "EXPD",
+            "name": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+            "category": "Actions",
+            "weight": 0.11,
+            "weight_pct": 11.0,
+            "asset_ids": [
+              "EQ_346"
             ]
           },
           {
@@ -4548,31 +4263,21 @@
             ]
           },
           {
-            "ticker": "SCCO",
-            "name": "SOUTHERN COPPER CORPORATION",
-            "category": "Actions",
-            "weight": 0.11,
-            "weight_pct": 11.0,
-            "asset_ids": [
-              "EQ_345"
-            ]
-          },
-          {
-            "ticker": "FLXX",
-            "name": "Franklin Global Quality Dividend UCITS ETF (Dist)",
+            "ticker": "XSX7",
+            "name": "Xtrackers Stoxx Europe 600 UCITS ETF 1D",
             "category": "ETF",
-            "weight": 0.1623,
-            "weight_pct": 16.23,
+            "weight": 0.1696,
+            "weight_pct": 16.96,
             "asset_ids": [
-              "Franklin Global Quality Dividend UCITS ETF (Dist)"
+              "Xtrackers Stoxx Europe 600 UCITS ETF 1D"
             ]
           },
           {
             "ticker": "GLD",
             "name": "SPDR Gold Shares",
             "category": "ETF",
-            "weight": 0.06,
-            "weight_pct": 6.0,
+            "weight": 0.03,
+            "weight_pct": 3.0,
             "asset_ids": []
           },
           {
@@ -4587,16 +4292,16 @@
             "ticker": "SCHO",
             "name": "Schwab Short-Term U.S. Treasury ETF",
             "category": "Obligations",
-            "weight": 0.25,
-            "weight_pct": 25.0,
+            "weight": 0.2,
+            "weight_pct": 20.0,
             "asset_ids": []
           },
           {
             "ticker": "SGOV",
             "name": "Treasury Anchor (SGOV)",
             "category": "Obligations",
-            "weight": 0.1,
-            "weight_pct": 10.0,
+            "weight": 0.08,
+            "weight_pct": 8.0,
             "asset_ids": []
           }
         ]
@@ -4608,7 +4313,7 @@
       "CINF": 0.1,
       "XSX7": 0.1,
       "FLXX": 0.1,
-      "TRV": 0.1,
+      "GTT": 0.1,
       "JGSC": 0.1
     },
     "_yield_metrics": {
@@ -4616,27 +4321,27 @@
       "n_positions": 7
     },
     "_cash_tactical": {
-      "pct": 8.1,
-      "label": "Cash Tactique (non investi): 8.1%",
-      "rationale": "VIX à 22 avec Nasdaq en chute de -2.6% et LQD -0.73% signalent une dislocation en cours; le cash permet d'acheter le dip si le sell-off tech s'accélère, mais les T-bills à ~4.8% rendent le cash productif."
+      "pct": 5.2,
+      "label": "Cash Tactique (non investi): 5.2%",
+      "rationale": "Fallback neutral: moderate cash"
     },
     "_alternates": {
       "Actions": [
         {
-          "ticker": "GTT",
-          "name": "GAZTRANSPORT ET TECHNIGAZ SA",
-          "score": 94.19,
+          "ticker": "TRV",
+          "name": "THE TRAVELERS COMPANIES, INC.",
+          "score": 94.15,
           "category": "Actions",
           "sector": "Unknown",
-          "industry": "Oil & Gas Equipment & Services",
-          "region": "France",
-          "vol_annual": 27.44,
+          "industry": "Insurance - Property & Casualty",
+          "region": "Etats-Unis",
+          "vol_annual": 22.24,
           "exposure_family": null
         },
         {
           "ticker": "WTS",
           "name": "WATTS WATER TECHNOLOGIES INC.",
-          "score": 92.68,
+          "score": 92.58,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Specialty Industrial Machinery",
@@ -4647,7 +4352,7 @@
         {
           "ticker": "ACGL",
           "name": "ARCH CAPITAL GROUP LTD",
-          "score": 92.22,
+          "score": 92.12,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Insurance - Diversified",
@@ -4658,7 +4363,7 @@
         {
           "ticker": "NYT",
           "name": "NEW YORK TIMES CO.",
-          "score": 92.07,
+          "score": 92.09,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Publishing",
@@ -4669,7 +4374,7 @@
         {
           "ticker": "PAYC",
           "name": "PAYCOM SOFTWARE, INC.",
-          "score": 91.52,
+          "score": 91.39,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Software - Application",
@@ -4680,7 +4385,7 @@
         {
           "ticker": "SU",
           "name": "SUNCOR ENERGY INC.",
-          "score": 90.95,
+          "score": 90.92,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Oil & Gas Integrated",
@@ -4691,7 +4396,7 @@
         {
           "ticker": "3293",
           "name": "INTERNATIONAL GAMES SYSTEM CO., LTD.",
-          "score": 90.77,
+          "score": 90.51,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Electronic Gaming & Multimedia",
@@ -4702,7 +4407,7 @@
         {
           "ticker": "MLI",
           "name": "MUELLER INDUSTRIES INC.",
-          "score": 90.29,
+          "score": 90.42,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Metal Fabrication",
@@ -4713,7 +4418,7 @@
         {
           "ticker": "TLX",
           "name": "TALANX AG",
-          "score": 88.62,
+          "score": 88.56,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Insurance - Diversified",
@@ -4722,14 +4427,14 @@
           "exposure_family": null
         },
         {
-          "ticker": "6670",
-          "name": "FUSHENG PRECISION CO., LTD.",
-          "score": 87.74,
+          "ticker": "CNQ",
+          "name": "CANADIAN NATURAL RESOURCES LIMITED",
+          "score": 87.71,
           "category": "Actions",
           "sector": "Unknown",
-          "industry": "Leisure",
-          "region": "Taïwan",
-          "vol_annual": 32.89,
+          "industry": "Oil & Gas E&P",
+          "region": "Etats-Unis",
+          "vol_annual": 30.02,
           "exposure_family": null
         }
       ]
@@ -5054,10 +4759,10 @@
     "_optimization": {
       "mode": "fallback_slsqp_failed",
       "is_heuristic": true,
-      "vol_realized": 16.55,
+      "vol_realized": 18.99,
       "vol_target": 24.0,
-      "covariance_trustworthy": true,
-      "returns_coverage_pct": 80.0,
+      "covariance_trustworthy": false,
+      "returns_coverage_pct": 64.0,
       "covariance_empirical_weight": 0.85,
       "disclaimer": "Ce portefeuille utilise une allocation heuristique (règles prédéfinies) et non une optimisation mathématique Markowitz. Les contraintes du profil (Agressif) sont incompatibles avec l'optimisation classique. Cette approche privilégie la robustesse à l'optimalité théorique."
     },
@@ -5075,17 +4780,18 @@
     "_unpriced_assets": [],
     "_pricing_coverage_pct": 100.0,
     "_numeric_weights": {
-      "ETF:iShares MSCI Europe Health Care Sector UCITS ETF (ESIH)": 9.4,
-      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 8.3,
-      "ETF:Invesco Global Buyback Achievers UCITS ETF (BBCK)": 8.3,
-      "Actions:CMC MARKETS PLC (CMCX)": 7.0,
-      "Actions:HEALTHCARE SERVICES GROUP INC. (HCSG)": 8.7,
-      "Actions:KELLER GROUP PLC (KLR)": 8.5,
-      "Actions:VICTORY CAPITAL HOLDINGS, INC. CLASS A (VCTR)": 5.5,
-      "Actions:TRIPOD TECHNOLOGY CORP. (3044)": 6.3,
-      "Actions:TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (2330)": 4.0,
-      "ETF:Amundi S&P World Utilities Screened UCITS ETF Acc (MWOH)": 9.0,
-      "ETF:SPDR Gold Shares (GLD)": 8.7,
+      "ETF:Amundi S&P World Utilities Screened UCITS ETF Acc (MWOH)": 7.6,
+      "ETF:iShares MSCI Europe Health Care Sector UCITS ETF (ESIH)": 8.6,
+      "ETF:Franklin Global Quality Dividend UCITS ETF (Dist) (FLXX)": 7.9,
+      "Actions:HEALTHCARE SERVICES GROUP INC. (HCSG)": 3.9,
+      "Actions:DHT HOLDINGS INC.": 7.0,
+      "Actions:TRIPOD TECHNOLOGY CORP. (3044)": 8.3,
+      "Actions:KELLER GROUP PLC (KLR)": 8.1,
+      "Actions:VICTORY CAPITAL HOLDINGS, INC. CLASS A (VCTR)": 7.0,
+      "Actions:CMC MARKETS PLC (CMCX)": 5.3,
+      "Actions:TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (2330)": 3.8,
+      "ETF:Invesco Global Buyback Achievers UCITS ETF (BBCK)": 7.9,
+      "ETF:SPDR Gold Shares (GLD)": 8.6,
       "ETF:SPDR S&P Biotech ETF (XBI)": 3.7,
       "Crypto:iShares Bitcoin Trust ETF (IBIT)": 2.5,
       "Obligations:Schwab Short-Term U.S. Treasury ETF (SCHO)": 6.0,
@@ -5108,15 +4814,15 @@
             "name": "volatility",
             "constraint_type": "target",
             "cap": 24.0,
-            "observed": 16.55,
-            "slack": -1.45,
-            "binding": false,
-            "status": "VIOLATED",
+            "observed": 18.99,
+            "slack": 0.99,
+            "binding": true,
+            "status": "BINDING",
             "details": {
               "tolerance": 6.0,
               "range_min": 18.0,
               "range_max": 30.0,
-              "diff_from_target": -7.45
+              "diff_from_target": -5.01
             }
           },
           {
@@ -5217,17 +4923,17 @@
               "most_concentrated": "Global",
               "counts_in_max_region": {
                 "Global": 52.0,
-                "Royaume-Uni": 14.42,
+                "Etats-Unis": 14.22,
                 "Italie": 13.0,
-                "Etats-Unis": 12.83,
-                "Taïwan": 7.75
+                "Royaume-Uni": 11.19,
+                "Taïwan": 9.59
               },
               "all_regions": {
                 "Global": 52.0,
-                "Royaume-Uni": 14.42,
+                "Etats-Unis": 14.22,
                 "Italie": 13.0,
-                "Etats-Unis": 12.83,
-                "Taïwan": 7.75
+                "Royaume-Uni": 11.19,
+                "Taïwan": 9.59
               },
               "scope": "EQUITY_LIKE + LEVERAGED only"
             }
@@ -5350,13 +5056,12 @@
         "summary": {
           "total": 14,
           "ok": 9,
-          "binding": 1,
-          "violated": 2,
+          "binding": 2,
+          "violated": 1,
           "critical": 2
         },
-        "quality_score": 67.1,
+        "quality_score": 72.9,
         "recommendations": [
-          "🟠 VIOLATED: volatility exceeded by 1.4% — reduce exposure",
           "🔴 CRITICAL: bonds_min violated by 10.0% — immediate action required",
           "🟡 BINDING: max_single_position at 13.0% (cap=13.0%) — monitor closely",
           "🔴 CRITICAL: max_sector violated by 17.0% — immediate action required",
@@ -5374,10 +5079,10 @@
           },
           "by_region": {
             "Global": 52.0,
-            "Royaume-Uni": 14.42,
+            "Etats-Unis": 14.22,
             "Italie": 13.0,
-            "Etats-Unis": 12.83,
-            "Taïwan": 7.75
+            "Royaume-Uni": 11.19,
+            "Taïwan": 9.59
           },
           "by_risk_bucket": {
             "equity_like": 100.0
@@ -5464,25 +5169,25 @@
             "exchange": null
           },
           {
-            "id": "EQ_4043",
-            "ticker": "CMCX",
-            "name": "CMC MARKETS PLC",
+            "id": "EQ_1159",
+            "ticker": "DHT",
+            "name": "DHT HOLDINGS INC.",
             "weight_pct": 7.98,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
-            "region": "Royaume-Uni",
+            "region": "Etats-Unis",
             "exchange": null
           },
           {
-            "id": "EQ_1159",
-            "ticker": "DHT",
-            "name": "DHT HOLDINGS INC.",
+            "id": "EQ_10245",
+            "ticker": "3044",
+            "name": "TRIPOD TECHNOLOGY CORP.",
             "weight_pct": 6.59,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
-            "region": "Etats-Unis",
+            "region": "Taïwan",
             "exchange": null
           },
           {
@@ -5508,14 +5213,14 @@
             "exchange": null
           },
           {
-            "id": "EQ_10245",
-            "ticker": "3044",
-            "name": "TRIPOD TECHNOLOGY CORP.",
+            "id": "EQ_4043",
+            "ticker": "CMCX",
+            "name": "CMC MARKETS PLC",
             "weight_pct": 4.75,
             "category": "Actions",
             "risk_bucket": "equity_like",
             "sector": "Unknown",
-            "region": "Taïwan",
+            "region": "Royaume-Uni",
             "exchange": null
           },
           {
@@ -5557,10 +5262,10 @@
       },
       "by_region": {
         "Global": 52.0,
-        "Royaume-Uni": 14.42,
+        "Etats-Unis": 14.22,
         "Italie": 13.0,
-        "Etats-Unis": 12.83,
-        "Taïwan": 7.75
+        "Royaume-Uni": 11.19,
+        "Taïwan": 9.59
       },
       "by_risk_bucket": {
         "equity_like": 100.0
@@ -5605,16 +5310,16 @@
     },
     "_limitations": [
       "Allocation heuristique (fallback_slsqp_failed): les contraintes du profil Agressif sont incompatibles avec l'optimisation Markowitz classique.",
-      "Volatilité réalisée (16.6%) éloignée de la cible (24.0%) - écart de 7.4%.",
+      "Volatilité réalisée (19.0%) éloignée de la cible (24.0%) - écart de 5.0%.",
       "Faisabilité limitée: Bonds capacity 0% < required 10% (need 1 bonds)"
     ],
     "risk_analysis": {
       "version": "1.2.7",
-      "timestamp": "2026-12-06T16:45:30.095784+00:00",
+      "timestamp": "2026-12-07T21:11:11.432718+00:00",
       "profile": "Agressif",
       "data_limits": {
         "data_window": "1_year_daily",
-        "data_points": 971,
+        "data_points": 972,
         "var_95_method": "historical",
         "var_99_method": "parametric",
         "var99_confidence": "medium_parametric_var99",
@@ -5628,31 +5333,31 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "disclaimer": "VaR95 method: historical. VaR99 method: parametric. Based on 971 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
+        "disclaimer": "VaR95 method: historical. VaR99 method: parametric. Based on 972 observations. Historical VaR requires >=252 obs (VaR95) or >=1000 obs (VaR99)."
       },
       "stress_tests": {
         "stress_test_pack": {
           "version": "1.1.1",
           "n_scenarios": 5,
-          "timestamp": "2026-12-06T16:45:30.098710+00:00"
+          "timestamp": "2026-12-07T21:11:11.435815+00:00"
         },
         "summary": {
           "n_scenarios": 5,
-          "avg_var_impact": -0.7185656722089384,
-          "max_var_impact": -1.6134409714591311,
-          "avg_expected_loss": -0.1901501706484642,
-          "worst_expected_loss": -0.43054607508532433,
+          "avg_var_impact": -0.7354922672761002,
+          "max_var_impact": -1.6563634775932505,
+          "avg_expected_loss": -0.18820636636636637,
+          "worst_expected_loss": -0.42625225225225233,
           "total_warnings": 10
         },
         "worst_case": {
           "scenario": "market_crash",
-          "expected_loss_pct": -43.054607508532435,
-          "vol_after_pct": 84.8537750069508
+          "expected_loss_pct": -42.625225225225236,
+          "vol_after_pct": 87.3251117645485
         },
         "risk_budget_impact": {
-          "base_volatility": 0.12945270668117553,
-          "avg_stressed_volatility": 0.450677935593318,
-          "max_stressed_volatility": 0.848537750069508,
+          "base_volatility": 0.12546313871478693,
+          "avg_stressed_volatility": 0.45815973501249757,
+          "max_stressed_volatility": 0.873251117645485,
           "vol_budget_breach_scenarios": 5
         },
         "scenarios": [
@@ -5667,39 +5372,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.12945270668117553,
-              "sharpe_ratio": -0.15449657649304535,
-              "var_95": -0.21294970249053374,
-              "var_99": -0.3011069957404143,
-              "cvar_95": -0.26706093388326513,
-              "diversification_ratio": 2.0906195053543017
+              "volatility": 0.12546313871478693,
+              "sharpe_ratio": -0.15940937079109457,
+              "var_95": -0.2063868631858245,
+              "var_99": -0.2918272606505944,
+              "cvar_95": -0.2588304551686054,
+              "diversification_ratio": 2.248462537167388
             },
             "stressed_metrics": {
-              "expected_return": -0.081160409556314,
-              "volatility": 0.2753789740965585,
-              "sharpe_ratio": -0.36734979454474714,
-              "var_95": -0.5341588219451527,
-              "var_99": -0.7216919033049091,
-              "cvar_95": -0.6492672331175142,
-              "diversification_ratio": 1.4741667614409755
+              "expected_return": -0.08013693693693694,
+              "volatility": 0.2801937424209872,
+              "sharpe_ratio": -0.3573846299054123,
+              "var_95": -0.5410556432194609,
+              "var_99": -0.7318675818081531,
+              "cvar_95": -0.6581766275514336,
+              "diversification_ratio": 1.5102005745641365
             },
             "impact": {
-              "expected_return": -0.081160409556314,
-              "volatility": 0.14592626741538295,
-              "sharpe_ratio": -0.2128532180517018,
-              "var_95": -0.321209119454619,
-              "var_99": -0.4205849075644948,
-              "cvar_95": -0.3822062992342491,
-              "diversification_ratio": -0.6164527439133263
+              "expected_return": -0.08013693693693694,
+              "volatility": 0.1547306037062003,
+              "sharpe_ratio": -0.19797525911431774,
+              "var_95": -0.33466878003363637,
+              "var_99": -0.44004032115755876,
+              "cvar_95": -0.39934617238282816,
+              "diversification_ratio": -0.7382619626032514
             },
-            "var_impact_pct": -32.1209119454619,
-            "expected_loss_pct": -8.1160409556314,
-            "vol_after_pct": 27.537897409655848,
+            "var_impact_pct": -33.46687800336364,
+            "expected_loss_pct": -8.013693693693694,
+            "vol_after_pct": 28.01937424209872,
             "warnings": [
-              "Severe volatility increase: +14.6%",
-              "Severe VaR deterioration: -32.1%"
+              "Severe volatility increase: +15.5%",
+              "Severe VaR deterioration: -33.5%"
             ],
-            "timestamp": "2026-12-06T16:45:30.096685+00:00"
+            "timestamp": "2026-12-07T21:11:11.433703+00:00"
           },
           {
             "scenario": "volatility_shock",
@@ -5712,39 +5417,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.12945270668117553,
-              "sharpe_ratio": -0.15449657649304535,
-              "var_95": -0.21294970249053374,
-              "var_99": -0.3011069957404143,
-              "cvar_95": -0.26706093388326513,
-              "diversification_ratio": 2.0906195053543017
+              "volatility": 0.12546313871478693,
+              "sharpe_ratio": -0.15940937079109457,
+              "var_95": -0.2063868631858245,
+              "var_99": -0.2918272606505944,
+              "cvar_95": -0.2588304551686054,
+              "diversification_ratio": 2.248462537167388
             },
             "stressed_metrics": {
-              "expected_return": -0.14791808873720141,
-              "volatility": 0.4765272011657017,
-              "sharpe_ratio": -0.3523788113804056,
-              "var_95": -0.9318053346547808,
-              "var_99": -1.2563203586486236,
-              "cvar_95": -1.130993704742044,
-              "diversification_ratio": 1.7038042295163773
+              "expected_return": -0.14617897897897897,
+              "volatility": 0.47733799647262865,
+              "sharpe_ratio": -0.348136918089461,
+              "var_95": -0.931399983176453,
+              "var_99": -1.2564671587743133,
+              "cvar_95": -1.130927265702012,
+              "diversification_ratio": 1.7729523059986054
             },
             "impact": {
-              "expected_return": -0.14791808873720141,
-              "volatility": 0.34707449448452615,
-              "sharpe_ratio": -0.19788223488736026,
-              "var_95": -0.718855632164247,
-              "var_99": -0.9552133629082094,
-              "cvar_95": -0.8639327708587788,
-              "diversification_ratio": -0.3868152758379244
+              "expected_return": -0.14617897897897897,
+              "volatility": 0.3518748577578417,
+              "sharpe_ratio": -0.18872754729836644,
+              "var_95": -0.7250131199906285,
+              "var_99": -0.9646398981237189,
+              "cvar_95": -0.8720968105334066,
+              "diversification_ratio": -0.47551023116878244
             },
-            "var_impact_pct": -71.8855632164247,
-            "expected_loss_pct": -14.791808873720141,
-            "vol_after_pct": 47.652720116570165,
+            "var_impact_pct": -72.50131199906285,
+            "expected_loss_pct": -14.617897897897898,
+            "vol_after_pct": 47.73379964726286,
             "warnings": [
-              "Severe volatility increase: +34.7%",
-              "Severe VaR deterioration: -71.9%"
+              "Severe volatility increase: +35.2%",
+              "Severe VaR deterioration: -72.5%"
             ],
-            "timestamp": "2026-12-06T16:45:30.097203+00:00"
+            "timestamp": "2026-12-07T21:11:11.434249+00:00"
           },
           {
             "scenario": "liquidity_crisis",
@@ -5757,39 +5462,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.12945270668117553,
-              "sharpe_ratio": -0.15449657649304535,
-              "var_95": -0.21294970249053374,
-              "var_99": -0.3011069957404143,
-              "cvar_95": -0.26706093388326513,
-              "diversification_ratio": 2.0906195053543017
+              "volatility": 0.12546313871478693,
+              "sharpe_ratio": -0.15940937079109457,
+              "var_95": -0.2063868631858245,
+              "var_99": -0.2918272606505944,
+              "cvar_95": -0.2588304551686054,
+              "diversification_ratio": 2.248462537167388
             },
             "stressed_metrics": {
-              "expected_return": -0.182320819112628,
-              "volatility": 0.3514513418608515,
-              "sharpe_ratio": -0.5756723478174454,
-              "var_95": -0.7604582764737287,
-              "var_99": -0.9997966402809685,
-              "cvar_95": -0.9073649373715647,
-              "diversification_ratio": 1.5401071008898104
+              "expected_return": -0.18027387387387386,
+              "volatility": 0.3560940011583566,
+              "sharpe_ratio": -0.5624185558374828,
+              "var_95": -0.7660485057793704,
+              "var_99": -1.0085485205682114,
+              "cvar_95": -0.9148957982635636,
+              "diversification_ratio": 1.5844084218098518
             },
             "impact": {
-              "expected_return": -0.182320819112628,
-              "volatility": 0.22199863517967594,
-              "sharpe_ratio": -0.4211757713244,
-              "var_95": -0.5475085739831949,
-              "var_99": -0.6986896445405542,
-              "cvar_95": -0.6403040034882995,
-              "diversification_ratio": -0.5505124044644913
+              "expected_return": -0.18027387387387386,
+              "volatility": 0.23063086244356967,
+              "sharpe_ratio": -0.4030091850463882,
+              "var_95": -0.5596616425935459,
+              "var_99": -0.716721259917617,
+              "cvar_95": -0.6560653430949581,
+              "diversification_ratio": -0.6640541153575361
             },
-            "var_impact_pct": -54.75085739831948,
-            "expected_loss_pct": -18.232081911262803,
-            "vol_after_pct": 35.145134186085144,
+            "var_impact_pct": -55.96616425935459,
+            "expected_loss_pct": -18.027387387387385,
+            "vol_after_pct": 35.60940011583566,
             "warnings": [
-              "Severe volatility increase: +22.2%",
-              "Severe VaR deterioration: -54.8%"
+              "Severe volatility increase: +23.1%",
+              "Severe VaR deterioration: -56.0%"
             ],
-            "timestamp": "2026-12-06T16:45:30.097658+00:00"
+            "timestamp": "2026-12-07T21:11:11.434733+00:00"
           },
           {
             "scenario": "rate_shock",
@@ -5802,39 +5507,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.12945270668117553,
-              "sharpe_ratio": -0.15449657649304535,
-              "var_95": -0.21294970249053374,
-              "var_99": -0.3011069957404143,
-              "cvar_95": -0.26706093388326513,
-              "diversification_ratio": 2.0906195053543017
+              "volatility": 0.12546313871478693,
+              "sharpe_ratio": -0.15940937079109457,
+              "var_95": -0.2063868631858245,
+              "var_99": -0.2918272606505944,
+              "cvar_95": -0.2588304551686054,
+              "diversification_ratio": 2.248462537167388
             },
             "stressed_metrics": {
-              "expected_return": -0.10880546075085326,
-              "volatility": 0.30149441077396977,
-              "sharpe_ratio": -0.42722337843741537,
-              "var_95": -0.6047637664740335,
-              "var_99": -0.8100814602111069,
-              "cvar_95": -0.730788430177553,
-              "diversification_ratio": 1.6157693777635138
+              "expected_return": -0.10818978978978977,
+              "volatility": 0.3039218173650301,
+              "sharpe_ratio": -0.42178541475298365,
+              "var_95": -0.6081411793552642,
+              "var_99": -0.8151119369808498,
+              "cvar_95": -0.735180499013847,
+              "diversification_ratio": 1.6707537002592519
             },
             "impact": {
-              "expected_return": -0.10880546075085326,
-              "volatility": 0.17204170409279423,
-              "sharpe_ratio": -0.27272680194437005,
-              "var_95": -0.39181406398349977,
-              "var_99": -0.5089744644706926,
-              "cvar_95": -0.4637274962942879,
-              "diversification_ratio": -0.47485012759078793
+              "expected_return": -0.10818978978978977,
+              "volatility": 0.17845867865024317,
+              "sharpe_ratio": -0.26237604396188907,
+              "var_95": -0.40175431616943974,
+              "var_99": -0.5232846763302554,
+              "cvar_95": -0.47635004384524154,
+              "diversification_ratio": -0.577708836908136
             },
-            "var_impact_pct": -39.18140639834998,
-            "expected_loss_pct": -10.880546075085325,
-            "vol_after_pct": 30.149441077396975,
+            "var_impact_pct": -40.175431616943975,
+            "expected_loss_pct": -10.818978978978977,
+            "vol_after_pct": 30.39218173650301,
             "warnings": [
-              "Severe volatility increase: +17.2%",
-              "Severe VaR deterioration: -39.2%"
+              "Severe volatility increase: +17.8%",
+              "Severe VaR deterioration: -40.2%"
             ],
-            "timestamp": "2026-12-06T16:45:30.098120+00:00"
+            "timestamp": "2026-12-07T21:11:11.435213+00:00"
           },
           {
             "scenario": "market_crash",
@@ -5847,39 +5552,39 @@
             },
             "base_metrics": {
               "expected_return": 0.0,
-              "volatility": 0.12945270668117553,
-              "sharpe_ratio": -0.15449657649304535,
-              "var_95": -0.21294970249053374,
-              "var_99": -0.3011069957404143,
-              "cvar_95": -0.26706093388326513,
-              "diversification_ratio": 2.0906195053543017
+              "volatility": 0.12546313871478693,
+              "sharpe_ratio": -0.15940937079109457,
+              "var_95": -0.2063868631858245,
+              "var_99": -0.2918272606505944,
+              "cvar_95": -0.2588304551686054,
+              "diversification_ratio": 2.248462537167388
             },
             "stressed_metrics": {
-              "expected_return": -0.43054607508532433,
-              "volatility": 0.848537750069508,
-              "sharpe_ratio": -0.5309676264237129,
-              "var_95": -1.826390673949665,
-              "var_99": -2.404244881747,
-              "cvar_95": -2.1810794534787195,
-              "diversification_ratio": 1.2757775530265116
+              "expected_return": -0.42625225225225233,
+              "volatility": 0.873251117645485,
+              "sharpe_ratio": -0.5110239692054056,
+              "var_95": -1.862750340779075,
+              "var_99": -2.4574343518956505,
+              "cvar_95": -2.227769307954888,
+              "diversification_ratio": 1.2921789001827906
             },
             "impact": {
-              "expected_return": -0.43054607508532433,
-              "volatility": 0.7190850433883325,
-              "sharpe_ratio": -0.3764710499306675,
-              "var_95": -1.6134409714591311,
-              "var_99": -2.1031378860065857,
-              "cvar_95": -1.9140185195954542,
-              "diversification_ratio": -0.8148419523277901
+              "expected_return": -0.42625225225225233,
+              "volatility": 0.747787978930698,
+              "sharpe_ratio": -0.35161459841431103,
+              "var_95": -1.6563634775932505,
+              "var_99": -2.165607091245056,
+              "cvar_95": -1.9689388527862828,
+              "diversification_ratio": -0.9562836369845973
             },
-            "var_impact_pct": -161.3440971459131,
-            "expected_loss_pct": -43.054607508532435,
-            "vol_after_pct": 84.8537750069508,
+            "var_impact_pct": -165.63634775932505,
+            "expected_loss_pct": -42.625225225225236,
+            "vol_after_pct": 87.3251117645485,
             "warnings": [
-              "Severe volatility increase: +71.9%",
-              "Severe VaR deterioration: -161.3%"
+              "Severe volatility increase: +74.8%",
+              "Severe VaR deterioration: -165.6%"
             ],
-            "timestamp": "2026-12-06T16:45:30.098564+00:00"
+            "timestamp": "2026-12-07T21:11:11.435671+00:00"
           }
         ],
         "source": "stress_testing.py",
@@ -5887,11 +5592,16 @@
         "allocation_breakdown": {
           "by_category": {
             "ETF": 41.25,
-            "Actions": 32.0
+            "Actions": 42.0
           },
-          "total_weight_pct": 73.25,
-          "n_positions": 8,
+          "total_weight_pct": 83.25,
+          "n_positions": 9,
           "top_positions": [
+            {
+              "ticker": "MWOH",
+              "category": "ETF",
+              "weight_pct": 13.75
+            },
             {
               "ticker": "ESIH",
               "category": "ETF",
@@ -5903,17 +5613,17 @@
               "weight_pct": 13.75
             },
             {
-              "ticker": "MWOH",
-              "category": "ETF",
-              "weight_pct": 13.75
+              "ticker": "HCSG",
+              "category": "Actions",
+              "weight_pct": 10.0
             },
             {
-              "ticker": "CMCX",
+              "ticker": "DHT",
               "category": "Actions",
               "weight_pct": 7.98
             },
             {
-              "ticker": "HCSG",
+              "ticker": "3044",
               "category": "Actions",
               "weight_pct": 6.59
             },
@@ -5928,7 +5638,7 @@
               "weight_pct": 6.24
             },
             {
-              "ticker": "3044",
+              "ticker": "CMCX",
               "category": "Actions",
               "weight_pct": 4.75
             }
@@ -5955,34 +5665,34 @@
         "details": {}
       },
       "tail_risk": {
-        "var_95_pct": -1.15,
-        "var_99_pct": -30.11,
-        "cvar_95_pct": -1.69,
-        "cvar_99_pct": -34.5,
-        "max_drawdown_expected_pct": 13.74,
-        "skewness": 0.112,
-        "kurtosis": 5.168,
+        "var_95_pct": -1.19,
+        "var_99_pct": -29.18,
+        "cvar_95_pct": -1.64,
+        "cvar_99_pct": -33.44,
+        "max_drawdown_expected_pct": 12.5,
+        "skewness": 0.067,
+        "kurtosis": 5.294,
         "fat_tails": true,
         "method": {
           "var_95": "historical",
           "var_99": "parametric"
         },
-        "n_obs": 971,
+        "n_obs": 972,
         "confidence_level": "medium",
         "data_period": {
           "start": "2022-09-21",
-          "end": "2026-12-04"
+          "end": "2026-12-07"
         },
         "weight_alignment_report": {
           "missing_in_allocation": [],
           "extra_in_allocation": [
-            "XBI",
-            "2330",
-            "GLD",
             "SCHO",
-            "IBIT",
+            "2330",
             "FLXX",
-            "SGOV"
+            "SGOV",
+            "XBI",
+            "IBIT",
+            "GLD"
           ],
           "duplicates_in_allocation": []
         }
@@ -5991,66 +5701,59 @@
         "portfolio_score": 50.0,
         "illiquid_weight_pct": 0.0,
         "days_to_liquidate_95pct": 1.0,
-        "concentration_risk": "low",
+        "concentration_risk": "medium",
         "details": {}
       },
       "alerts": [
         {
-          "level": "warning",
+          "level": "info",
           "type": "tail_risk",
-          "message": "VaR 99% (-30.1%) depasse seuil",
-          "value": -30.110699574041426,
-          "threshold": -30.0
+          "message": "Kurtosis eleve (5.3) - fat tails"
         },
         {
           "level": "info",
           "type": "tail_risk",
-          "message": "Kurtosis eleve (5.2) - fat tails"
-        },
-        {
-          "level": "info",
-          "type": "tail_risk",
-          "message": "VaR99 parametrique (n_obs=971 < 1000)",
+          "message": "VaR99 parametrique (n_obs=972 < 1000)",
           "recommendation": "Interpreter avec prudence - VaR99 historique requiert 4+ ans de donnees"
         },
         {
           "level": "info",
           "type": "data_quality",
-          "message": "Tickers en trop dans allocation: XBI, 2330, GLD",
+          "message": "Tickers en trop dans allocation: SCHO, 2330, FLXX",
           "recommendation": "Ces tickers ne sont pas dans l'historique et sont exclus du calcul VaR"
         }
       ],
       "alert_summary": {
-        "total": 4,
+        "total": 3,
         "critical": 0,
-        "warning": 1,
+        "warning": 0,
         "info": 3
       },
       "history_metadata": {
         "version": "1.1.0",
-        "n_obs": 971,
-        "n_tickers": 8,
+        "n_obs": 972,
+        "n_tickers": 9,
         "tickers": [
+          "MWOH",
           "ESIH",
-          "BBCK",
-          "CMCX",
           "HCSG",
+          "DHT",
+          "3044",
           "KLR",
           "VCTR",
-          "3044",
-          "MWOH"
+          "CMCX",
+          "BBCK"
         ],
         "first_date": "2022-09-21",
-        "last_date": "2026-12-04",
-        "date_coverage_pct": 62.2,
+        "last_date": "2026-12-07",
+        "date_coverage_pct": 62.3,
         "tickers_with_short_history": [],
         "tickers_with_errors": [
           "FLXX",
-          "B",
           "2330"
         ],
         "leveraged_tickers": [],
-        "min_obs_across_tickers": 1071,
+        "min_obs_across_tickers": 1072,
         "confidence_level": "medium",
         "var_95_method": "historical",
         "var_99_method": "parametric",
@@ -6061,21 +5764,21 @@
           "confidence_high": 1000,
           "confidence_medium": 252
         },
-        "fetch_timestamp": "2026-12-06T16:45:30.094567Z",
+        "fetch_timestamp": "2026-12-07T21:11:11.431520Z",
         "resolutions_used": {
-          "B": {
-            "mic": null,
-            "exchange": "NYSE",
-            "resolved": "B:XMIL"
-          },
-          "CMCX": {
-            "mic": "XLON",
-            "exchange": "LSE",
-            "resolved": null
-          },
           "HCSG": {
             "mic": "XNGS",
             "exchange": "NASDAQ",
+            "resolved": null
+          },
+          "DHT": {
+            "mic": "XNYS",
+            "exchange": "NYSE",
+            "resolved": null
+          },
+          "3044": {
+            "mic": "XTAI",
+            "exchange": "TWSE",
             "resolved": null
           },
           "KLR": {
@@ -6088,9 +5791,9 @@
             "exchange": "NASDAQ",
             "resolved": null
           },
-          "3044": {
-            "mic": "XTAI",
-            "exchange": "TWSE",
+          "CMCX": {
+            "mic": "XLON",
+            "exchange": "LSE",
             "resolved": null
           },
           "2330": {
@@ -6100,6 +5803,16 @@
           }
         },
         "allocation": [
+          {
+            "ticker": "MWOH",
+            "name": "Amundi S&P World Utilities Screened UCITS ETF Acc",
+            "category": "ETF",
+            "weight": 0.1375,
+            "weight_pct": 13.750000000000002,
+            "asset_ids": [
+              "Amundi S&P World Utilities Screened UCITS ETF Acc"
+            ]
+          },
           {
             "ticker": "ESIH",
             "name": "iShares MSCI Europe Health Care Sector UCITS ETF",
@@ -6121,33 +5834,33 @@
             ]
           },
           {
-            "ticker": "BBCK",
-            "name": "Invesco Global Buyback Achievers UCITS ETF",
-            "category": "ETF",
-            "weight": 0.1375,
-            "weight_pct": 13.750000000000002,
+            "ticker": "HCSG",
+            "name": "HEALTHCARE SERVICES GROUP INC.",
+            "category": "Actions",
+            "weight": 0.1,
+            "weight_pct": 10.0,
             "asset_ids": [
-              "Invesco Global Buyback Achievers UCITS ETF"
+              "EQ_1889"
             ]
           },
           {
-            "ticker": "CMCX",
-            "name": "CMC MARKETS PLC",
+            "ticker": "DHT",
+            "name": "DHT HOLDINGS INC.",
             "category": "Actions",
             "weight": 0.07980000000000001,
             "weight_pct": 7.980000000000001,
             "asset_ids": [
-              "EQ_4043"
+              "EQ_1159"
             ]
           },
           {
-            "ticker": "HCSG",
-            "name": "HEALTHCARE SERVICES GROUP INC.",
+            "ticker": "3044",
+            "name": "TRIPOD TECHNOLOGY CORP.",
             "category": "Actions",
             "weight": 0.0659,
             "weight_pct": 6.59,
             "asset_ids": [
-              "EQ_1889"
+              "EQ_10245"
             ]
           },
           {
@@ -6171,13 +5884,13 @@
             ]
           },
           {
-            "ticker": "3044",
-            "name": "TRIPOD TECHNOLOGY CORP.",
+            "ticker": "CMCX",
+            "name": "CMC MARKETS PLC",
             "category": "Actions",
             "weight": 0.0475,
             "weight_pct": 4.75,
             "asset_ids": [
-              "EQ_10245"
+              "EQ_4043"
             ]
           },
           {
@@ -6191,21 +5904,21 @@
             ]
           },
           {
-            "ticker": "MWOH",
-            "name": "Amundi S&P World Utilities Screened UCITS ETF Acc",
+            "ticker": "BBCK",
+            "name": "Invesco Global Buyback Achievers UCITS ETF",
             "category": "ETF",
             "weight": 0.1375,
             "weight_pct": 13.750000000000002,
             "asset_ids": [
-              "Amundi S&P World Utilities Screened UCITS ETF Acc"
+              "Invesco Global Buyback Achievers UCITS ETF"
             ]
           },
           {
             "ticker": "GLD",
             "name": "SPDR Gold Shares",
             "category": "ETF",
-            "weight": 0.1,
-            "weight_pct": 10.0,
+            "weight": 0.07,
+            "weight_pct": 7.000000000000001,
             "asset_ids": []
           },
           {
@@ -6251,9 +5964,9 @@
       "VCTR": 0.062400000000000004,
       "2330": 0.03,
       "KLR": 0.0644,
-      "3044": 0.0475,
-      "CMCX": 0.07980000000000001,
-      "DHT": 0.0659,
+      "CMCX": 0.0475,
+      "DHT": 0.07980000000000001,
+      "3044": 0.0659,
       "TEN": 0.13
     },
     "_yield_metrics": {
@@ -6261,16 +5974,16 @@
       "n_positions": 11
     },
     "_cash_tactical": {
-      "pct": 5.0,
-      "label": "Cash Tactique (non investi): 5.0%",
-      "rationale": "VIX à 22 avec Nasdaq en chute de -2.6% et LQD -0.73% signalent une dislocation en cours; le cash permet d'acheter le dip si le sell-off tech s'accélère, mais les T-bills à ~4.8% rendent le cash productif."
+      "pct": 3.0,
+      "label": "Cash Tactique (non investi): 3.0%",
+      "rationale": "Fallback neutral: moderate cash"
     },
     "_alternates": {
       "Actions": [
         {
           "ticker": "B",
           "name": "BARRICK MINING CORP COMMON STOCK (ABR0)",
-          "score": 93.33,
+          "score": 93.26,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Gold",
@@ -6281,7 +5994,7 @@
         {
           "ticker": "FIHL",
           "name": "FIDELIS INSURANCE HOLDINGS LIMITED",
-          "score": 93.1,
+          "score": 93.02,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Insurance - Diversified",
@@ -6292,7 +6005,7 @@
         {
           "ticker": "NVDA",
           "name": "NVIDIA CORPORATION",
-          "score": 92.45,
+          "score": 92.17,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Semiconductors",
@@ -6303,7 +6016,7 @@
         {
           "ticker": "AU",
           "name": "ANGLOGOLD ASHANTI PLC",
-          "score": 92.26,
+          "score": 92.12,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Gold",
@@ -6314,18 +6027,18 @@
         {
           "ticker": "2883",
           "name": "KGI FINANCIAL HOLDING CO., LTD.",
-          "score": 91.34,
+          "score": 90.78,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Insurance - Life",
           "region": "Taïwan",
-          "vol_annual": 30.39,
+          "vol_annual": 30.41,
           "exposure_family": null
         },
         {
           "ticker": "VLO",
           "name": "VALERO ENERGY CORPORATION",
-          "score": 87.43,
+          "score": 87.59,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Oil & Gas Refining & Marketing",
@@ -6336,7 +6049,7 @@
         {
           "ticker": "PSX",
           "name": "PHILLIPS 66",
-          "score": 85.6,
+          "score": 85.81,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Oil & Gas Refining & Marketing",
@@ -6347,7 +6060,7 @@
         {
           "ticker": "ANF",
           "name": "ABERCROMBIE & FITCH CO.",
-          "score": 85.45,
+          "score": 85.5,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Apparel Retail",
@@ -6358,7 +6071,7 @@
         {
           "ticker": "CVE",
           "name": "CENOVUS ENERGY INC.",
-          "score": 84.66,
+          "score": 84.76,
           "category": "Actions",
           "sector": "Unknown",
           "industry": "Oil & Gas Integrated",
