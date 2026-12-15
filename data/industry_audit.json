@@ -2655,7 +2655,7 @@
     "sector_api": "Utilities",
     "industry": "Utilities - Regulated Electric",
     "quality_peer": "US|Unknown",
-    "quality_score": 31,
+    "quality_score": 32,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -4390,7 +4390,7 @@
     "sector_api": "Communication Services",
     "industry": "Telecom Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 23,
+    "quality_score": 22,
     "flags": [
       "roe_extreme",
       "equity_negative",
@@ -4925,7 +4925,7 @@
     "sector_api": "Real Estate",
     "industry": "REIT - Retail",
     "quality_peer": "US|Unknown",
-    "quality_score": 57,
+    "quality_score": 58,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -5075,6 +5075,19 @@
     ]
   },
   {
+    "ticker": "EPAC",
+    "name": "ENERPAC TOOL GROUP CORP.",
+    "name_api": "Enerpac Tool Group Corp. Class A Common Stock",
+    "sector_csv": "",
+    "sector_api": "Industrials",
+    "industry": "Specialty Industrial Machinery",
+    "quality_peer": "US|Unknown",
+    "quality_score": 60,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "UWMC",
     "name": "UWM HOLDINGS CORPORATION",
     "name_api": "UWM Holdings Corporation Class A Common Stock",
@@ -5176,7 +5189,7 @@
     "sector_api": "Real Estate",
     "industry": "REIT - Mortgage",
     "quality_peer": "US|Unknown",
-    "quality_score": 62,
+    "quality_score": 63,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -5675,7 +5688,7 @@
     "sector_api": "Basic Materials",
     "industry": "Steel",
     "quality_peer": "US|Unknown",
-    "quality_score": 49,
+    "quality_score": 50,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -5702,19 +5715,6 @@
     "industry": "Specialty Business Services",
     "quality_peer": "US|Unknown",
     "quality_score": 67,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "ZETA",
-    "name": "ZETA GLOBAL HOLDINGS CORP.",
-    "name_api": "Zeta Global Holdings Corp. Class A Common Stock",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
-    "quality_peer": "US|Unknown",
-    "quality_score": 47,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -5766,7 +5766,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Residential Construction",
     "quality_peer": "US|Unknown",
-    "quality_score": 83,
+    "quality_score": 82,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -6000,6 +6000,19 @@
     ]
   },
   {
+    "ticker": "AMH",
+    "name": "AMERICAN HOMES 4 RENT",
+    "name_api": "American Homes 4 Rent Class A",
+    "sector_csv": "",
+    "sector_api": "Real Estate",
+    "industry": "REIT - Residential",
+    "quality_peer": "US|Unknown",
+    "quality_score": 64,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "AESI",
     "name": "ATLAS ENERGY SOLUTIONS INC.",
     "name_api": "Atlas Energy Solutions Inc.",
@@ -6008,19 +6021,6 @@
     "industry": "Oil & Gas Equipment & Services",
     "quality_peer": "US|Unknown",
     "quality_score": 1,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "TKR",
-    "name": "TIMKEN CO.",
-    "name_api": "The Timken Company",
-    "sector_csv": "",
-    "sector_api": "Industrials",
-    "industry": "Tools & Accessories",
-    "quality_peer": "US|Unknown",
-    "quality_score": 52,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -6843,14 +6843,15 @@
   {
     "ticker": "BLND",
     "name": "BLEND LABS INC.",
-    "name_api": null,
+    "name_api": "Blend Labs, Inc. Class A Common Stock",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Technology",
+    "industry": "Software - Application",
     "quality_peer": "US|Unknown",
-    "quality_score": 15,
+    "quality_score": 0,
     "flags": [
-      "equity_negative"
+      "equity_negative",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -7166,7 +7167,7 @@
     "sector_api": "Healthcare",
     "industry": "Drug Manufacturers - Specialty & Generic",
     "quality_peer": "US|Unknown",
-    "quality_score": 50,
+    "quality_score": 49,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -7314,7 +7315,7 @@
     "sector_api": "Basic Materials",
     "industry": "Gold",
     "quality_peer": "US|Unknown",
-    "quality_score": 50,
+    "quality_score": 51,
     "flags": [
       "margin_extreme",
       "peer_fallback_to_sector"
@@ -7362,26 +7363,39 @@
   {
     "ticker": "MUSA",
     "name": "MURPHY USA INC.",
-    "name_api": "Murphy USA Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Consumer Cyclical",
-    "industry": "Specialty Retail",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 68,
+    "quality_score": 52,
     "flags": [
-      "roe_extreme",
+      "roe_extreme"
+    ]
+  },
+  {
+    "ticker": "THC",
+    "name": "TENET HEALTHCARE CORPORATION",
+    "name_api": "Tenet Healthcare Corp.",
+    "name_match": "2.0/3 tokens",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "quality_peer": "US|Unknown",
+    "quality_score": 69,
+    "flags": [
       "peer_fallback_to_sector"
     ]
   },
   {
-    "ticker": "GLW",
-    "name": "CORNING INCORPORATED",
-    "name_api": "Corning Incorporated",
+    "ticker": "OVV",
+    "name": "OVINTIV INC.",
+    "name_api": "Ovintiv Inc.",
     "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Electronic Components",
+    "sector_api": "Energy",
+    "industry": "Oil & Gas E&P",
     "quality_peer": "US|Unknown",
-    "quality_score": 58,
+    "quality_score": 61,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -7566,7 +7580,7 @@
     "sector_api": "Healthcare",
     "industry": "Drug Manufacturers - Specialty & Generic",
     "quality_peer": "US|Unknown",
-    "quality_score": 56,
+    "quality_score": 57,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -7916,6 +7930,19 @@
     ]
   },
   {
+    "ticker": "PFSI",
+    "name": "PENNYMAC FINANCIAL SERVICES INC.",
+    "name_api": "PennyMac Financial Services, Inc. Common Stock",
+    "sector_csv": "",
+    "sector_api": "Financial Services",
+    "industry": "Mortgage Finance",
+    "quality_peer": "US|Unknown",
+    "quality_score": 62,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "MOS",
     "name": "MOSAIC COMPANY",
     "name_api": "The Mosaic Company",
@@ -7924,32 +7951,6 @@
     "industry": "Agricultural Inputs",
     "quality_peer": "US|Unknown",
     "quality_score": 18,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "VMC",
-    "name": "VULCAN MATERIALS COMPANY",
-    "name_api": "Vulcan Materials Company",
-    "sector_csv": "",
-    "sector_api": "Basic Materials",
-    "industry": "Building Materials",
-    "quality_peer": "US|Unknown",
-    "quality_score": 67,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "WMS",
-    "name": "ADVANCED DRAINAGE SYSTEMS, INC.",
-    "name_api": "Advanced Drainage Systems, Inc.",
-    "sector_csv": "",
-    "sector_api": "Industrials",
-    "industry": "Building Products & Equipment",
-    "quality_peer": "US|Unknown",
-    "quality_score": 52,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -8055,7 +8056,7 @@
     "sector_api": "Healthcare",
     "industry": "Health Information Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 37,
+    "quality_score": 36,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -8364,19 +8365,6 @@
     ]
   },
   {
-    "ticker": "PIPR",
-    "name": "PIPER SANDLER COMPANIES",
-    "name_api": "Piper Sandler Companies",
-    "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Capital Markets",
-    "quality_peer": "US|Unknown",
-    "quality_score": 56,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "PJT",
     "name": "PJT PARTNERS INC.",
     "name_api": "PJT Partners Inc. Class A Common Stock",
@@ -8384,7 +8372,7 @@
     "sector_api": "Financial Services",
     "industry": "Capital Markets",
     "quality_peer": "US|Unknown",
-    "quality_score": 64,
+    "quality_score": 65,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -8942,7 +8930,7 @@
     "sector_api": "Consumer Defensive",
     "industry": "Food Distribution",
     "quality_peer": "US|Unknown",
-    "quality_score": 52,
+    "quality_score": 54,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -8961,19 +8949,6 @@
     ]
   },
   {
-    "ticker": "VMI",
-    "name": "VALMONT INDUSTRIES, INC.",
-    "name_api": "Valmont Industries, Inc.",
-    "sector_csv": "",
-    "sector_api": "Industrials",
-    "industry": "Conglomerates",
-    "quality_peer": "US|Unknown",
-    "quality_score": 63,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "MPC",
     "name": "MARATHON PETROLEUM CORPORATION",
     "name_api": "Marathon Petroleum Corp.",
@@ -8983,6 +8958,19 @@
     "industry": "Oil & Gas Refining & Marketing",
     "quality_peer": "US|Unknown",
     "quality_score": 69,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "MP",
+    "name": "MP MATERIALS CORP.",
+    "name_api": "MP Materials Corp.",
+    "sector_csv": "",
+    "sector_api": "Basic Materials",
+    "industry": "Other Industrial Metals & Mining",
+    "quality_peer": "US|Unknown",
+    "quality_score": 13,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -9300,7 +9288,7 @@
     "sector_api": "Healthcare",
     "industry": "Medical Distribution",
     "quality_peer": "US|Unknown",
-    "quality_score": 49,
+    "quality_score": 50,
     "flags": [
       "roe_extreme",
       "equity_negative",
@@ -9518,27 +9506,27 @@
     ]
   },
   {
-    "ticker": "NUE",
-    "name": "NUCOR CORPORATION",
-    "name_api": "Nucor Corporation",
+    "ticker": "NU",
+    "name": "NU HOLDINGS LTD.",
+    "name_api": "Nu Holdings Ltd. Class A Ordinary Shares",
     "sector_csv": "",
-    "sector_api": "Basic Materials",
-    "industry": "Steel",
+    "sector_api": "Financial Services",
+    "industry": "Banks - Regional",
     "quality_peer": "US|Unknown",
-    "quality_score": 59,
+    "quality_score": 62,
     "flags": [
       "peer_fallback_to_sector"
     ]
   },
   {
-    "ticker": "NUS",
-    "name": "NU SKIN ENTERPRISES INC.",
-    "name_api": "Nu Skin Enterprises Inc. Class A",
+    "ticker": "WAT",
+    "name": "WATERS CORPORATION",
+    "name_api": "Waters Corporation",
     "sector_csv": "",
-    "sector_api": "Consumer Defensive",
-    "industry": "Household & Personal Products",
+    "sector_api": "Healthcare",
+    "industry": "Diagnostics & Research",
     "quality_peer": "US|Unknown",
-    "quality_score": 42,
+    "quality_score": 49,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -10011,19 +9999,6 @@
     ]
   },
   {
-    "ticker": "GTY",
-    "name": "GETTY REALTY CORP.",
-    "name_api": "Getty Realty Corp.",
-    "sector_csv": "",
-    "sector_api": "Real Estate",
-    "industry": "REIT - Retail",
-    "quality_peer": "US|Unknown",
-    "quality_score": 63,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "GTN",
     "name": "GRAY TELEVISION, INC.",
     "name_api": "Gray Media Inc.",
@@ -10465,14 +10440,15 @@
   {
     "ticker": "NPWR",
     "name": "NET POWER INC.",
-    "name_api": null,
+    "name_api": "Net Power Inc. Class A Common Stock",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Industrials",
+    "industry": "Specialty Industrial Machinery",
     "quality_peer": "US|Unknown",
-    "quality_score": 52,
+    "quality_score": 42,
     "flags": [
-      "roe_extreme"
+      "roe_extreme",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -11106,16 +11082,15 @@
   {
     "ticker": "BRBR",
     "name": "BELLRING BRANDS INC.",
-    "name_api": "BellRing Brands Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Consumer Defensive",
-    "industry": "Packaged Foods",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
     "quality_score": 37,
     "flags": [
       "roe_extreme",
-      "equity_negative",
-      "peer_fallback_to_sector"
+      "equity_negative"
     ]
   },
   {
@@ -11271,7 +11246,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Footwear & Accessories",
     "quality_peer": "US|Unknown",
-    "quality_score": 67,
+    "quality_score": 68,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -11586,7 +11561,7 @@
     "sector_api": "Industrials",
     "industry": "Metal Fabrication",
     "quality_peer": "US|Unknown",
-    "quality_score": 19,
+    "quality_score": 20,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -11652,7 +11627,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Apparel Manufacturing",
     "quality_peer": "US|Unknown",
-    "quality_score": 61,
+    "quality_score": 41,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -11672,19 +11647,6 @@
     ]
   },
   {
-    "ticker": "NCLH",
-    "name": "NORWEGIAN CRUISE LINE HOLDINGS LTD.",
-    "name_api": "Norwegian Cruise Line Holdings Ltd.",
-    "sector_csv": "",
-    "sector_api": "Consumer Cyclical",
-    "industry": "Travel Services",
-    "quality_peer": "US|Unknown",
-    "quality_score": 39,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "CLB",
     "name": "CORE LABORATORIES INC.",
     "name_api": "Core Laboratories Inc.",
@@ -11692,7 +11654,7 @@
     "sector_api": "Energy",
     "industry": "Oil & Gas Equipment & Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 51,
+    "quality_score": 65,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -11700,14 +11662,16 @@
   {
     "ticker": "CIM",
     "name": "CHIMERA INVESTMENT CORPORATION",
-    "name_api": null,
+    "name_api": "Chimera Investment Corp.",
+    "name_match": "2.0/3 tokens",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Real Estate",
+    "industry": "REIT - Mortgage",
     "quality_peer": "US|Unknown",
-    "quality_score": 49,
+    "quality_score": 65,
     "flags": [
-      "margin_extreme"
+      "margin_extreme",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -13373,7 +13337,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Apparel Manufacturing",
     "quality_peer": "US|Unknown",
-    "quality_score": 31,
+    "quality_score": 47,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -13386,7 +13350,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Travel Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 62,
+    "quality_score": 59,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -13963,19 +13927,6 @@
     ]
   },
   {
-    "ticker": "MICC",
-    "name": "THE MAGNUM ICE CREAM COMPANY N.V.",
-    "name_api": "The Magnum Ice Cream Company N.V.",
-    "sector_csv": "",
-    "sector_api": "Consumer Defensive",
-    "industry": "Packaged Foods",
-    "quality_peer": "US|Unknown",
-    "quality_score": 59,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "INVH",
     "name": "INVITATION HOMES INC.",
     "name_api": "Invitation Homes Inc.",
@@ -13983,20 +13934,7 @@
     "sector_api": "Real Estate",
     "industry": "REIT - Residential",
     "quality_peer": "US|Unknown",
-    "quality_score": 57,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "LCLN",
-    "name": "LINCOLN INTERNATIONAL INC.",
-    "name_api": "Lincoln International Inc. Class A Common Stock",
-    "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Capital Markets",
-    "quality_peer": "US|Unknown",
-    "quality_score": 37,
+    "quality_score": 62,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -14493,41 +14431,14 @@
   {
     "ticker": "INFQ",
     "name": "INFLEQTION INC.",
-    "name_api": "Infleqtion Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 26,
+    "quality_score": 19,
     "flags": [
-      "equity_negative",
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "SR",
-    "name": "SPIRE INC.",
-    "name_api": "Spire Inc.",
-    "sector_csv": "",
-    "sector_api": "Utilities",
-    "industry": "Utilities - Regulated Gas",
-    "quality_peer": "US|Unknown",
-    "quality_score": 32,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "DGX",
-    "name": "QUEST DIAGNOSTICS INC.",
-    "name_api": "Quest Diagnostics Incorporated",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Diagnostics & Research",
-    "quality_peer": "US|Unknown",
-    "quality_score": 68,
-    "flags": [
-      "peer_fallback_to_sector"
+      "equity_negative"
     ]
   },
   {
@@ -14789,7 +14700,7 @@
     "sector_api": "Basic Materials",
     "industry": "Gold",
     "quality_peer": "US|Unknown",
-    "quality_score": 78,
+    "quality_score": 77,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -14802,7 +14713,7 @@
     "sector_api": "Financial Services",
     "industry": "Capital Markets",
     "quality_peer": "US|Unknown",
-    "quality_score": 43,
+    "quality_score": 42,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -15137,7 +15048,7 @@
     "sector_api": "Technology",
     "industry": "Scientific & Technical Instruments",
     "quality_peer": "US|Unknown",
-    "quality_score": 69,
+    "quality_score": 70,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -15163,7 +15074,7 @@
     "sector_api": "Financial Services",
     "industry": "Asset Management",
     "quality_peer": "US|Unknown",
-    "quality_score": 66,
+    "quality_score": 65,
     "flags": [
       "margin_extreme",
       "peer_fallback_to_sector"
@@ -15690,7 +15601,7 @@
     "sector_api": "Financial Services",
     "industry": "Capital Markets",
     "quality_peer": "US|Unknown",
-    "quality_score": 76,
+    "quality_score": 77,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -15775,30 +15686,29 @@
     ]
   },
   {
-    "ticker": "RCUS",
-    "name": "ARCUS BIOSCIENCES INC.",
-    "name_api": "Arcus Biosciences, Inc.",
+    "ticker": "CWH",
+    "name": "CAMPING WORLD HOLDINGS INC.",
+    "name_api": "Camping World Holdings, Inc. Class A Common Stock",
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
+    "sector_api": "Consumer Cyclical",
+    "industry": "Auto & Truck Dealerships",
     "quality_peer": "US|Unknown",
-    "quality_score": 18,
+    "quality_score": 41,
     "flags": [
-      "roe_extreme",
       "peer_fallback_to_sector"
     ]
   },
   {
-    "ticker": "CW",
-    "name": "CURTISS-WRIGHT CORPORATION",
-    "name_api": "Curtiss-Wright Corporation",
+    "ticker": "RCUS",
+    "name": "ARCUS BIOSCIENCES INC.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Industrials",
-    "industry": "Aerospace & Defense",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 74,
+    "quality_score": 28,
     "flags": [
-      "peer_fallback_to_sector"
+      "roe_extreme"
     ]
   },
   {
@@ -15810,6 +15720,19 @@
     "industry": "Utilities - Regulated Electric",
     "quality_peer": "US|Unknown",
     "quality_score": 50,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "POST",
+    "name": "POST HOLDINGS INC.",
+    "name_api": "Post Holdings, Inc. Common Stock",
+    "sector_csv": "",
+    "sector_api": "Consumer Defensive",
+    "industry": "Packaged Foods",
+    "quality_peer": "US|Unknown",
+    "quality_score": 72,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -16865,7 +16788,7 @@
     "sector_api": "Financial Services",
     "industry": "Banks - Regional",
     "quality_peer": "US|Unknown",
-    "quality_score": 63,
+    "quality_score": 62,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -17026,7 +16949,7 @@
     "sector_api": "Financial Services",
     "industry": "Asset Management",
     "quality_peer": "US|Unknown",
-    "quality_score": 35,
+    "quality_score": 36,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -17092,7 +17015,7 @@
     "sector_api": "Technology",
     "industry": "Communication Equipment",
     "quality_peer": "US|Unknown",
-    "quality_score": 45,
+    "quality_score": 46,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -17415,7 +17338,7 @@
     "sector_api": "Energy",
     "industry": "Oil & Gas Midstream",
     "quality_peer": "US|Unknown",
-    "quality_score": 22,
+    "quality_score": 14,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -17437,14 +17360,26 @@
   {
     "ticker": "KURA",
     "name": "KURA ONCOLOGY INC.",
-    "name_api": "Kura Oncology, Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 19,
+    "quality_score": 30,
     "flags": [
-      "roe_extreme",
+      "roe_extreme"
+    ]
+  },
+  {
+    "ticker": "NWL",
+    "name": "NEWELL BRANDS INC.",
+    "name_api": "Newell Brands Inc.",
+    "sector_csv": "",
+    "sector_api": "Consumer Defensive",
+    "industry": "Household & Personal Products",
+    "quality_peer": "US|Unknown",
+    "quality_score": 33,
+    "flags": [
       "peer_fallback_to_sector"
     ]
   },
@@ -17741,7 +17676,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Internet Retail",
     "quality_peer": "US|Unknown",
-    "quality_score": 64,
+    "quality_score": 65,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -17971,20 +17906,7 @@
     "sector_api": "Communication Services",
     "industry": "Advertising Agencies",
     "quality_peer": "US|Unknown",
-    "quality_score": 52,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "NXPI",
-    "name": "NXP SEMICONDUCTORS N.V.",
-    "name_api": "NXP Semiconductors N.V.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Semiconductors",
-    "quality_peer": "US|Unknown",
-    "quality_score": 60,
+    "quality_score": 54,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -18065,7 +17987,7 @@
     "sector_api": "Healthcare",
     "industry": "Diagnostics & Research",
     "quality_peer": "US|Unknown",
-    "quality_score": 28,
+    "quality_score": 29,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -18197,7 +18119,7 @@
     "sector_api": "Technology",
     "industry": "Electronic Components",
     "quality_peer": "US|Unknown",
-    "quality_score": 33,
+    "quality_score": 34,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -18406,7 +18328,7 @@
     "sector_api": "Healthcare",
     "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 15,
+    "quality_score": 16,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -18426,27 +18348,14 @@
     ]
   },
   {
-    "ticker": "MLYS",
-    "name": "MINERALYS THERAPEUTICS, INC.",
-    "name_api": "Mineralys Therapeutics, Inc.",
+    "ticker": "ADTN",
+    "name": "ADTRAN HOLDINGS, INC.",
+    "name_api": "ADTRAN Holdings, Inc.",
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
+    "sector_api": "Technology",
+    "industry": "Communication Equipment",
     "quality_peer": "US|Unknown",
-    "quality_score": 31,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "PAL",
-    "name": "PROFICIENT AUTO LOGISTICS, INC.",
-    "name_api": "Proficient Auto Logistics, Inc.",
-    "sector_csv": "",
-    "sector_api": "Industrials",
-    "industry": "Integrated Freight & Logistics",
-    "quality_peer": "US|Unknown",
-    "quality_score": 37,
+    "quality_score": 0,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -18972,6 +18881,19 @@
     ]
   },
   {
+    "ticker": "MQ",
+    "name": "MARQETA, INC.",
+    "name_api": "Marqeta Inc. Class A Common Stock",
+    "sector_csv": "",
+    "sector_api": "Technology",
+    "industry": "Software - Infrastructure",
+    "quality_peer": "US|Unknown",
+    "quality_score": 21,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "MPWR",
     "name": "MONOLITHIC POWER SYSTEMS, INC.",
     "name_api": "Monolithic Power Systems Inc.",
@@ -18979,7 +18901,7 @@
     "sector_api": "Technology",
     "industry": "Semiconductors",
     "quality_peer": "US|Unknown",
-    "quality_score": 72,
+    "quality_score": 70,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -19456,15 +19378,16 @@
   {
     "ticker": "RARE",
     "name": "ULTRAGENYX PHARMACEUTICAL INC.",
-    "name_api": null,
+    "name_api": "Ultragenyx Pharmaceutical Inc.",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
     "quality_score": 14,
     "flags": [
       "roe_extreme",
-      "equity_negative"
+      "equity_negative",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -19478,6 +19401,19 @@
     "quality_score": 72,
     "flags": [
       "roe_extreme"
+    ]
+  },
+  {
+    "ticker": "ODFL",
+    "name": "OLD DOMINION FREIGHT LINE, INC.",
+    "name_api": "Old Dominion Freight Line, Inc.",
+    "sector_csv": "",
+    "sector_api": "Industrials",
+    "industry": "Trucking",
+    "quality_peer": "US|Unknown",
+    "quality_score": 76,
+    "flags": [
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -20002,7 +19938,7 @@
     "sector_api": "Communication Services",
     "industry": "Internet Content & Information",
     "quality_peer": "US|Unknown",
-    "quality_score": 51,
+    "quality_score": 52,
     "flags": [
       "roe_extreme",
       "equity_negative",
@@ -20086,7 +20022,7 @@
     "sector_api": "Healthcare",
     "industry": "Medical Devices",
     "quality_peer": "US|Unknown",
-    "quality_score": 47,
+    "quality_score": 48,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -20138,7 +20074,7 @@
     "sector_api": "Healthcare",
     "industry": "Medical Devices",
     "quality_peer": "US|Unknown",
-    "quality_score": 11,
+    "quality_score": 12,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -20191,7 +20127,7 @@
     "sector_api": "Industrials",
     "industry": "Tools & Accessories",
     "quality_peer": "US|Unknown",
-    "quality_score": 66,
+    "quality_score": 67,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -20578,7 +20514,7 @@
     "sector_api": "Technology",
     "industry": "Software - Application",
     "quality_peer": "US|Unknown",
-    "quality_score": 71,
+    "quality_score": 72,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -21051,15 +20987,14 @@
   {
     "ticker": "CSWC",
     "name": "CAPITAL SOUTHWEST CORPORATION",
-    "name_api": "Capital Southwest Corporation",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Asset Management",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 57,
+    "quality_score": 56,
     "flags": [
-      "margin_extreme",
-      "peer_fallback_to_sector"
+      "margin_extreme"
     ]
   },
   {
@@ -21465,33 +21400,6 @@
     ]
   },
   {
-    "ticker": "CTSH",
-    "name": "COGNIZANT TECHNOLOGY SOLUTIONS CORPORATION",
-    "name_api": "Cognizant Technology Solutions Corp. Class A Common Stock",
-    "name_match": "3.0/4 tokens",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Information Technology Services",
-    "quality_peer": "US|Unknown",
-    "quality_score": 83,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "GEN",
-    "name": "GEN DIGITAL INC.",
-    "name_api": "Gen Digital Inc.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
-    "quality_peer": "US|Unknown",
-    "quality_score": 78,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "GEHC",
     "name": "GE HEALTHCARE TECHNOLOGIES INC.",
     "name_api": "GE HealthCare Technologies Inc.",
@@ -21644,7 +21552,7 @@
     "sector_api": "Technology",
     "industry": "Software - Application",
     "quality_peer": "US|Unknown",
-    "quality_score": 40,
+    "quality_score": 39,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -22503,6 +22411,32 @@
     ]
   },
   {
+    "ticker": "WSE",
+    "name": "WISE PLC",
+    "name_api": "Wise Group plc",
+    "sector_csv": "",
+    "sector_api": "Technology",
+    "industry": "Information Technology Services",
+    "quality_peer": "US|Unknown",
+    "quality_score": 76,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "SFNC",
+    "name": "SIMMONS FIRST NATIONAL CORPORATION",
+    "name_api": "Simmons First National Corporation",
+    "sector_csv": "",
+    "sector_api": "Financial Services",
+    "industry": "Banks - Regional",
+    "quality_peer": "US|Unknown",
+    "quality_score": 41,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "TASK",
     "name": "TASKUS, INC.",
     "name_api": "TaskUs, Inc. Class A Common Stock",
@@ -22564,7 +22498,7 @@
     "sector_api": "Technology",
     "industry": "Information Technology Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 82,
+    "quality_score": 83,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -22625,15 +22559,14 @@
   {
     "ticker": "SATS",
     "name": "ECHOSTAR CORPORATION",
-    "name_api": "EchoStar Corporation",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Asset Management",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 17,
+    "quality_score": 22,
     "flags": [
-      "roe_extreme",
-      "peer_fallback_to_sector"
+      "roe_extreme"
     ]
   },
   {
@@ -23119,6 +23052,19 @@
     ]
   },
   {
+    "ticker": "ILMN",
+    "name": "ILLUMINA, INC.",
+    "name_api": "Illumina Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Diagnostics & Research",
+    "quality_peer": "US|Unknown",
+    "quality_score": 46,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "VICR",
     "name": "VICOR CORPORATION",
     "name_api": "Vicor Corp.",
@@ -23369,7 +23315,7 @@
     "sector_api": "Technology",
     "industry": "Software - Application",
     "quality_peer": "US|Unknown",
-    "quality_score": 25,
+    "quality_score": 24,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -23396,7 +23342,7 @@
     "sector_api": "Industrials",
     "industry": "Rental & Leasing Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 43,
+    "quality_score": 25,
     "flags": [
       "roe_extreme",
       "equity_negative",
@@ -23414,19 +23360,6 @@
     "quality_score": 9,
     "flags": [
       "roe_extreme",
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "BLMN",
-    "name": "BLOOMIN' BRANDS INC.",
-    "name_api": "Bloomin' Brands, Inc.",
-    "sector_csv": "",
-    "sector_api": "Consumer Cyclical",
-    "industry": "Restaurants",
-    "quality_peer": "US|Unknown",
-    "quality_score": 51,
-    "flags": [
       "peer_fallback_to_sector"
     ]
   },
@@ -23870,6 +23803,19 @@
     ]
   },
   {
+    "ticker": "BVS",
+    "name": "BIOVENTUS INC. CLASS A COMMON STOCK",
+    "name_api": "Bioventus Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Medical Devices",
+    "quality_peer": "US|Unknown",
+    "quality_score": 57,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "HCAT",
     "name": "HEALTH CATALYST INC.",
     "name_api": "Health Catalyst, Inc. Common Stock",
@@ -23877,7 +23823,7 @@
     "sector_api": "Healthcare",
     "industry": "Health Information Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 22,
+    "quality_score": 34,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -24038,32 +23984,6 @@
     "industry": "Health Information Services",
     "quality_peer": "US|Unknown",
     "quality_score": 51,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "HQY",
-    "name": "HEALTHEQUITY INC.",
-    "name_api": "HealthEquity, Inc.",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Health Information Services",
-    "quality_peer": "US|Unknown",
-    "quality_score": 65,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "HUBG",
-    "name": "HUB GROUP INC.",
-    "name_api": "Hub Group Inc.",
-    "sector_csv": "",
-    "sector_api": "Industrials",
-    "industry": "Integrated Freight & Logistics",
-    "quality_peer": "US|Unknown",
-    "quality_score": 58,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -24315,7 +24235,7 @@
     "sector_api": "Consumer Defensive",
     "industry": "Grocery Stores",
     "quality_peer": "US|Unknown",
-    "quality_score": 33,
+    "quality_score": 32,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -24347,6 +24267,19 @@
     ]
   },
   {
+    "ticker": "CMCSA",
+    "name": "COMCAST CORP",
+    "name_api": "Comcast Corp. Class A Common Stock",
+    "sector_csv": "",
+    "sector_api": "Communication Services",
+    "industry": "Telecom Services",
+    "quality_peer": "US|Unknown",
+    "quality_score": 80,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "CME",
     "name": "CME GROUP INC.",
     "name_api": "CME Group Inc. Class A Common Stock",
@@ -24369,6 +24302,32 @@
     "industry": "Silver",
     "quality_peer": "US|Unknown",
     "quality_score": 62,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "AXTI",
+    "name": "AXT, INC.",
+    "name_api": "AXT Inc.",
+    "sector_csv": "",
+    "sector_api": "Technology",
+    "industry": "Semiconductor Equipment & Materials",
+    "quality_peer": "US|Unknown",
+    "quality_score": 37,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "WFRD",
+    "name": "WEATHERFORD INTERNATIONAL PLC",
+    "name_api": "Weatherford International plc",
+    "sector_csv": "",
+    "sector_api": "Energy",
+    "industry": "Oil & Gas Equipment & Services",
+    "quality_peer": "US|Unknown",
+    "quality_score": 67,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -24529,20 +24488,7 @@
     "sector_api": "Technology",
     "industry": "Semiconductors",
     "quality_peer": "US|Unknown",
-    "quality_score": 65,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "AVPT",
-    "name": "AVEPOINT, INC.",
-    "name_api": "AvePoint, Inc.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
-    "quality_peer": "US|Unknown",
-    "quality_score": 58,
+    "quality_score": 62,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -24556,19 +24502,6 @@
     "industry": "Drug Manufacturers - General",
     "quality_peer": "US|Unknown",
     "quality_score": 62,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "GILT",
-    "name": "GILAT SATELLITE NETWORKS LTD.",
-    "name_api": "Gilat Satellite Networks Ltd.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Communication Equipment",
-    "quality_peer": "US|Unknown",
-    "quality_score": 55,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -24741,7 +24674,7 @@
     "sector_api": null,
     "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 51,
+    "quality_score": 50,
     "flags": [
       "roe_extreme",
       "equity_negative"
@@ -24809,6 +24742,32 @@
     "industry": "Software - Application",
     "quality_peer": "US|Unknown",
     "quality_score": 59,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "GTLB",
+    "name": "GITLAB INC.",
+    "name_api": "GitLab Inc. Class A Common Stock",
+    "sector_csv": "",
+    "sector_api": "Technology",
+    "industry": "Software - Infrastructure",
+    "quality_peer": "US|Unknown",
+    "quality_score": 34,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "GT",
+    "name": "THE GOODYEAR TIRE & RUBBER COMPANY",
+    "name_api": "The Goodyear Tire & Rubber Company",
+    "sector_csv": "",
+    "sector_api": "Consumer Cyclical",
+    "industry": "Auto Parts",
+    "quality_peer": "US|Unknown",
+    "quality_score": 62,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -25630,6 +25589,19 @@
     ]
   },
   {
+    "ticker": "ALLO",
+    "name": "ALLOGENE THERAPEUTICS INC.",
+    "name_api": "Allogene Therapeutics, Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
+    "quality_peer": "US|Unknown",
+    "quality_score": 28,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "UMBF",
     "name": "UMB FINANCIAL CORPORATION",
     "name_api": "UMB Financial Corporation",
@@ -26251,6 +26223,33 @@
     ]
   },
   {
+    "ticker": "FFBC",
+    "name": "FIRST FINANCIAL BANCORP.",
+    "name_api": "First Financial Bancorp.",
+    "sector_csv": "",
+    "sector_api": "Financial Services",
+    "industry": "Banks - Regional",
+    "quality_peer": "US|Unknown",
+    "quality_score": 78,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "ZBRA",
+    "name": "ZEBRA TECHNOLOGIES CORPORATION",
+    "name_api": "Zebra Technologies Corp. Class A Common Stock",
+    "name_match": "2.0/3 tokens",
+    "sector_csv": "",
+    "sector_api": "Technology",
+    "industry": "Communication Equipment",
+    "quality_peer": "US|Unknown",
+    "quality_score": 65,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "FHB",
     "name": "FIRST HAWAIIAN, INC.",
     "name_api": "First Hawaiian, Inc.",
@@ -26259,6 +26258,19 @@
     "industry": "Banks - Regional",
     "quality_peer": "US|Unknown",
     "quality_score": 84,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "EQIX",
+    "name": "EQUINIX, INC.",
+    "name_api": "Equinix, Inc.",
+    "sector_csv": "",
+    "sector_api": "Real Estate",
+    "industry": "REIT - Specialty",
+    "quality_peer": "US|Unknown",
+    "quality_score": 48,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -26366,19 +26378,6 @@
     "industry": "Electronic Gaming & Multimedia",
     "quality_peer": "US|Unknown",
     "quality_score": 18,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "FCFS",
-    "name": "FIRSTCASH HOLDINGS, INC.",
-    "name_api": "FirstCash Holdings, Inc.",
-    "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Credit Services",
-    "quality_peer": "US|Unknown",
-    "quality_score": 70,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -26641,7 +26640,7 @@
     "sector_api": "Technology",
     "industry": "Semiconductor Equipment & Materials",
     "quality_peer": "US|Unknown",
-    "quality_score": 75,
+    "quality_score": 76,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -27086,15 +27085,16 @@
   {
     "ticker": "SHMD",
     "name": "SCHMID GROUP N.V.",
-    "name_api": null,
+    "name_api": "Schmid Group N.V.",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Industrials",
+    "industry": "Specialty Industrial Machinery",
     "quality_peer": "US|Unknown",
-    "quality_score": 20,
+    "quality_score": 37,
     "flags": [
       "roe_extreme",
-      "equity_negative"
+      "equity_negative",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -27205,19 +27205,6 @@
     ]
   },
   {
-    "ticker": "MDB",
-    "name": "MONGODB INC.",
-    "name_api": "MongoDB, Inc. Class A Common Stock",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
-    "quality_peer": "US|Unknown",
-    "quality_score": 29,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "OMER",
     "name": "OMEROS CORPORATION",
     "name_api": "Omeros Corp.",
@@ -27294,7 +27281,7 @@
     "sector_api": "Healthcare",
     "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 42,
+    "quality_score": 43,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -27746,32 +27733,6 @@
     ]
   },
   {
-    "ticker": "HROW",
-    "name": "HARROW INC.",
-    "name_api": "Harrow, Inc.",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Drug Manufacturers - Specialty & Generic",
-    "quality_peer": "US|Unknown",
-    "quality_score": 34,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "VCEL",
-    "name": "VERICEL CORPORATION",
-    "name_api": "Vericel Corporation",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
-    "quality_peer": "US|Unknown",
-    "quality_score": 43,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "SGMT",
     "name": "SAGIMET BIOSCIENCES INC.",
     "name_api": "Sagimet Biosciences Inc. Series A Common Stock",
@@ -28019,9 +27980,22 @@
     "sector_api": "Healthcare",
     "industry": "Diagnostics & Research",
     "quality_peer": "US|Unknown",
-    "quality_score": 14,
+    "quality_score": 9,
     "flags": [
       "equity_negative",
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "TRVI",
+    "name": "TREVI THERAPEUTICS INC.",
+    "name_api": "Trevi Therapeutics, Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
+    "quality_peer": "US|Unknown",
+    "quality_score": 34,
+    "flags": [
       "peer_fallback_to_sector"
     ]
   },
@@ -28033,7 +28007,7 @@
     "sector_api": "Healthcare",
     "industry": "Drug Manufacturers - Specialty & Generic",
     "quality_peer": "US|Unknown",
-    "quality_score": 30,
+    "quality_score": 31,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -28122,20 +28096,6 @@
     ]
   },
   {
-    "ticker": "PRCT",
-    "name": "PROCEPT BIOROBOTICS CORPORATION",
-    "name_api": "PROCEPT BioRobotics Corp.",
-    "name_match": "2.0/3 tokens",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Medical Devices",
-    "quality_peer": "US|Unknown",
-    "quality_score": 19,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "PFSA",
     "name": "PROFUSA, INC.",
     "name_api": "Profusa Inc. Common Stock",
@@ -28150,43 +28110,16 @@
     ]
   },
   {
-    "ticker": "AAOI",
-    "name": "APPLIED OPTOELECTRONICS, INC.",
-    "name_api": "Applied Optoelectronics Inc.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Communication Equipment",
-    "quality_peer": "US|Unknown",
-    "quality_score": 10,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "CYCU",
     "name": "CYCURION INC.",
-    "name_api": "Cycurion Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Information Technology Services",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 22,
+    "quality_score": 27,
     "flags": [
-      "roe_extreme",
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "TTD",
-    "name": "THE TRADE DESK, INC. CLASS A",
-    "name_api": "The Trade Desk, Inc. Class A Common Stock",
-    "sector_csv": "",
-    "sector_api": "Communication Services",
-    "industry": "Advertising Agencies",
-    "quality_peer": "US|Unknown",
-    "quality_score": 77,
-    "flags": [
-      "peer_fallback_to_sector"
+      "roe_extreme"
     ]
   },
   {
@@ -28530,14 +28463,15 @@
   {
     "ticker": "CADL",
     "name": "CANDEL THERAPEUTICS INC.",
-    "name_api": null,
+    "name_api": "Candel Therapeutics, Inc.",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
     "quality_score": 23,
     "flags": [
-      "roe_extreme"
+      "roe_extreme",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -28565,6 +28499,32 @@
     "quality_score": 64,
     "flags": [
       "roe_extreme",
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "HTFL",
+    "name": "HEARTFLOW, INC.",
+    "name_api": "HeartFlow Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Health Information Services",
+    "quality_peer": "US|Unknown",
+    "quality_score": 26,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "FATE",
+    "name": "FATE THERAPEUTICS INC.",
+    "name_api": "Fate Therapeutics Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
+    "quality_peer": "US|Unknown",
+    "quality_score": 5,
+    "flags": [
       "peer_fallback_to_sector"
     ]
   },
@@ -28649,43 +28609,16 @@
     ]
   },
   {
-    "ticker": "PAYO",
-    "name": "PAYONEER GLOBAL INC.",
-    "name_api": "Payoneer Global Inc.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
-    "quality_peer": "US|Unknown",
-    "quality_score": 18,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "OLLI",
-    "name": "OLLIE'S BARGAIN OUTLET HOLDINGS INC.",
-    "name_api": "Ollie's Bargain Outlet Holdings Inc.",
-    "sector_csv": "",
-    "sector_api": "Consumer Defensive",
-    "industry": "Discount Stores",
-    "quality_peer": "US|Unknown",
-    "quality_score": 74,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "EIKN",
     "name": "EIKON THERAPEUTICS, INC.",
-    "name_api": "Eikon Therapeutics Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 23,
+    "quality_score": 34,
     "flags": [
-      "equity_negative",
-      "peer_fallback_to_sector"
+      "equity_negative"
     ]
   },
   {
@@ -28696,7 +28629,7 @@
     "sector_api": "Healthcare",
     "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 13,
+    "quality_score": 15,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -28906,27 +28839,43 @@
   {
     "ticker": "VERI",
     "name": "VERITONE, INC.",
-    "name_api": null,
+    "name_api": "Veritone Inc.",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Technology",
+    "industry": "Software - Infrastructure",
     "quality_peer": "US|Unknown",
-    "quality_score": 20,
+    "quality_score": 2,
     "flags": [
-      "roe_extreme"
+      "roe_extreme",
+      "peer_fallback_to_sector"
     ]
   },
   {
     "ticker": "AXSM",
     "name": "AXSOME THERAPEUTICS, INC.",
-    "name_api": null,
+    "name_api": "Axsome Therapeutics Inc.",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 18,
+    "quality_score": 12,
     "flags": [
-      "roe_extreme"
+      "roe_extreme",
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "CLYM",
+    "name": "CLIMB BIOTHERAPEUTICS, INC.",
+    "name_api": "Climb Bio Inc.",
+    "name_match": "1.7/2 tokens",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
+    "quality_peer": "US|Unknown",
+    "quality_score": 35,
+    "flags": [
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -29046,7 +28995,7 @@
     "sector_api": "Technology",
     "industry": "Semiconductor Equipment & Materials",
     "quality_peer": "US|Unknown",
-    "quality_score": 60,
+    "quality_score": 69,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -29054,43 +29003,14 @@
   {
     "ticker": "QUCY",
     "name": "MAINZ BIOMED N.V.",
-    "name_api": "Quantum Cyber N.V.",
-    "name_match": "0.0/2 tokens",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Diagnostics & Research",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 0,
+    "quality_score": 12,
     "flags": [
-      "name_mismatch_CRITICAL",
-      "roe_extreme",
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "QTRX",
-    "name": "QUANTERIX CORPORATION",
-    "name_api": "Quanterix Corporation",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Medical Devices",
-    "quality_peer": "US|Unknown",
-    "quality_score": 17,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "FULC",
-    "name": "FULCRUM THERAPEUTICS INC.",
-    "name_api": "Fulcrum Therapeutics, Inc.",
-    "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
-    "quality_peer": "US|Unknown",
-    "quality_score": 32,
-    "flags": [
-      "peer_fallback_to_sector"
+      "roe_extreme"
     ]
   },
   {
@@ -29363,6 +29283,19 @@
     ]
   },
   {
+    "ticker": "RLAY",
+    "name": "RELAY THERAPEUTICS INC.",
+    "name_api": "Relay Therapeutics Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
+    "quality_peer": "US|Unknown",
+    "quality_score": 9,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "TNGX",
     "name": "TANGO THERAPEUTICS INC.",
     "name_api": "Tango Therapeutics, Inc.",
@@ -29370,7 +29303,7 @@
     "sector_api": "Healthcare",
     "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 25,
+    "quality_score": 18,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -29390,14 +29323,27 @@
     ]
   },
   {
+    "ticker": "PTRN",
+    "name": "PATTERN GROUP INC.",
+    "name_api": "Pattern Group Inc. Series A Common Stock",
+    "sector_csv": "",
+    "sector_api": "Consumer Cyclical",
+    "industry": "Internet Retail",
+    "quality_peer": "US|Unknown",
+    "quality_score": 55,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
     "ticker": "GMTX",
     "name": "GEMINI THERAPEUTICS, INC.",
-    "name_api": null,
+    "name_api": "Gemini Therapeutics, Inc.",
     "sector_csv": "",
     "sector_api": null,
     "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 36,
+    "quality_score": 31,
     "flags": [
       "roe_extreme",
       "equity_negative"
@@ -29425,19 +29371,6 @@
     "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
     "quality_score": 48,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "MRAM",
-    "name": "EVERSPIN TECHNOLOGIES INC.",
-    "name_api": "Everspin Technologies, Inc.",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Semiconductors",
-    "quality_peer": "US|Unknown",
-    "quality_score": 13,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -29710,7 +29643,7 @@
     "sector_api": "Technology",
     "industry": "Information Technology Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 72,
+    "quality_score": 71,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -29734,14 +29667,41 @@
   {
     "ticker": "LRMR",
     "name": "LARIMAR THERAPEUTICS INC.",
-    "name_api": null,
+    "name_api": "Larimar Therapeutics, Inc.",
     "sector_csv": "",
-    "sector_api": null,
-    "industry": null,
+    "sector_api": "Healthcare",
+    "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 51,
+    "quality_score": 40,
     "flags": [
-      "roe_extreme"
+      "roe_extreme",
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "PSNL",
+    "name": "PERSONALIS INC.",
+    "name_api": "Personalis, Inc.",
+    "sector_csv": "",
+    "sector_api": "Healthcare",
+    "industry": "Diagnostics & Research",
+    "quality_peer": "US|Unknown",
+    "quality_score": 10,
+    "flags": [
+      "peer_fallback_to_sector"
+    ]
+  },
+  {
+    "ticker": "HLMN",
+    "name": "HILLMAN SOLUTIONS CORP.",
+    "name_api": "Hillman Solutions Corp.",
+    "sector_csv": "",
+    "sector_api": "Industrials",
+    "industry": "Tools & Accessories",
+    "quality_peer": "US|Unknown",
+    "quality_score": 45,
+    "flags": [
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -29759,14 +29719,14 @@
     ]
   },
   {
-    "ticker": "BLZE",
-    "name": "BACKBLAZE INC.",
-    "name_api": "Backblaze, Inc. Class A Common Stock",
+    "ticker": "ATRC",
+    "name": "ATRICURE, INC.",
+    "name_api": "AtriCure Inc.",
     "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Infrastructure",
+    "sector_api": "Healthcare",
+    "industry": "Medical Instruments & Supplies",
     "quality_peer": "US|Unknown",
-    "quality_score": 28,
+    "quality_score": 30,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -30124,7 +30084,7 @@
     "sector_api": null,
     "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 23,
+    "quality_score": 16,
     "flags": [
       "roe_extreme"
     ]
@@ -31043,15 +31003,14 @@
   {
     "ticker": "ATYR",
     "name": "ATYR PHARMA INC.",
-    "name_api": "aTyr Pharma, Inc.",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 0,
+    "quality_score": 22,
     "flags": [
-      "roe_extreme",
-      "peer_fallback_to_sector"
+      "roe_extreme"
     ]
   },
   {
@@ -31672,7 +31631,7 @@
     "sector_api": "Basic Materials",
     "industry": "Other Industrial Metals & Mining",
     "quality_peer": "US|Unknown",
-    "quality_score": 28,
+    "quality_score": 20,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -31933,7 +31892,7 @@
     "sector_api": "Healthcare",
     "industry": "Biotechnology",
     "quality_peer": "US|Unknown",
-    "quality_score": 16,
+    "quality_score": 17,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -32739,7 +32698,7 @@
     "sector_api": "Financial Services",
     "industry": "Capital Markets",
     "quality_peer": "US|Unknown",
-    "quality_score": 5,
+    "quality_score": 6,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -33091,19 +33050,6 @@
     ]
   },
   {
-    "ticker": "TRON",
-    "name": "TRON INC.",
-    "name_api": "Tron Inc.",
-    "sector_csv": "",
-    "sector_api": "Consumer Cyclical",
-    "industry": "Leisure",
-    "quality_peer": "US|Unknown",
-    "quality_score": 18,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
     "ticker": "SCZM",
     "name": "SANTACRUZ SILVER MINING LTD.",
     "name_api": "Santacruz Silver Mining Ltd.",
@@ -33112,19 +33058,6 @@
     "industry": "Other Industrial Metals & Mining",
     "quality_peer": "US|Unknown",
     "quality_score": 70,
-    "flags": [
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "TROO",
-    "name": "TROOPS INC.",
-    "name_api": "TROOPS Inc.",
-    "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Credit Services",
-    "quality_peer": "US|Unknown",
-    "quality_score": 42,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -33208,7 +33141,7 @@
     "sector_api": "Consumer Cyclical",
     "industry": "Travel Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 42,
+    "quality_score": 41,
     "flags": [
       "equity_negative",
       "peer_fallback_to_sector"
@@ -33470,29 +33403,29 @@
   {
     "ticker": "DFDV",
     "name": "DEFI DEVELOPMENT CORP.",
-    "name_api": "DeFi Development Corp.",
-    "sector_csv": "",
-    "sector_api": "Financial Services",
-    "industry": "Asset Management",
-    "quality_peer": "US|Unknown",
-    "quality_score": 22,
-    "flags": [
-      "roe_extreme",
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "RIME",
-    "name": "ALGORHYTHM HOLDINGS INC.",
     "name_api": null,
     "sector_csv": "",
     "sector_api": null,
     "industry": null,
     "quality_peer": "US|Unknown",
-    "quality_score": 2,
+    "quality_score": 16,
+    "flags": [
+      "roe_extreme"
+    ]
+  },
+  {
+    "ticker": "RIME",
+    "name": "ALGORHYTHM HOLDINGS INC.",
+    "name_api": "Algorhythm Holdings, Inc.",
+    "sector_csv": "",
+    "sector_api": "Technology",
+    "industry": "Consumer Electronics",
+    "quality_peer": "US|Unknown",
+    "quality_score": 0,
     "flags": [
       "roe_extreme",
-      "equity_negative"
+      "equity_negative",
+      "peer_fallback_to_sector"
     ]
   },
   {
@@ -33729,19 +33662,6 @@
     "quality_score": 22,
     "flags": [
       "roe_extreme",
-      "peer_fallback_to_sector"
-    ]
-  },
-  {
-    "ticker": "RPGL",
-    "name": "REPUBLIC POWER GROUP LIMITED",
-    "name_api": "Republic Power Group Limited Class A Ordinary Shares",
-    "sector_csv": "",
-    "sector_api": "Technology",
-    "industry": "Software - Application",
-    "quality_peer": "US|Unknown",
-    "quality_score": 49,
-    "flags": [
       "peer_fallback_to_sector"
     ]
   },
@@ -35160,16 +35080,15 @@
   {
     "ticker": "AEON",
     "name": "AEON BIOPHARMA INC.",
-    "name_api": "Aeon Biopharma, Inc. Class A Common Stock",
+    "name_api": null,
     "sector_csv": "",
-    "sector_api": "Healthcare",
-    "industry": "Biotechnology",
+    "sector_api": null,
+    "industry": null,
     "quality_peer": "US|Unknown",
     "quality_score": 35,
     "flags": [
       "roe_extreme",
-      "equity_negative",
-      "peer_fallback_to_sector"
+      "equity_negative"
     ]
   },
   {
@@ -35437,7 +35356,7 @@
     "sector_api": "Basic Materials",
     "industry": "Gold",
     "quality_peer": "US|Unknown",
-    "quality_score": 21,
+    "quality_score": 22,
     "flags": [
       "roe_extreme",
       "peer_fallback_to_sector"
@@ -35825,7 +35744,7 @@
     "sector_api": "Communication Services",
     "industry": "Telecom Services",
     "quality_peer": "US|Unknown",
-    "quality_score": 39,
+    "quality_score": 38,
     "flags": [
       "peer_fallback_to_sector"
     ]
@@ -35969,7 +35888,7 @@
     "sector_api": "Communication Services",
     "industry": "Electronic Gaming & Multimedia",
     "quality_peer": "US|Unknown",
-    "quality_score": 83,
+    "quality_score": 84,
     "flags": [
       "peer_fallback_to_sector"
     ]
