@@ -526,3 +526,13 @@ Constat : Alphabet passe à un cash-flow libre de −1,2 Md$ sur 12 mois (capex 
 **Règle écrite le 20/11, avant la vague** : la vague du 14/12 suit le moteur, quoi qu'affiche le tableau de liquidité sur la durée (AJ Bell sortirait sur la moyenne courte alors que sa médiane est dans la bande ; Logista, Hill & Smith passeraient l'entrée sur la moyenne courte et pas sur leur médiane). Chaque écart moyenne courte / médiane est consigné à la vague, comme matière de la re-spec 2027 — jamais comme motif d'intervention.
 
 **Journal 2027 (3) — place de cotation** : la porte 0 bis retient « la cotation la plus liquide » parmi celles que la collecte connaît. Toutes les lignes tenues sont sur leur place principale (vérifié le 20/11 : Visa, Arista, J&J, P&G, Ferrari, Gilead, Fastenal ont aussi une cotation secondaire, écartée). Mais une société dont la place principale n'est pas collectée est jugée sur une cotation secondaire : AIB Group n'existe chez nous qu'à Londres (médiane 0,1 M$), pas à Dublin. Question de couverture de l'univers, sans effet sur le socle aujourd'hui.
+
+## 26. VAGUE DU 17/12 — trou de cash-flow protégé, vague débloquée (2026-12-17)
+
+**Constat** : depuis le 08/12, le moteur v5 plantait sur le profil Dividende-PEA (« 2 candidats < 3 requis ») et l'étape socle ne tournait plus : la vague du 14/12 n'a pas pu partir. Le 15/12, Visa et Arista avaient un cash-flow (fcf_yield) vide, champ non couvert par la protection des tenus : elles seraient sorties sur un trou de données.
+
+**Correctif** : `fcf_yield` ajouté à `_HOLE_FIELDS` (dernière valeur connue de `socle_last_good.json`) ; l'étape socle tourne en `if: always()`, indépendante des autres profils. La vague conviction est mise en aperçu seul (`CONVICTION_DRY=1`) : le moteur contredirait les règles de sortie votées dans `data/convictions.json`, pas encore codées.
+
+**Test de robustesse (avant publication)** : les cash-flows vides des candidates notées A/B complétés depuis l'historique (≤ 120 jours), vague rejouée → mêmes entrées et sorties.
+
+**Résultat** : 1 changement — Alphabet sort (cash-flow négatif), Williams-Sonoma entre (~1,5 %). Les candidates mieux classées sont bloquées par les plafonds secteur/industrie.

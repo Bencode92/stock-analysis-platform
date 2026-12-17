@@ -173,7 +173,7 @@ def _load_stocks():
 # saines (data/socle_last_good.json). Aucun effet sur la clé ni sur les entrants ; désactivé pour montrer le risque.
 REPAIR_HOLES = True
 HOLES = {}
-_HOLE_FIELDS = ("durability_grade", "average_volume", "history_days", "industry", "market_cap")
+_HOLE_FIELDS = ("durability_grade", "average_volume", "history_days", "industry", "market_cap", "fcf_yield")   # fcf_yield : Visa/Arista vides le 15/12, sortaient à la vague
 
 
 def _repair_held(rows):
