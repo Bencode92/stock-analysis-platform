@@ -207,6 +207,45 @@
         #frequency-container {
             animation: fadeIn 0.3s ease;
         }
+
+        /* ===== Téléphone (≤ 640 px) : la barre latérale + marges imbriquées écrasaient le contenu à ~140 px ===== */
+        @media (max-width: 640px) {
+            .sidebar { width: 48px; }
+            .sidebar-logo { font-size: 0.9rem; }
+            .main-content { left: 0 !important; margin-left: 48px; }
+            .main-header { left: 48px !important; right: 0; padding: 0 10px; overflow: hidden; }
+            .header-right { gap: 8px; min-width: 0; flex-shrink: 1; overflow: hidden; }
+            .header-right > *:not(.market-status) { display: none; }
+            /* Tableaux et graphiques : jamais plus larges que l'écran, défilement dans le tableau */
+            .simulation-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .simulation-content .overflow-x-auto table { display: table; }
+            .simulation-content canvas { max-width: 100% !important; height: auto; }
+            .simulation-content .flex { min-width: 0; flex-wrap: wrap; }
+            #notification-container { left: 56px; right: 8px; }
+            .content-wrapper { padding: 8px; }
+            .page-header h1, .section-title { font-size: 1.35rem; line-height: 1.25; word-break: break-word; }
+            .simulator-panel { padding: 10px; border-radius: 12px; }
+            /* Onglets : grille 2 colonnes, tous visibles (avant : une ligne de 1 450 px, PER hors écran) */
+            .simulation-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; overflow: visible; border-bottom: none; }
+            .simulation-tab { white-space: normal; padding: 8px 6px; font-size: 13px; line-height: 1.2; text-align: center;
+                              border: 1px solid rgba(255,255,255,.12); border-radius: 8px; }
+            .simulation-tab.active { border-color: var(--accent-color); background: rgba(0,255,135,.08); }
+            .simulation-tab::after { display: none; }
+            #tax-optimizer > section { padding-left: 0; padding-right: 0; margin-top: 12px; margin-bottom: 12px; }
+            #tax-optimizer .p-6, #tax-optimizer .p-5 { padding: 12px; }
+            #tax-optimizer h2 { font-size: 1.25rem; gap: 8px; }
+            #tax-optimizer h3 { flex-wrap: wrap; }
+            #tax-optimizer input, #tax-optimizer select { font-size: 16px; } /* évite le zoom auto iOS */
+            #resultat-synthese .text-5xl { font-size: 2.6rem; }
+            #resultat-synthese table { font-size: 12px; }
+            #resultat-synthese th, #resultat-synthese td { padding-left: 6px !important; padding-right: 6px !important; }
+            #resultat-synthese .flex.items-center.justify-between { flex-wrap: wrap; gap: 4px 8px; }
+            #resultat-synthese .flex.items-center.gap-3.pl-6 { flex-wrap: wrap; padding-left: 8px; }
+            #resultat-synthese .grid-cols-3 { gap: 6px; }
+            #resultat-synthese .grid-cols-3 > div { padding: 8px 4px; }
+            #resultat-synthese .grid-cols-3 .text-lg { font-size: 0.95rem; }
+            #resultat-synthese td.text-right, #resultat-synthese th.text-right { white-space: nowrap; }
+        }
     </style>
 </head>
 <body class="dark">
@@ -755,7 +794,7 @@
               <input type="radio" name="revenu-mode" value="brut" checked class="mt-0.5 accent-emerald-500">
               <div>
                 <div class="text-sm font-semibold text-white">💼 Salaire brut annuel</div>
-                <div class="text-[11px] text-slate-400">Charges sociales + abattement 10% calculés automatiquement</div>
+                <div class="text-[11px] text-slate-400">Cotisations déductibles + abattement 10 % calculés automatiquement (estimation)</div>
               </div>
             </label>
             <label class="flex items-start gap-2 cursor-pointer flex-1 bg-slate-800/40 rounded-lg p-3 border border-slate-700 hover:border-emerald-500 transition">

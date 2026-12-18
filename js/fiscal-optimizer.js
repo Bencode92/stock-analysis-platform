@@ -49,7 +49,8 @@ const PatrimoineSimulator = (function() {
     const TAUX_CSG_DEDUCTIBLE = 0.068;
 
     const CHARGES_PAR_TYPE = {
-        salarie: 0.22, cadre: 0.25, fonctionnaire: 0.17, independant: 0.45, dividendes: 0.186, // LFSS 2026
+        // salarie/cadre/fonctionnaire : valeurs de repli quand le brut est inconnu (calcul réel par cotisationsDeductiblesSalarie)
+        salarie: 0.18, cadre: 0.18, fonctionnaire: 0.165, independant: 0.45, dividendes: 0.186, // LFSS 2026
         microEntrepreneur: { service: 0.22, commercial: 0.123, artisanal: 0.123 }
     };
 
@@ -106,9 +107,39 @@ const PatrimoineSimulator = (function() {
         return Math.round(ipp * parts * 100) / 100;
     }
 
-    function getTauxCharges(typeRevenu, sousType) {
+    // Brut → net imposable (fiche de paie, avant abattement 10 %) pour un salarié.
+    // On ne retire que les cotisations DÉDUCTIBLES : la CSG non déductible (2,4 %) et la CRDS (0,5 %)
+    // restent dans le net imposable. Taux salariaux 2026, privé :
+    //   vieillesse 6,90 % T1 + 0,40 % total ; AGIRC-ARRCO 3,15 % T1 / 8,64 % T2 ; CEG 0,86 % T1 / 1,08 % T2 ;
+    //   CET 0,14 % (si > PASS) ; APEC 0,024 % (cadre, ≤ 4 PASS) ; CSG déductible 6,8 % sur 98,25 % (≤ 4 PASS).
+    // Mutuelle/prévoyance : forfait net 0,5 % (part salariale déduite, part patronale réintégrée).
+    // Fonctionnaire : forfait 16,5 % (pension civile 11,1 % du traitement, RAFP, CSG déductible).
+    function cotisationsDeductiblesSalarie(brut, statut) {
+        if (!(brut > 0)) return 0;
+        if (statut === 'fonctionnaire') return brut * 0.165;
+        const P = PASS_PAR_ANNEE[ANNEE_SIMULATION] || PASS_PAR_ANNEE[2026];
+        const t1 = Math.min(brut, P), t2 = Math.max(0, Math.min(brut, 8 * P) - P);
+        let c = t1 * (0.069 + 0.0315 + 0.0086) + brut * 0.004 + t2 * (0.0864 + 0.0108);
+        if (brut > P) c += Math.min(brut, 8 * P) * 0.0014;
+        if (statut === 'cadre') c += Math.min(brut, 4 * P) * 0.00024;
+        c += 0.068 * (Math.min(brut, 4 * P) * 0.9825 + Math.max(0, brut - 4 * P));
+        c += brut * 0.005; // mutuelle/prévoyance : part salariale déduite − part patronale réintégrée (estimation)
+        return c;
+    }
+    const STATUTS_SALARIES = ['salarie', 'cadre', 'fonctionnaire'];
+
+    function getTauxCharges(typeRevenu, sousType, brut) {
         if (typeRevenu === 'microEntrepreneur' && sousType) return CHARGES_PAR_TYPE.microEntrepreneur[sousType] || 0.22;
+        if (brut > 0 && STATUTS_SALARIES.includes(typeRevenu)) return cotisationsDeductiblesSalarie(brut, typeRevenu) / brut;
         return CHARGES_PAR_TYPE[typeRevenu] || 0.22;
+    }
+
+    // Inverse : net imposable fiche (revenu pro) → brut. Monotone, bisection.
+    function brutDepuisRevenuPro(rpn, statut) {
+        if (!STATUTS_SALARIES.includes(statut)) return rpn / (1 - getTauxCharges(statut));
+        let lo = rpn, hi = rpn * 2;
+        for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (m - cotisationsDeductiblesSalarie(m, statut) < rpn) lo = m; else hi = m; }
+        return (lo + hi) / 2;
     }
 
     function getTauxMarginal(revenuImposable, nbParts) {
@@ -156,11 +187,12 @@ const PatrimoineSimulator = (function() {
 
     function calculerPlafondsAnneeProchaine(r) { return { n3: r.n2||0, n2: r.n1||0, n1: r.n||0 }; }
 
-    function calculerVersementOptimalPourChangerTranche(revenuImposable, plafondsReportables, nbParts, typeRevenu) {
+    function calculerVersementOptimalPourChangerTranche(revenuImposable, plafondsReportables, nbParts, typeRevenu, revenuProNet) {
         const rep = plafondsReportables || state.perPlafondsReportables;
         const parts = nbParts || state.nbParts || 1;
         const rpp = revenuImposable / parts;
-        const { plafondsParAnnee: ppa, totalDisponible: td } = calculerPlafondsPER(revenuImposable, rep, typeRevenu);
+        // Le plafond se calcule sur le revenu pro (avant abattement), pas sur le revenu imposable
+        const { plafondsParAnnee: ppa, totalDisponible: td } = calculerPlafondsPER(revenuProNet || revenuImposable, rep, typeRevenu);
         let ti = 0;
         for (let i = 0; i < TRANCHES_IMPOT.length; i++) { if (rpp > TRANCHES_IMPOT[i].min) ti = i; }
         if (ti <= 1) {
@@ -180,7 +212,8 @@ const PatrimoineSimulator = (function() {
     }
 
     function estimerFiscaliteSortiePER(tv, pv, tmiS) {
-        const ir = tv*(tmiS/100), pfu = pv*0.30, tot = ir+pfu, mt = tv+pv;
+        const ir = tv*(tmiS/100), pfu = pv*0.314, // PFU 31,4 % (LFSS 2026 : PS 18,6 %)
+        tot = ir+pfu, mt = tv+pv;
         return { irSurCapital: Math.round(ir), pfuSurPlusValues: Math.round(pfu), totalFiscaliteSortie: Math.round(tot), tauxEffectifSortie: mt>0?Math.round(tot/mt*1000)/10:0,
             avertissement: tmiS >= 30 ? "\u26A0\uFE0F TMI sortie \u2265 30% : l'avantage PER est surtout un diff\u00E9r\u00E9 d'imp\u00F4t. L'int\u00E9r\u00EAt d\u00E9pend du rendement entre-temps." : "\u2705 TMI plus basse \u00E0 la retraite : le PER g\u00E9n\u00E8re un gain fiscal net en plus de l'effet de tr\u00E9sorerie." };
     }
@@ -189,7 +222,7 @@ const PatrimoineSimulator = (function() {
         if (!params) params = {};
         state.revenuBrut = params.revenuBrut || state.revenuBrut;
         state.typeRevenu = params.typeRevenu || state.typeRevenu;
-        state.tauxCharges = params.tauxCharges || getTauxCharges(state.typeRevenu, params.sousType);
+        state.tauxCharges = params.tauxCharges || getTauxCharges(state.typeRevenu, params.sousType, state.revenuBrut);
         state.perPourcentage = params.perPourcentage !== undefined ? params.perPourcentage : state.perPourcentage;
         state.nbParts = params.nbParts || state.nbParts || 1;
         if (params.plafondsReportables) state.perPlafondsReportables = { n1:params.plafondsReportables.n1||0, n2:params.plafondsReportables.n2||0, n3:params.plafondsReportables.n3||0, avis:params.plafondsReportables.avis||0, dejaVerse:params.plafondsReportables.dejaVerse||0 };
@@ -224,7 +257,7 @@ const PatrimoineSimulator = (function() {
         calculerImpot, calculerPlafondsPER, allouerVersementPER,
         calculerVersementOptimalPourChangerTranche, calculerPlafondsAnneeProchaine,
         estimerFiscaliteSortiePER, calculerAbattementFraisPro,
-        getTauxMarginal, getTauxCharges, getConstantesPER, getTranchesImpot, setBareme, getBareme,
+        getTauxMarginal, getTauxCharges, brutDepuisRevenuPro, getConstantesPER, getTranchesImpot, setBareme, getBareme,
         getState: () => ({...state}), setAnnee, resetState,
         sauvegarderResultats, chargerResultats, exporterDataGraphique
     };
@@ -325,8 +358,8 @@ function buildBreakdownHTML(brut, tauxCharges, revenuProNet, abattement, revenuI
     const parPartInfo = nbParts > 1 ? '\u00F7 ' + nbParts + ' parts = ' + formatMontant(Math.round(revenuImposable/nbParts)) + ' \u20AC/part \u2192 ' : '\u2192 ';
     let h = '';
     h += '<div class="flex items-center justify-between bg-slate-800/50 rounded-lg px-4 py-3"><div class="flex items-center gap-3"><span class="text-xs font-bold bg-blue-900/50 text-blue-400 rounded-full w-6 h-6 flex items-center justify-center">1</span><div><p class="text-sm font-semibold text-white">Salaire brut annuel' + (revenuMode && revenuMode !== 'brut' ? ' <span class="text-[11px] font-normal text-amber-300">(reconstitu\u00E9, indicatif)</span>' : '') + '</p><p class="text-[11px] text-slate-500">Ce que votre employeur verse au total</p></div></div><span class="text-base font-bold text-white">' + formatMontant(brut) + ' \u20AC</span></div>';
-    h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-red-500/30 ml-2.5"></div><span class="text-xs text-red-400">\u2212 ' + chargePct + '% charges sociales (' + statutLabel + ')</span><span class="text-xs text-red-400 font-medium ml-auto">\u2212' + formatMontant(chargesAmt) + ' \u20AC</span></div>';
-    h += '<div class="flex items-center justify-between bg-slate-800/50 rounded-lg px-4 py-3"><div class="flex items-center gap-3"><span class="text-xs font-bold bg-blue-900/50 text-blue-400 rounded-full w-6 h-6 flex items-center justify-center">2</span><div><p class="text-sm font-semibold text-white">' + (revenuMode === 'fiche' ? 'Net imposable fiche de paie' : 'Salaire net de charges') + '</p><p class="text-[11px] text-slate-500">' + (revenuMode === 'fiche' ? 'Cumul annuel saisi' : 'Ce que vous recevez sur votre compte') + '</p></div></div><span class="text-base font-bold text-white">' + formatMontant(revenuProNet) + ' \u20AC</span></div>';
+    h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-red-500/30 ml-2.5"></div><span class="text-xs text-red-400">\u2212 ' + (isTNS ? chargePct + '% charges sociales' : (tauxCharges * 100).toFixed(1).replace('.', ',') + ' % cotisations d\u00E9ductibles') + ' (' + statutLabel + ')</span><span class="text-xs text-red-400 font-medium ml-auto">\u2212' + formatMontant(chargesAmt) + ' \u20AC</span></div>';
+    h += '<div class="flex items-center justify-between bg-slate-800/50 rounded-lg px-4 py-3"><div class="flex items-center gap-3"><span class="text-xs font-bold bg-blue-900/50 text-blue-400 rounded-full w-6 h-6 flex items-center justify-center">2</span><div><p class="text-sm font-semibold text-white">' + (isTNS ? 'Revenu net de charges' : 'Net imposable (fiche de paie)') + '</p><p class="text-[11px] text-slate-500">' + (revenuMode === 'fiche' ? 'Cumul annuel saisi' : isTNS ? 'B\u00E9n\u00E9fice apr\u00E8s cotisations' : (revenuMode === 'brut' ? 'Estim\u00E9 : net vers\u00E9 + CSG/CRDS non d\u00E9ductible. Le cumul de votre fiche de d\u00E9cembre est plus pr\u00E9cis.' : 'Reconstitu\u00E9 depuis votre saisie')) + '</p></div></div><span class="text-base font-bold text-white">' + formatMontant(revenuProNet) + ' \u20AC</span></div>';
     if (abattement > 0) {
         h += '<div class="flex items-center gap-3 pl-6"><div class="w-0.5 h-4 bg-orange-500/30 ml-2.5"></div><span class="text-xs text-orange-400">\u2212 10% abattement frais professionnels (max ' + formatMontant(PatrimoineSimulator.getConstantesPER().ABATTEMENT_FRAIS_PRO.plafond) + ' \u20AC)</span><span class="text-xs text-orange-400 font-medium ml-auto">\u2212' + formatMontant(abattement) + ' \u20AC</span></div>';
     } else if (isTNS) {
@@ -360,7 +393,7 @@ function buildPlafondHTML(plafondN, plafondTheorique, revenuImposable, plafondsR
         if (plafondsReportables.n1 > 0) lig += '<div class="flex items-center justify-between bg-slate-800/60 rounded-lg px-3 py-2"><p class="text-sm text-white">N-1 : ' + formatMontant(plafondsReportables.n1) + ' \u20AC</p></div>';
         lig = '<div class="flex items-center justify-between bg-emerald-900/10 border border-emerald-700/30 rounded-lg px-3 py-2"><div><p class="text-sm text-emerald-300">Ann\u00E9e ' + ANNEE + ' : ' + formatMontant(plafondN) + ' \u20AC</p><p class="text-[11px] text-slate-500">Plafond de l\'ann\u00E9e \u2014 consomm\u00E9 en premier</p></div></div>' + lig;
         rep = '<div class="bg-slate-800/40 rounded-lg p-4"><p class="text-sm text-white font-medium mb-3">Vos plafonds cumul\u00E9s</p><div class="space-y-2">' + lig + '</div><div class="mt-3 pt-3 border-t border-slate-700/50 flex justify-between items-center"><span class="text-sm text-slate-400">Plafond total disponible</span><span class="text-xl font-black text-emerald-400">' + formatMontant(totalDisponible) + ' \u20AC</span></div>';
-        rep += '<div class="mt-3 bg-blue-900/15 border border-blue-700/30 rounded-lg px-3 py-2.5"><p class="text-xs text-blue-300 leading-relaxed">\uD83D\uDCA1 <strong>Comment \u00E7a marche ?</strong> Chaque ann\u00E9e, vous avez un plafond PER. Non utilis\u00E9, il est report\u00E9 <strong>3 ans</strong>. Au-del\u00E0, il est perdu. Vos versements s\'imputent d\'abord sur le <strong>plafond de l\'ann\u00E9e</strong>, puis sur les reliquats <strong>du plus ancien au plus r\u00E9cent</strong>.' + (plafondsReportables.n3 > 0 ? '<span class="block mt-1 text-amber-300">\u26A0 Vos ' + formatMontant(plafondsReportables.n3) + ' \u20AC de N-3 : derni\u00E8re ann\u00E9e \u2014 il faut verser au moins ' + formatMontant(plafondN + plafondsReportables.n3) + ' \u20AC pour les utiliser.</span>' : '') + '</p></div></div>';
+        rep += '<div class="mt-3 bg-blue-900/15 border border-blue-700/30 rounded-lg px-3 py-2.5"><p class="text-xs text-blue-300 leading-relaxed">\uD83D\uDCA1 <strong>Comment \u00E7a marche ?</strong> Chaque ann\u00E9e, vous avez un plafond PER. Non utilis\u00E9, il est report\u00E9 : <strong>3 ans</strong> pour les plafonds 2023 \u00E0 2025, <strong>5 ans</strong> \u00E0 partir du plafond 2026 (loi de finances 2026 : le plafond 2026 reste utilisable jusqu\u2019en 2031). Au-del\u00E0, il est perdu. Vos versements s\'imputent d\'abord sur le <strong>plafond de l\'ann\u00E9e</strong>, puis sur les reliquats <strong>du plus ancien au plus r\u00E9cent</strong>.' + (plafondsReportables.n3 > 0 ? '<span class="block mt-1 text-amber-300">\u26A0 Vos ' + formatMontant(plafondsReportables.n3) + ' \u20AC de N-3 : derni\u00E8re ann\u00E9e \u2014 il faut verser au moins ' + formatMontant(plafondN + plafondsReportables.n3) + ' \u20AC pour les utiliser.</span>' : '') + '</p></div></div>';
     } else {
         rep = '<div class="bg-slate-800/40 rounded-lg p-4"><p class="text-sm text-slate-300">Pas de report \u2014 plafond ' + ANNEE + ' : <strong class="text-emerald-400">' + formatMontant(plafondN) + ' \u20AC</strong></p><p class="text-xs text-slate-500 mt-1">V\u00E9rifiez votre avis d\'imp\u00F4t pour d\'\u00E9ventuels plafonds ant\u00E9rieurs.</p></div>';
     }
@@ -412,7 +445,7 @@ function runScenarioPER({ revenuBrut, revenuNetImposable, statut, nbParts, plafo
             ab = rpn - nib;
         }
     } else {
-        const tc = PatrimoineSimulator.getTauxCharges(statut);
+        const tc = PatrimoineSimulator.getTauxCharges(statut, null, revenuBrut);
         rpn = revenuBrut * (1 - tc);
         ab = PatrimoineSimulator.calculerAbattementFraisPro(rpn, statut);
         nib = rpn - ab;
@@ -465,7 +498,6 @@ function afficherSynthesePER() {
     // Si net imposable, convertir en brut équivalent pour réutiliser la logique existante
     let brut;
     if (revenuMode === 'net' || revenuMode === 'fiche') {
-        const tc = PatrimoineSimulator.getTauxCharges(statutTmp);
         const nib = netImposableAvisDepuisSaisie(montantSaisi, revenuMode, statutTmp);
         const isTNS = (statutTmp === 'independant');
         let rpn;
@@ -478,7 +510,7 @@ function afficherSynthesePER() {
             const abMax = PatrimoineSimulator.getConstantesPER().ABATTEMENT_FRAIS_PRO.plafond;
             rpn = rpnEstime > abMax * 10 ? nib + abMax : rpnEstime;
         }
-        brut = rpn / (1 - tc);
+        brut = PatrimoineSimulator.brutDepuisRevenuPro(rpn, statutTmp);
     } else {
         brut = montantSaisi;
     }
@@ -491,7 +523,7 @@ function afficherSynthesePER() {
     const plafondsReportables = lirePlafondsReportablesPER();
     PatrimoineSimulator.calculerSimulationFiscale({revenuBrut:brut,typeRevenu:statut,nbParts,perPourcentage:0,plafondsReportables});
     if (alerteN3) alerteN3.classList.toggle('hidden', plafondsReportables.n3 <= 0);
-    const tauxCharges = PatrimoineSimulator.getTauxCharges(statut);
+    const tauxCharges = PatrimoineSimulator.getTauxCharges(statut, null, brut);
     const revenuProNet = brut * (1 - tauxCharges);
     const abattement = PatrimoineSimulator.calculerAbattementFraisPro(revenuProNet, statut);
     const plInfo = PatrimoineSimulator.calculerPlafondsPER(revenuProNet, plafondsReportables, statut);
@@ -502,7 +534,7 @@ function afficherSynthesePER() {
     const revenuImposable = scenSansPER.netImposableSansPER;
     const tmiAvant = scenSansPER.tmiAvant;
     const impotAvant = scenSansPER.impotSansPER;
-    const optimisation = PatrimoineSimulator.calculerVersementOptimalPourChangerTranche(revenuImposable,plafondsReportables,nbParts,statut);
+    const optimisation = PatrimoineSimulator.calculerVersementOptimalPourChangerTranche(revenuImposable,plafondsReportables,nbParts,statut,revenuProNet);
     const versementOptimal = optimisation.versementOptimal;
     let impotOptimal=impotAvant, tmiApresOptimal=tmiAvant, economieOptimal=0, nextYearOptimal={n3:0,n2:0,n1:0};
     if (versementOptimal > 0) { const so=runScenarioPER({revenuBrut:brut,statut,nbParts,plafondsReportables,perVersement:versementOptimal}); impotOptimal=so.impotAvecPER; tmiApresOptimal=so.tmiApres; economieOptimal=impotAvant-impotOptimal; nextYearOptimal=so.plafondsAnneeProchaine; }
@@ -538,9 +570,9 @@ function afficherSynthesePER() {
     html += buildPlanVersementHTML(repartitionMax, plafondsReportables, plafondN, tmiAvant, versementMax, economieMax, ANNEE, revenuImposable, nbParts);
     if (plafondsReportables.n3 > 0) { const eN3=Math.round(plafondsReportables.n3*tmiAvant/100); html += '<div class="bg-amber-900/20 border border-amber-600/40 rounded-xl p-4"><div class="flex items-start gap-3"><span class="text-amber-400 text-xl mt-0.5">\uD83D\uDEA8</span><div><p class="text-sm font-bold text-amber-300">N-3 : ' + formatMontant(plafondsReportables.n3) + ' \u20AC perdus au 31 d\u00E9cembre ' + ANNEE + '</p><p class="text-xs text-slate-300 mt-1">Pour les utiliser, versez au moins <strong class="text-white">' + formatMontant(plafondN + plafondsReportables.n3) + ' \u20AC</strong> (plafond de l\'ann\u00E9e d\'abord). Cette tranche N-3 = <strong class="text-emerald-400">' + formatMontant(eN3) + ' \u20AC</strong> d\'\u00E9conomie.</p></div></div></div>'; }
     if (hasOptimal) html += '<div class="bg-purple-900/20 border border-purple-700/40 rounded-xl p-4"><div class="flex items-start gap-3"><span class="text-purple-400 text-xl mt-0.5">\u2605</span><div><p class="text-sm font-bold text-purple-300">' + formatMontant(versementOptimal) + ' \u20AC suffisent pour passer de ' + tmiAvant + '% \u00E0 ' + tmiApresOptimal + '%</p><p class="text-xs text-slate-300 mt-1">\u00C9conomie : <strong class="text-emerald-400">' + formatMontant(economieOptimal) + ' \u20AC</strong>. Au-del\u00E0, chaque euro est d\u00E9ductible \u00E0 ' + tmiApresOptimal + '%.</p></div></div></div>';
-    html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-3 flex items-center gap-2"><span class="text-orange-400">\u2696\uFE0F</span> Fiscalit\u00E9 \u00E0 la sortie <span class="text-xs font-normal text-slate-500">(estimation ' + horizonRetraite + ' ans)</span></h3><div class="grid md:grid-cols-2 gap-4 text-sm mb-3"><div class="bg-emerald-900/15 rounded-lg p-3 text-center"><p class="text-xs text-slate-400 mb-1">\u00C9conomie aujourd\'hui</p><p class="text-xl font-bold text-emerald-400">+' + formatMontant(economieMax) + ' \u20AC</p></div><div class="bg-orange-900/15 rounded-lg p-3 text-center"><p class="text-xs text-slate-400 mb-1">Imp\u00F4t \u00E0 la sortie</p><p class="text-xl font-bold text-orange-400">\u2212' + formatMontant(fiscSortie.totalFiscaliteSortie) + ' \u20AC</p></div></div><div class="p-3 rounded-lg text-xs ' + (tmiApresMax >= 30 ? 'bg-orange-900/10 border border-orange-800/30 text-orange-200' : 'bg-emerald-900/10 border border-emerald-800/30 text-emerald-200') + '">' + fiscSortie.avertissement + '</div><div class="mt-3 bg-slate-800/40 rounded-lg p-3 text-xs text-slate-400 leading-relaxed"><strong class="text-slate-300">Comment \u00E7a marche :</strong> le capital vers\u00E9 (d\u00E9duit \u00E0 l\'entr\u00E9e) est r\u00E9impos\u00E9 au bar\u00E8me IR. Les plus-values sont tax\u00E9es au PFU (30%). Si votre TMI baisse \u00E0 la retraite, vous gagnez la diff\u00E9rence.</div></div>';
+    html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-base font-bold text-white mb-3 flex items-center gap-2"><span class="text-orange-400">\u2696\uFE0F</span> Fiscalit\u00E9 \u00E0 la sortie <span class="text-xs font-normal text-slate-500">(estimation ' + horizonRetraite + ' ans)</span></h3><div class="grid md:grid-cols-2 gap-4 text-sm mb-3"><div class="bg-emerald-900/15 rounded-lg p-3 text-center"><p class="text-xs text-slate-400 mb-1">\u00C9conomie aujourd\'hui</p><p class="text-xl font-bold text-emerald-400">+' + formatMontant(economieMax) + ' \u20AC</p></div><div class="bg-orange-900/15 rounded-lg p-3 text-center"><p class="text-xs text-slate-400 mb-1">Imp\u00F4t \u00E0 la sortie</p><p class="text-xl font-bold text-orange-400">\u2212' + formatMontant(fiscSortie.totalFiscaliteSortie) + ' \u20AC</p></div></div><div class="p-3 rounded-lg text-xs ' + (tmiApresMax >= 30 ? 'bg-orange-900/10 border border-orange-800/30 text-orange-200' : 'bg-emerald-900/10 border border-emerald-800/30 text-emerald-200') + '">' + fiscSortie.avertissement + '</div><div class="mt-3 bg-slate-800/40 rounded-lg p-3 text-xs text-slate-400 leading-relaxed"><strong class="text-slate-300">Comment \u00E7a marche :</strong> le capital vers\u00E9 (d\u00E9duit \u00E0 l\'entr\u00E9e) est r\u00E9impos\u00E9 au bar\u00E8me IR. Les plus-values sont tax\u00E9es au PFU (31,4 % depuis 2026). Si votre TMI baisse \u00E0 la retraite, vous gagnez la diff\u00E9rence.</div></div>';
     html += '<div class="bg-gradient-to-r from-slate-900 to-slate-900/80 border border-emerald-700/30 rounded-xl p-5 text-center"><p class="text-sm text-slate-300 mb-1">Pour maximiser votre avantage fiscal :</p><p class="text-xl font-bold text-white">Versez <span class="text-emerald-400">' + formatMontant(versementMax) + ' \u20AC</span> avant le 31 d\u00E9cembre ' + ANNEE + '</p>' + (plafondsReportables.n3 > 0 ? '<p class="text-sm text-amber-400 mt-2 font-medium">\uD83D\uDEA8 Dont ' + formatMontant(plafondsReportables.n3) + ' \u20AC de N-3 qui p\u00E9riment fin ' + ANNEE + '</p>' : '') + '<p class="text-xs text-slate-500 mt-2">\u00C9conomie imm\u00E9diate : <strong class="text-emerald-400">' + formatMontant(economieMax) + ' \u20AC</strong></p></div>';
-    html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-sm font-semibold text-slate-400 mb-3">\u2139\uFE0F R\u00E9f\u00E9rences ' + ANNEE + '</h3><div class="grid md:grid-cols-2 gap-3 text-xs text-slate-400"><div>PASS : <strong class="text-slate-300">' + formatMontant(constantes.PASS_REF) + ' \u20AC</strong></div><div>Plancher PER salari\u00E9 (PASS ' + (ANNEE-1) + ') : <strong class="text-slate-300">' + formatMontant(constantes.PLAFOND_PER_MIN) + ' \u20AC</strong></div><div>Plafond salari\u00E9s : <strong class="text-slate-300">' + formatMontant(constantes.PLAFOND_PER_MAX) + ' \u20AC</strong></div><div>Plafond TNS : <strong class="text-slate-300">' + formatMontant(constantes.PLAFOND_TNS_MAX) + ' \u20AC</strong></div><div>Abattement frais pro : 10% (max ' + formatMontant(constantes.ABATTEMENT_FRAIS_PRO.plafond) + ' \u20AC)</div><div>Reports 3 ans \u2022 ann\u00E9e d\'abord, puis plus ancien \u2022 D\u00E9blocage : RP, invalidit\u00E9</div></div></div>';
+    html += '<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5"><h3 class="text-sm font-semibold text-slate-400 mb-3">\u2139\uFE0F R\u00E9f\u00E9rences ' + ANNEE + '</h3><div class="grid md:grid-cols-2 gap-3 text-xs text-slate-400"><div>PASS : <strong class="text-slate-300">' + formatMontant(constantes.PASS_REF) + ' \u20AC</strong></div><div>Plancher PER salari\u00E9 (PASS ' + (ANNEE-1) + ') : <strong class="text-slate-300">' + formatMontant(constantes.PLAFOND_PER_MIN) + ' \u20AC</strong></div><div>Plafond salari\u00E9s : <strong class="text-slate-300">' + formatMontant(constantes.PLAFOND_PER_MAX) + ' \u20AC</strong></div><div>Plafond TNS : <strong class="text-slate-300">' + formatMontant(constantes.PLAFOND_TNS_MAX) + ' \u20AC</strong></div><div>Abattement frais pro : 10% (max ' + formatMontant(constantes.ABATTEMENT_FRAIS_PRO.plafond) + ' \u20AC)</div><div>Reports 3 ans (plafonds \u2264 2025), 5 ans d\u00E8s 2026 \u2022 ann\u00E9e d\'abord, puis plus ancien \u2022 D\u00E9blocage : RP, invalidit\u00E9</div></div></div>';
     html += '</div>';
     resultatElement.innerHTML = html;
     resultatElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
