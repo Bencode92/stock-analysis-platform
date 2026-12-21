@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-20",
+  "version": "2026-12-21",
   "note": "Hiérarchie de convictions sur le TOTAL des deux portefeuilles (Conviction + ETF thématique). Cibles en % uniquement : aucun montant réel ici (dépôt public). Les montants viennent des relevés importés dans le navigateur, jamais committés.",
   "meta": "La rivalité avec la Chine force l'Occident à dépenser pour reconstruire ses propres chaînes : réseau, énergie, défense, semi-conducteurs. Ces dépenses sont les revenus des sociétés détenues. Réserve : ce sont des dépenses d'investissement ; si les taux ou les budgets les freinent, tout ralentit en même temps.",
   "buckets": [
@@ -266,6 +266,16 @@
       "pie": "actions",
       "new": "2026-11-16",
       "note": "exposition réseau sourcée : Utility Solutions ≈ 3,7 Md$ sur ≈ 5,8 Md$ de ventes 2025 (≈ 64 %), rapport annuel 2025"
+    },
+    "PIKA": {
+      "bucket": "b1",
+      "w": 2,
+      "ai": 0.2,
+      "receiver": true,
+      "name": "VanEck Electrification & Power Infrastructure",
+      "pie": "etf",
+      "new": "2026-12-28",
+      "note": "décidé le 18/12 (règle d'entrée du 30/10 : ① 2 pts sous sa cible, argent neuf seul, 1 semaine de délai) ; part datacenter estimée 18-22 % (≤ 40 % même en doublant les estimations ; Schneider 30 % des commandes et ABB ≈ 6 % sourcés), top 10 au 30/10/2026 justETF ; doublons Schneider + ABB ≈ 14 % du fonds, Vertiv 4,9 % ; gestionnaires de réseau ≈ 21 %"
     }
   },
   "caps": [
@@ -348,7 +358,8 @@
     "WDEF": "EUDF",
     "COPX": "COPG",
     "SGLN.AS": "SGLN",
-    "GOOG": "GOOGL"
+    "GOOG": "GOOGL",
+    "P1KA": "PIKA"
   },
   "decisions": {
     "NEX": {
@@ -406,6 +417,10 @@
     "LR": {
       "v": "alternative",
       "why": "réserve de ① : filtres passés ; datacenters 26 % des ventes 2025 (sourcé, sous les 40 %) ; part réseau à sourcer avant toute entrée ; écartée au profit de Hubbell (ROIC, dette)"
+    },
+    "PIKA": {
+      "v": "entrée",
+      "why": "ETF réseau de ① retenu le 18/12 face à Xtrackers (sélection par brevets, Qualcomm/3M) et Global X (≈ 6 M£, US seul) ; part datacenter ≈ 20 % < 40 % ; argent neuf seul dès le 28/12"
     }
   },
   "exit_rules": {
@@ -415,12 +430,6 @@
     "health": "filtre de santé cassé : sortie à la vague, à vérifier sur les comptes"
   },
   "etf_pending": [
-    {
-      "b": "b1",
-      "what": "ETF réseau pour ① : comparer Xtrackers Electrification & Smart Grid, VanEck Electrification & Power Infrastructure, Global X US Electrification",
-      "rule": "part datacenter ≤ 40 %, sinon ① reste avec Eaton seul",
-      "status": "candidat le plus proche : Xtrackers ; part datacenter à mesurer avant le 15/12"
-    },
     {
       "b": "b4",
       "what": "Robots : 5 % réservés, pris sur le lest",
