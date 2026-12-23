@@ -536,3 +536,9 @@ Constat : Alphabet passe à un cash-flow libre de −1,2 Md$ sur 12 mois (capex 
 **Test de robustesse (avant publication)** : les cash-flows vides des candidates notées A/B complétés depuis l'historique (≤ 120 jours), vague rejouée → mêmes entrées et sorties.
 
 **Résultat** : 1 changement — Alphabet sort (cash-flow négatif), Williams-Sonoma entre (~1,5 %). Les candidates mieux classées sont bloquées par les plafonds secteur/industrie.
+
+## 27. UNIVERS RAFRAÎCHI depuis la liste complète Twelve Data (2026-12-23)
+
+**Ce qui change** : liste d'actions comparée à la liste Twelve Data du 23/12 (types : actions ordinaires, ADR, REIT, certificats de dépôt). 628 lignes mortes retirées (absentes de Twelve Data **et** sans donnée à la dernière collecte ; 144 absentes mais encore servies sont gardées) ; 2 110 actions ajoutées, **États-Unis (1 837) et Asie (273) seulement** : SPAC, warrants, unités, codes ISIN, obligations et ETP écartés. Europe non élargie (liste Twelve Data trop bruitée : obligations, ETP, cotations étrangères, carnet international de Londres). Univers 23 781 → 25 264 lignes (+6 %), surveiller la durée de la collecte du week-end.
+
+**Effet sur le socle** : la clé v4a ne change pas. De nouveaux candidats peuvent apparaître à la vague de mars ; aucun tenu n'est retiré (vérifié). Une ADR ajoutée d'une société déjà cotée en Europe est rapprochée par l'étape « une entité = une ligne ».
