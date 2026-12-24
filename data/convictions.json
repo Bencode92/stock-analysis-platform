@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21",
+  "version": "2026-12-24",
   "note": "Hiérarchie de convictions sur le TOTAL des deux portefeuilles (Conviction + ETF thématique). Cibles en % uniquement : aucun montant réel ici (dépôt public). Les montants viennent des relevés importés dans le navigateur, jamais committés.",
   "meta": "La rivalité avec la Chine force l'Occident à dépenser pour reconstruire ses propres chaînes : réseau, énergie, défense, semi-conducteurs. Ces dépenses sont les revenus des sociétés détenues. Réserve : ce sont des dépenses d'investissement ; si les taux ou les budgets les freinent, tout ralentit en même temps.",
   "buckets": [
@@ -139,11 +139,22 @@
     },
     "SGLN": {
       "bucket": "b2",
-      "w": 8,
+      "w": 5,
       "ai": 0,
       "receiver": false,
       "name": "iShares Physical Gold",
-      "pie": "etf"
+      "pie": "etf",
+      "note": "24/12 : poids 8→5 dans ② pour laisser la place au nucléaire et aux réseaux réglementés ; on ne vend pas, la ligne cesse de recevoir de l'argent neuf (V3 expert : l'or n'est pas une conviction énergie)"
+    },
+    "XDWU": {
+      "bucket": "b2",
+      "w": 3,
+      "ai": 0.15,
+      "receiver": true,
+      "name": "Xtrackers MSCI World Utilities",
+      "pie": "etf",
+      "new": "2026-12-31",
+      "note": "voté le 24/12 : thèse nucléaire et réseaux réglementés, financée par l'or à l'intérieur de ② (cible de ② inchangée à 15 %) ; argent neuf seul, 1 semaine de délai ; IE00BM67HQ30, ≈ 888 M€, TER 0,25 %, ≈ 86 % d'activités réglementées ; VanEck NUKL écarté (Cameco 14 % + uranium physique Sprott = doublon de U3O8)"
     },
     "COPG": {
       "bucket": "b2",
@@ -421,6 +432,10 @@
     "PIKA": {
       "v": "entrée",
       "why": "ETF réseau de ① retenu le 18/12 face à Xtrackers (sélection par brevets, Qualcomm/3M) et Global X (≈ 6 M£, US seul) ; part datacenter ≈ 20 % < 40 % ; argent neuf seul dès le 28/12"
+    },
+    "XDWU": {
+      "v": "entrée",
+      "why": "voté le 24/12 : le nucléaire et les réseaux réglementés entrent dans ② à la place d'une partie de l'or (8→5) ; la règle des 2 pts sous la cible ne s'applique pas car la cible de ② ne bouge pas, c'est un déplacement interne ; entrée le 31/12, argent neuf seul"
     }
   },
   "exit_rules": {
