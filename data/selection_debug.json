@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "meta": {
-    "run_id": "2026-12-07-21-06-01",
-    "git_sha": "89adc02b2",
-    "git_sha_full": "89adc02b20f5bd10d79dc8df25cee7ac1b738485",
+    "run_id": "2027-01-01-16-11-44",
+    "git_sha": "023ad7947",
+    "git_sha_full": "023ad7947211d27c40006e83f747774f16e9fba1",
     "config_hash": "5b753993",
-    "universe_asof": "2026-12-07",
-    "timestamp_utc": "2026-12-07T21:06:01.112022+00:00",
+    "universe_asof": "2027-01-01",
+    "timestamp_utc": "2027-01-01T16:11:44.102039+00:00",
     "audit_level": "summary",
-    "total_duration_sec": 499.57
+    "total_duration_sec": 470.7
   },
   "config_snapshot": {
     "buffett_mode": "soft",
@@ -22,22 +22,22 @@
   "pipeline_stages": {
     "1_initial": {
       "name": "initial_universe",
-      "before": 12046,
-      "after": 12046,
+      "before": 12035,
+      "after": 12035,
       "rejected": 0,
       "equity": 11145,
-      "etf": 670,
+      "etf": 671,
       "crypto": 0,
-      "bond": 231
+      "bond": 219
     },
     "hard_filters_equity": {
       "name": "hard_filters",
       "before": 11145,
-      "after": 7916,
-      "rejected": 3229,
+      "after": 9403,
+      "rejected": 1742,
       "category": "equity",
       "reason_counts": {
-        "MISSING_DATA": 3229
+        "MISSING_DATA": 1742
       },
       "duration_sec": 0.0
     },
@@ -50,94 +50,94 @@
       "profile": "Agressif",
       "top_k": [
         {
+          "ticker": "CCC",
+          "score": 1.1177
+        },
+        {
           "ticker": "VCTR",
-          "score": 1.0723
+          "score": 1.1174
         },
         {
           "ticker": "2330",
-          "score": 1.0635
+          "score": 1.0951
         },
         {
-          "ticker": "KLR",
-          "score": 0.9839
+          "ticker": "2451",
+          "score": 1.0602
         },
         {
           "ticker": "CMCX",
-          "score": 0.9638
-        },
-        {
-          "ticker": "DHT",
-          "score": 0.9596
+          "score": 1.031
         },
         {
           "ticker": "3044",
-          "score": 0.9583
+          "score": 1.0137
         },
         {
-          "ticker": "B",
-          "score": 0.9326
+          "ticker": "KLR",
+          "score": 1.0002
         },
         {
-          "ticker": "FIHL",
-          "score": 0.9302
+          "ticker": "DHT",
+          "score": 0.9951
         },
         {
           "ticker": "NVDA",
-          "score": 0.9217
+          "score": 0.9831
         },
         {
           "ticker": "AU",
-          "score": 0.9212
+          "score": 0.9788
         }
       ]
     },
     "5_selection_etf_Agressif": {
       "name": "selection_etf",
-      "before": 12,
-      "after": 12,
+      "before": 13,
+      "after": 13,
       "rejected": 0,
       "category": "etf",
       "profile": "Agressif",
       "top_k": [
         {
-          "ticker": "ESIH",
+          "ticker": "X5SP",
           "score": 100.0
         },
         {
           "ticker": "FLXX",
-          "score": 93.85
+          "score": 94.35
         },
         {
-          "ticker": "BBCK",
-          "score": 93.58
+          "ticker": "JGSC",
+          "score": 93.82
+        },
+        {
+          "ticker": "EN4C",
+          "score": 92.2
         },
         {
           "ticker": "MWOH",
-          "score": 89.57
+          "score": 91.94
         },
         {
-          "ticker": "XSEN",
-          "score": 78.34
+          "ticker": "U5MD",
+          "score": 91.67
         },
         {
           "ticker": "XSTC",
-          "score": 78.07
+          "score": 77.96
+        },
+        {
+          "ticker": "XSEN",
+          "score": 77.69
         },
         {
           "ticker": "VGWD",
-          "score": 77.27
+          "score": 74.46
         },
         {
-          "ticker": "XSHC",
-          "score": 64.82
-        },
-        {
-          "ticker": "PCOM.ETFP",
-          "score": 63.37
-        },
-        {
-          "ticker": "EUDI",
-          "score": 63.1
+          "ticker": "XCMC",
+          "score": 71.51
         }
       ]
     },
@@ -162,20 +162,20 @@
           "score": 100.0
         },
         {
-          "ticker": "TFGD",
-          "score": 89.77
+          "ticker": "BTMA",
+          "score": 88.31
         },
         {
           "ticker": "DTLE",
-          "score": 83.33
+          "score": 85.25
         },
         {
-          "ticker": "VDCP",
-          "score": 82.56
+          "ticker": "TR7G",
+          "score": 85.11
         },
         {
-          "ticker": "IDTG",
-          "score": 82.48
+          "ticker": "0ACM",
+          "score": 84.69
         }
       ]
     },
@@ -189,43 +189,43 @@
       "top_k": [
         {
           "ticker": "SEIC",
-          "score": 1.0492
-        },
-        {
-          "ticker": "CINF",
-          "score": 1.0221
+          "score": 1.0264
         },
         {
           "ticker": "GTT",
-          "score": 0.9431
+          "score": 0.9603
+        },
+        {
+          "ticker": "EXPD",
+          "score": 0.9437
         },
         {
           "ticker": "TRV",
-          "score": 0.9415
-        },
-        {
-          "ticker": "WTS",
-          "score": 0.9258
+          "score": 0.9392
         },
         {
           "ticker": "ACGL",
-          "score": 0.9212
+          "score": 0.9178
         },
         {
-          "ticker": "NYT",
-          "score": 0.9209
-        },
-        {
-          "ticker": "PAYC",
-          "score": 0.9139
-        },
-        {
-          "ticker": "SU",
-          "score": 0.9092
+          "ticker": "WTS",
+          "score": 0.9075
         },
         {
           "ticker": "3293",
-          "score": 0.9051
+          "score": 0.906
+        },
+        {
+          "ticker": "PAYC",
+          "score": 0.9031
+        },
+        {
+          "ticker": "AIZ",
+          "score": 0.898
+        },
+        {
+          "ticker": "MLI",
+          "score": 0.8779
         }
       ]
     },
@@ -243,35 +243,35 @@
         },
         {
           "ticker": "XSX7",
-          "score": 99.68
+          "score": 99.66
         },
         {
           "ticker": "FLXX",
-          "score": 98.05
+          "score": 97.99
         },
         {
           "ticker": "JGSC",
-          "score": 90.26
+          "score": 91.28
         },
         {
           "ticker": "VGWD",
-          "score": 80.52
+          "score": 78.86
         },
         {
-          "ticker": "PCOM.ETFP",
-          "score": 45.29
+          "ticker": "XCMC",
+          "score": 70.06
         },
         {
-          "ticker": "COMX",
-          "score": 33.61
+          "ticker": "EN4C",
+          "score": 51.04
         },
         {
           "ticker": "XNAQ",
-          "score": 33.12
+          "score": 28.19
         },
         {
-          "ticker": "CNDX",
-          "score": 22.08
+          "ticker": "2B76",
+          "score": 16.44
         }
       ]
     },
@@ -285,8 +285,8 @@
     },
     "5_selection_bond_Modéré": {
       "name": "selection_bond",
-      "before": 1,
-      "after": 1,
+      "before": 2,
+      "after": 2,
       "rejected": 0,
       "category": "bond",
       "profile": "Modéré",
@@ -294,63 +294,67 @@
         {
           "ticker": "GT15",
           "score": 100.0
+        },
+        {
+          "ticker": "T10G",
+          "score": 93.67
         }
       ]
     },
     "5_selection_equity_Stable": {
       "name": "selection_equity",
-      "before": 102,
-      "after": 102,
+      "before": 111,
+      "after": 111,
       "rejected": 0,
       "category": "equity",
       "profile": "Stable",
       "top_k": [
         {
           "ticker": "4506",
-          "score": 1.0862
+          "score": 1.0935
         },
         {
           "ticker": "4105",
-          "score": 1.0614
+          "score": 1.0798
         },
         {
-          "ticker": "6024",
-          "score": 0.9826
+          "ticker": "CINF",
+          "score": 1.0098
         },
         {
           "ticker": "9911",
-          "score": 0.974
+          "score": 0.9911
         },
         {
           "ticker": "SNA",
-          "score": 0.967
+          "score": 0.9707
         },
         {
           "ticker": "HNR1",
-          "score": 0.9306
+          "score": 0.9702
+        },
+        {
+          "ticker": "TD",
+          "score": 0.929
         },
         {
           "ticker": "1232",
-          "score": 0.9156
-        },
-        {
-          "ticker": "1720",
-          "score": 0.9024
+          "score": 0.9278
         },
         {
           "ticker": "TROW",
-          "score": 0.8981
+          "score": 0.9276
         },
         {
-          "ticker": "ALV",
-          "score": 0.8731
+          "ticker": "5511",
+          "score": 0.9041
         }
       ]
     },
     "5_selection_etf_Stable": {
       "name": "selection_etf",
-      "before": 21,
-      "after": 21,
+      "before": 24,
+      "after": 24,
       "rejected": 0,
       "category": "etf",
       "profile": "Stable",
@@ -361,39 +365,39 @@
         },
         {
           "ticker": "10AI",
-          "score": 95.24
-        },
-        {
-          "ticker": "EQSP",
-          "score": 90.48
-        },
-        {
-          "ticker": "EUN0",
-          "score": 85.71
-        },
-        {
-          "ticker": "VCAA",
-          "score": 80.95
-        },
-        {
-          "ticker": "SNTE",
-          "score": 76.19
+          "score": 95.83
         },
         {
           "ticker": "CHSU",
-          "score": 71.43
+          "score": 91.67
         },
         {
-          "ticker": "X5SP",
-          "score": 66.67
+          "ticker": "EQSP",
+          "score": 87.5
+        },
+        {
+          "ticker": "EUN0",
+          "score": 83.33
+        },
+        {
+          "ticker": "VCAA",
+          "score": 79.17
+        },
+        {
+          "ticker": "IXUA",
+          "score": 75.0
         },
         {
           "ticker": "VCAS",
-          "score": 61.9
+          "score": 70.83
         },
         {
-          "ticker": "BCFT",
-          "score": 57.14
+          "ticker": "36B3",
+          "score": 66.67
+        },
+        {
+          "ticker": "SNTE",
+          "score": 62.5
         }
       ]
     },
@@ -414,7 +418,7 @@
       "profile": "Stable",
       "top_k": [
         {
-          "ticker": "HEGB",
+          "ticker": "MUKL",
           "score": 100.0
         }
       ]
@@ -440,12 +444,15 @@
     },
     "5_selection_equity_Dividende-CTO": {
       "name": "selection_equity",
-      "before": 59,
-      "after": 59,
+      "before": 85,
+      "after": 85,
       "rejected": 0,
       "category": "equity",
       "profile": "Dividende-CTO",
       "top_k": [
+        {
+          "ticker": "FHI"
+        },
         {
           "ticker": "EOG"
         },
@@ -465,16 +472,13 @@
           "ticker": "FAF"
         },
         {
+          "ticker": "KFY"
+        },
+        {
           "ticker": "TTE"
         },
         {
-          "ticker": "FBP"
-        },
-        {
-          "ticker": "RF"
-        },
-        {
-          "ticker": "LVS"
+          "ticker": "RY"
         }
       ]
     }
@@ -482,7 +486,7 @@
   "top10_by_preset": {
     "equity": {
       "agressif": {
-        "count": 292,
+        "count": 2319,
         "criteria": {
           "vol_min": 35
         },
@@ -491,49 +495,130 @@
             "ticker": "ENS",
             "name": "ENERSYS",
             "buffett": 100.0,
-            "vol": 36.9,
+            "vol": 37.0,
             "roe": 15.3,
-            "div_yield": 0.79,
+            "div_yield": 0.89,
             "payout": 11.0,
-            "perf_ytd": -6.5,
-            "perf_1y": -6.0,
-            "mcap": "4.8B"
+            "perf_1y": -16.4,
+            "mcap": "4.6B"
+          },
+          {
+            "ticker": "OSK",
+            "name": "OSHKOSH CORPORATION",
+            "buffett": 100.0,
+            "vol": 37.0,
+            "roe": 14.9,
+            "div_yield": 1.66,
+            "payout": 28.0,
+            "perf_1y": 8.4,
+            "mcap": "8.5B"
+          },
+          {
+            "ticker": "BF.B",
+            "name": "BROWN-FORMAN CORPORATION",
+            "buffett": 100.0,
+            "vol": 35.2,
+            "roe": 17.9,
+            "div_yield": 3.44,
+            "payout": 59.0,
+            "perf_1y": 2.5,
+            "mcap": "12.6B"
           },
           {
             "ticker": "PRDO",
             "name": "PERDOCEO EDUCATION CORPORATION",
             "buffett": 100.0,
-            "vol": 37.1,
+            "vol": 37.2,
             "roe": 16.6,
-            "div_yield": 2.29,
+            "div_yield": 2.31,
             "payout": 22.0,
-            "perf_ytd": -4.6,
-            "perf_1y": -1.5,
-            "mcap": "1.7B"
+            "perf_1y": -7.3,
+            "mcap": "1.8B"
           },
           {
-            "ticker": "OPCH",
-            "name": "OPTION CARE HEALTH INC.",
+            "ticker": "FSLR",
+            "name": "FIRST SOLAR, INC.",
             "buffett": 100.0,
-            "vol": 41.2,
-            "roe": 15.2,
+            "vol": 55.9,
+            "roe": 17.4,
             "div_yield": 0.0,
             "payout": 0.0,
-            "perf_ytd": -1.0,
-            "perf_1y": 4.2,
-            "mcap": "4.7B"
+            "perf_1y": -44.4,
+            "mcap": "16.1B"
+          },
+          {
+            "ticker": "WIT",
+            "name": "WIPRO LTD",
+            "buffett": 100.0,
+            "vol": 36.4,
+            "roe": 15.4,
+            "div_yield": 1.03,
+            "payout": 61.0,
+            "perf_1y": -28.5,
+            "mcap": "20.3B"
+          },
+          {
+            "ticker": "III",
+            "name": "3I GROUP PLC",
+            "buffett": 100.0,
+            "vol": 40.1,
+            "roe": 19.1,
+            "div_yield": 3.4,
+            "payout": 24.0,
+            "perf_1y": -17.2,
+            "mcap": "27.1B"
+          },
+          {
+            "ticker": "FTK",
+            "name": "FLATEXDEGIRO SE",
+            "buffett": 100.0,
+            "vol": 38.6,
+            "roe": 19.5,
+            "div_yield": 0.16,
+            "payout": 16.0,
+            "perf_1y": -30.9,
+            "mcap": "2.7B"
+          },
+          {
+            "ticker": "100090",
+            "name": "SK OCEANPLANT CO. LTD.",
+            "buffett": 100.0,
+            "vol": 67.3,
+            "perf_1y": -48.0,
+            "mcap": "265.4B"
+          },
+          {
+            "ticker": "8390",
+            "name": "JIIN YEEH DING ENTERPRISES COR",
+            "buffett": 100.0,
+            "vol": 40.1,
+            "roe": 17.9,
+            "div_yield": 5.28,
+            "payout": 41.0,
+            "perf_1y": -27.4,
+            "mcap": "6.8B"
+          },
+          {
+            "ticker": "1476",
+            "name": "ECLAT TEXTILE COMPANY LTD.",
+            "buffett": 100.0,
+            "vol": 35.6,
+            "roe": 18.8,
+            "div_yield": 3.87,
+            "payout": 61.0,
+            "perf_1y": -0.5,
+            "mcap": "104.0B"
           },
           {
             "ticker": "4766",
             "name": "NAN PAO RESINS CHEMICAL CO., L",
             "buffett": 100.0,
-            "vol": 37.0,
+            "vol": 36.2,
             "roe": 16.9,
-            "div_yield": 6.35,
+            "div_yield": 6.12,
             "payout": 76.0,
-            "perf_ytd": -9.9,
-            "perf_1y": -11.8,
-            "mcap": "34.9B"
+            "perf_1y": -7.5,
+            "mcap": "35.2B"
           },
           {
             "ticker": "7736",
@@ -547,420 +632,117 @@
             "mcap": "7.3B"
           },
           {
-            "ticker": "URBN",
-            "name": "URBAN OUTFITTERS INC.",
-            "buffett": 93.0,
-            "vol": 47.2,
-            "roe": 17.6,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -6.6,
-            "perf_1y": -11.3,
-            "mcap": "6.2B"
+            "ticker": "3303",
+            "name": "UNIVACCO TECHNOLOGY INC.",
+            "buffett": 100.0,
+            "vol": 41.0,
+            "roe": 18.5,
+            "div_yield": 5.87,
+            "payout": 66.0,
+            "perf_1y": 14.1,
+            "mcap": "4.8B"
           },
           {
-            "ticker": "ALGN",
-            "name": "ALIGN TECHNOLOGY, INC.",
+            "ticker": "ESAB",
+            "name": "ESAB CORPORATION",
             "buffett": 93.0,
-            "vol": 46.9,
-            "roe": 10.4,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -0.8,
-            "perf_1y": -0.1,
-            "mcap": "10.9B"
-          },
-          {
-            "ticker": "DRS",
-            "name": "LEONARDO DRS, INC.",
-            "buffett": 93.0,
-            "vol": 39.5,
-            "roe": 10.5,
-            "div_yield": 1.02,
-            "payout": 26.0,
-            "perf_ytd": 4.0,
-            "perf_1y": 4.9,
-            "mcap": "9.1B"
-          },
-          {
-            "ticker": "NYT",
-            "name": "THE NEW YORK TIMES COMPANY",
-            "buffett": 93.0,
-            "vol": 35.4,
-            "roe": 17.3,
-            "div_yield": 1.2,
-            "payout": 96.0,
-            "perf_ytd": 2.0
-          },
-          {
-            "ticker": "SYK",
-            "name": "STRYKER CORPORATION",
-            "buffett": 93.0,
-            "vol": 37.5,
-            "roe": 15.1,
-            "div_yield": 1.04,
-            "payout": 38.0,
-            "perf_ytd": -1.5,
-            "perf_1y": -6.5,
-            "mcap": "111.5B"
-          },
-          {
-            "ticker": "1590",
-            "name": "AIRTAC INTERNATIONAL GROUP",
-            "buffett": 93.0,
-            "vol": 40.8,
-            "roe": 16.7,
-            "div_yield": 3.08,
-            "payout": 54.0,
-            "perf_ytd": 1.5,
-            "perf_1y": 5.7,
-            "mcap": "195.4B"
-          },
-          {
-            "ticker": "5269",
-            "name": "ASMEDIA TECHNOLOGY INC.",
-            "buffett": 93.0,
-            "vol": 54.6,
-            "roe": 15.6,
-            "div_yield": 4.09,
-            "payout": 46.0,
-            "perf_ytd": -8.3,
-            "perf_1y": -5.5,
-            "mcap": "87.1B"
-          },
-          {
-            "ticker": "1513",
-            "name": "CHUNG-HSIN ELECTRIC & MACHINER",
-            "buffett": 93.0,
-            "vol": 40.0,
-            "roe": 19.9,
-            "div_yield": 4.44,
-            "payout": 65.0,
-            "perf_ytd": -9.7,
-            "perf_1y": -10.9,
-            "mcap": "68.7B"
-          },
-          {
-            "ticker": "5478",
-            "name": "SOFT-WORLD INTERNATIONAL CORPO",
-            "buffett": 93.0,
-            "vol": 35.8,
-            "roe": 12.0,
-            "div_yield": 7.94,
-            "payout": 81.0,
-            "perf_ytd": -4.5,
-            "perf_1y": -1.5,
-            "mcap": "14.5B"
-          },
-          {
-            "ticker": "6161",
-            "name": "JETWAY INFORMATION CO., LTD.",
-            "buffett": 93.0,
-            "vol": 42.1,
+            "vol": 40.1,
             "roe": 11.6,
-            "div_yield": 5.13,
-            "payout": 50.0,
-            "perf_ytd": -6.2,
-            "perf_1y": -3.8,
-            "mcap": "2.4B"
+            "div_yield": 0.47,
+            "payout": 16.0,
+            "perf_1y": -35.9,
+            "mcap": "4.8B"
           },
           {
-            "ticker": "1773",
-            "name": "SHINY CHEMICAL INDUSTRIAL CO.,",
+            "ticker": "TOL",
+            "name": "TOLL BROTHERS INC",
             "buffett": 93.0,
-            "vol": 36.7,
-            "roe": 19.3,
-            "div_yield": 2.9,
-            "payout": 50.0,
-            "perf_1y": 3.0,
-            "mcap": "42.6B"
+            "vol": 35.3,
+            "roe": 16.9,
+            "div_yield": 0.82,
+            "payout": 9.0,
+            "perf_1y": -7.5,
+            "mcap": "11.9B"
           },
           {
-            "ticker": "3213",
-            "name": "MILDEF CRETE INC.",
+            "ticker": "BOOT",
+            "name": "BOOT BARN HOLDINGS, INC.",
             "buffett": 93.0,
-            "vol": 41.5,
-            "roe": 12.4,
-            "div_yield": 6.86,
-            "payout": 65.0,
-            "perf_ytd": -1.4,
-            "perf_1y": 4.6,
-            "mcap": "6.4B"
+            "vol": 49.4,
+            "roe": 18.4,
+            "div_yield": 0.0,
+            "payout": 0.0,
+            "perf_1y": -29.4,
+            "mcap": "3.9B"
           },
           {
-            "ticker": "3416",
-            "name": "WINMATE INC.",
+            "ticker": "DFIN",
+            "name": "DONNELLEY FINANCIAL SOLUTIONS ",
             "buffett": 93.0,
-            "vol": 36.4,
-            "roe": 17.0,
-            "div_yield": 3.71,
-            "payout": 58.0,
-            "perf_ytd": -3.5,
-            "perf_1y": 1.3,
-            "mcap": "11.7B"
+            "vol": 42.7,
+            "roe": 8.0,
+            "div_yield": 0.0,
+            "payout": 0.0,
+            "perf_1y": 19.1,
+            "mcap": "1.4B"
           },
           {
-            "ticker": "1256",
-            "name": "SUNJUICE HOLDINGS CO., LTD.",
-            "buffett": 85.0,
-            "vol": 37.9,
-            "roe": 10.4,
-            "perf_ytd": 2.7,
-            "perf_1y": 13.0
+            "ticker": "OLED",
+            "name": "UNIVERSAL DISPLAY CORPORATION",
+            "buffett": 93.0,
+            "vol": 44.3,
+            "roe": 14.3,
+            "div_yield": 2.64,
+            "payout": 40.0,
+            "perf_1y": -38.7,
+            "mcap": "3.4B"
           },
           {
-            "ticker": "AGCO",
-            "name": "AGCO CORPORATION",
-            "buffett": 83.0,
-            "vol": 35.6,
-            "roe": 16.7,
-            "div_yield": 1.11,
-            "payout": 30.0,
-            "perf_ytd": 2.5,
-            "perf_1y": 1.8,
-            "mcap": "7.4B"
+            "ticker": "NBIX",
+            "name": "NEUROCRINE BIOSCIENCES INC.",
+            "buffett": 93.0,
+            "vol": 36.0,
+            "roe": 16.4,
+            "div_yield": 0.0,
+            "payout": 0.0,
+            "perf_1y": 13.9,
+            "mcap": "16.6B"
           }
         ]
       },
       "croissance": {
-        "count": 129,
+        "count": 3,
         "criteria": {
           "vol_min": 20,
           "perf_1y_min": 10
         },
         "top_10": [
           {
-            "ticker": "MWA",
-            "name": "MUELLER WATER PRODUCTS INC.",
-            "buffett": 100.0,
-            "vol": 30.3,
-            "roe": 21.4,
-            "div_yield": 1.21,
-            "payout": 20.0,
-            "perf_ytd": 0.2,
-            "perf_1y": -3.0,
-            "mcap": "3.7B"
-          },
-          {
-            "ticker": "6703",
-            "name": "SHINY BRANDS GROUP CO., LTD.",
-            "buffett": 100.0,
-            "vol": 31.9,
-            "roe": 24.2,
-            "div_yield": 4.89,
-            "payout": 46.0,
-            "perf_ytd": 1.8,
-            "perf_1y": 4.8,
-            "mcap": "3.4B"
-          },
-          {
-            "ticker": "LAUR",
-            "name": "LAUREATE EDUCATION INC.",
-            "buffett": 93.0,
-            "vol": 30.2,
-            "roe": 26.4,
-            "div_yield": 4.06,
-            "payout": 0.0,
-            "perf_ytd": 0.3,
-            "perf_1y": 9.2,
-            "mcap": "4.6B"
-          },
-          {
-            "ticker": "GEHC",
-            "name": "GE HEALTHCARE TECHNOLOGIES INC",
-            "buffett": 93.0,
-            "vol": 33.8,
-            "roe": 22.4,
-            "div_yield": 0.17,
-            "payout": 3.0,
-            "perf_ytd": 2.5,
-            "perf_1y": 0.6,
-            "mcap": "38.0B"
-          },
-          {
-            "ticker": "XPS",
-            "name": "XPS PENSIONS GROUP PLC",
-            "buffett": 93.0,
-            "vol": 29.4,
-            "roe": 14.7,
-            "div_yield": 2.31,
-            "payout": 114.0,
-            "perf_ytd": 4.6,
-            "perf_1y": 3.2,
-            "mcap": "700.5M"
-          },
-          {
-            "ticker": "030190",
-            "name": "NICE INFORMATION SERVICE CO., ",
-            "buffett": 88.0,
-            "vol": 33.0,
-            "perf_ytd": 3.4,
-            "perf_1y": 3.9,
-            "mcap": "1.0T"
-          },
-          {
-            "ticker": "REYN",
-            "name": "REYNOLDS CONSUMER PRODUCTS INC",
-            "buffett": 85.0,
-            "vol": 23.4,
-            "roe": 13.7,
-            "perf_ytd": 13.4,
-            "perf_1y": 6.5
-          },
-          {
-            "ticker": "8081",
-            "name": "GLOBAL MIXED-MODE TECHNOLOGY I",
-            "buffett": 85.0,
-            "vol": 34.5,
-            "roe": 16.7,
-            "div_yield": 7.46,
-            "perf_ytd": 2.1,
-            "perf_1y": 7.0,
-            "mcap": "18.4B"
-          },
-          {
-            "ticker": "SFBS",
-            "name": "SERVISFIRST BANCSHARES INC.",
-            "buffett": 83.0,
-            "vol": 34.0,
-            "roe": 16.0,
-            "div_yield": 3.55,
-            "payout": 24.0,
-            "perf_ytd": 4.3,
-            "perf_1y": 4.5,
-            "mcap": "4.2B"
-          },
-          {
-            "ticker": "MGY",
-            "name": "MAGNOLIA OIL & GAS CORP.",
-            "buffett": 83.0,
-            "vol": 33.6,
-            "roe": 17.0,
-            "div_yield": 3.01,
-            "payout": 31.0,
-            "perf_ytd": 4.8,
-            "perf_1y": -2.3,
-            "mcap": "6.2B"
-          },
-          {
-            "ticker": "BAM",
-            "name": "BROOKFIELD ASSET MANAGEMENT IN",
-            "buffett": 83.0,
-            "vol": 30.3,
-            "roe": 35.3,
-            "div_yield": 3.71,
-            "payout": 66.0,
-            "perf_ytd": 3.4,
-            "perf_1y": 2.0,
-            "mcap": "86.9B"
-          },
-          {
-            "ticker": "IPN",
-            "name": "IPSEN S.A.",
-            "buffett": 83.0,
-            "vol": 26.2,
-            "roe": 10.4,
-            "div_yield": 0.88,
-            "payout": 26.0,
-            "perf_ytd": 53.5,
-            "perf_1y": 47.9,
-            "mcap": "15.0B"
-          },
-          {
-            "ticker": "IPS",
-            "name": "IPSOS SA",
-            "buffett": 83.0,
-            "vol": 31.5,
-            "roe": 12.0,
-            "div_yield": 5.7,
-            "payout": 50.0,
-            "perf_ytd": 2.3,
-            "perf_1y": 8.2,
-            "mcap": "1.4B"
-          },
-          {
-            "ticker": "CVC",
-            "name": "CVC CAPITAL PARTNERS PLC",
-            "buffett": 83.0,
-            "vol": 32.8,
-            "roe": 60.3,
-            "div_yield": 6.33,
-            "payout": 92.0,
-            "perf_ytd": 4.5,
-            "perf_1y": 7.4,
-            "mcap": "16.2B"
-          },
-          {
-            "ticker": "MBB",
-            "name": "MBB SE",
-            "buffett": 83.0,
-            "vol": 32.0,
-            "roe": 12.1,
-            "div_yield": 0.58,
-            "payout": 13.0,
-            "perf_ytd": 1.0,
-            "perf_1y": 12.8,
-            "mcap": "1.1B"
-          },
-          {
-            "ticker": "CFG",
-            "name": "CITIZENS FINANCIAL GROUP, INC.",
+            "ticker": "205",
+            "name": "SEEC MEDIA GROUP LIMITED",
             "buffett": 80.0,
-            "vol": 30.3,
-            "roe": 7.2,
-            "div_yield": 3.21,
-            "payout": 37.0,
-            "perf_ytd": 1.4,
-            "perf_1y": 6.4,
-            "mcap": "24.8B"
-          },
-          {
-            "ticker": "SSB",
-            "name": "SOUTHSTATE BANK CORPORATION (C",
-            "buffett": 80.0,
-            "vol": 28.8,
-            "roe": 10.7,
-            "div_yield": 2.63,
-            "payout": 26.0,
-            "perf_ytd": 1.8,
-            "perf_1y": 4.5,
-            "mcap": "9.6B"
-          },
-          {
-            "ticker": "AUB",
-            "name": "ATLANTIC UNION BANKSHARES CORP",
-            "buffett": 80.0,
-            "vol": 31.3,
-            "roe": 6.7,
-            "div_yield": 4.24,
-            "payout": 40.0,
+            "vol": 29.1,
             "perf_ytd": 0.9,
-            "perf_1y": 1.8,
-            "mcap": "5.0B"
+            "perf_1y": 9.9
           },
           {
-            "ticker": "ONB",
-            "name": "OLD NATIONAL BANCORP",
+            "ticker": "215",
+            "name": "HUTCHISON TELECOMMUNICATIONS H",
             "buffett": 80.0,
-            "vol": 30.0,
-            "roe": 9.0,
-            "div_yield": 3.14,
-            "payout": 23.0,
-            "perf_ytd": 2.8,
-            "perf_1y": 3.6,
-            "mcap": "8.7B"
+            "vol": 25.9,
+            "perf_ytd": 1.3
           },
           {
-            "ticker": "OZK",
-            "name": "BANK OZK",
-            "buffett": 80.0,
-            "vol": 31.8,
-            "roe": 12.1,
-            "div_yield": 4.1,
-            "payout": 31.0,
-            "perf_ytd": 0.8,
-            "perf_1y": -0.6,
-            "mcap": "5.0B"
+            "ticker": "LUMI",
+            "name": "LUMI GRUPPEN AS",
+            "buffett": 70.0,
+            "vol": 25.4,
+            "roe": 5.7,
+            "div_yield": 0.01,
+            "payout": 5.0,
+            "perf_ytd": 2.3,
+            "perf_1y": 12.8,
+            "mcap": "174.5B"
           }
         ]
       },
@@ -976,223 +758,209 @@
             "ticker": "GD",
             "name": "GENERAL DYNAMICS CORPORATION",
             "buffett": 100.0,
-            "vol": 20.7,
+            "vol": 20.8,
             "roe": 17.7,
-            "div_yield": 1.66,
+            "div_yield": 1.65,
             "payout": 37.0,
-            "perf_ytd": 12.0,
-            "perf_1y": 11.5,
-            "mcap": "99.5B"
+            "perf_1y": 12.0,
+            "mcap": "102.8B"
           },
           {
             "ticker": "FAGR",
             "name": "FAGRON NV",
             "buffett": 100.0,
-            "vol": 19.9,
+            "vol": 19.8,
             "roe": 17.2,
-            "div_yield": 1.52,
+            "div_yield": 1.51,
             "payout": 32.0,
-            "perf_ytd": 23.7,
-            "perf_1y": 29.5,
+            "perf_1y": 20.4,
             "mcap": "1.9B"
-          },
-          {
-            "ticker": "AENA",
-            "name": "AENA SME SA",
-            "buffett": 100.0,
-            "vol": 20.4,
-            "roe": 25.2,
-            "div_yield": 0.3,
-            "payout": 70.0,
-            "perf_ytd": 20.2,
-            "perf_1y": 23.4,
-            "mcap": "42.5B"
           },
           {
             "ticker": "HIG",
             "name": "THE HARTFORD INSURANCE GROUP, ",
             "buffett": 93.0,
-            "vol": 20.5,
+            "vol": 20.7,
             "roe": 21.7,
-            "div_yield": 1.84,
+            "div_yield": 1.93,
             "payout": 16.0,
-            "perf_ytd": -2.4,
-            "perf_1y": 1.1,
-            "mcap": "36.5B"
+            "perf_1y": -7.7,
+            "mcap": "34.6B"
           },
           {
             "ticker": "VLTO",
             "name": "VERALTO CORPORATION",
             "buffett": 93.0,
-            "vol": 21.9,
+            "vol": 21.7,
             "roe": 36.5,
-            "div_yield": 0.43,
+            "div_yield": 0.41,
             "payout": 13.0,
-            "perf_ytd": 20.6,
-            "perf_1y": 17.8,
-            "mcap": "29.1B"
+            "perf_1y": 14.4,
+            "mcap": "28.6B"
           },
           {
             "ticker": "MRSH",
             "name": "MARSH & MCLENNAN COMPANIES, IN",
             "buffett": 93.0,
-            "vol": 21.1,
+            "vol": 20.9,
             "roe": 29.4,
-            "div_yield": 1.76,
+            "div_yield": 1.79,
             "payout": 44.0,
-            "perf_ytd": 16.0,
-            "perf_1y": 17.1,
-            "mcap": "100.4B"
+            "perf_1y": 13.0,
+            "mcap": "102.5B"
           },
           {
-            "ticker": "CNI",
-            "name": "CANADIAN NATIONAL RAILWAY COMP",
+            "ticker": "CHD",
+            "name": "CHURCH & DWIGHT CO., INC.",
             "buffett": 93.0,
-            "vol": 21.0,
-            "roe": 25.5,
-            "div_yield": 1.55,
-            "payout": 46.0,
-            "perf_ytd": 30.5,
-            "perf_1y": 30.8,
-            "mcap": "77.2B"
+            "vol": 20.4,
+            "roe": 17.6,
+            "div_yield": 1.15,
+            "payout": 37.0,
+            "perf_1y": 27.1,
+            "mcap": "25.6B"
+          },
+          {
+            "ticker": "COST",
+            "name": "COSTCO WHOLESALE CORPORATION",
+            "buffett": 93.0,
+            "vol": 20.3,
+            "roe": 28.4,
+            "div_yield": 0.49,
+            "payout": 26.0,
+            "perf_1y": 21.4,
+            "mcap": "469.0B"
           },
           {
             "ticker": "ENX",
             "name": "EURONEXT N.V.",
             "buffett": 93.0,
-            "vol": 19.9,
+            "vol": 20.1,
             "roe": 15.1,
-            "div_yield": 1.81,
+            "div_yield": 1.75,
             "payout": 43.0,
-            "perf_ytd": 37.6,
-            "perf_1y": 37.6,
-            "mcap": "17.2B"
+            "perf_1y": 45.0,
+            "mcap": "18.1B"
           },
           {
             "ticker": "DG",
             "name": "VINCI SA",
             "buffett": 93.0,
-            "vol": 21.1,
+            "vol": 21.2,
             "roe": 15.4,
-            "div_yield": 0.91,
+            "div_yield": 0.93,
             "payout": 56.0,
-            "perf_ytd": -1.9,
-            "perf_1y": -2.2,
-            "mcap": "64.9B"
+            "perf_1y": -7.2,
+            "mcap": "64.1B"
           },
           {
             "ticker": "CWK",
             "name": "CRANSWICK PLC",
             "buffett": 93.0,
-            "vol": 18.7,
+            "vol": 18.6,
             "roe": 15.2,
-            "div_yield": 0.5,
+            "div_yield": 0.58,
             "payout": 39.0,
-            "perf_ytd": 4.9,
-            "perf_1y": 2.2,
-            "mcap": "2.8B"
+            "perf_1y": 1.0,
+            "mcap": "2.7B"
           },
           {
-            "ticker": "VUSD",
-            "name": "VISA INC. CLASS A",
-            "buffett": 93.0,
-            "vol": 14.4,
-            "roe": 52.1,
-            "div_yield": 0.91,
-            "payout": 21.0,
-            "perf_ytd": 6.5,
-            "perf_1y": 6.7
-          },
-          {
-            "ticker": "TJX",
-            "name": "THE TJX COMPANIES, INC.",
-            "buffett": 90.0,
-            "vol": 20.5,
-            "roe": 59.1,
-            "div_yield": 1.25,
-            "payout": 36.0,
-            "perf_ytd": -2.8,
-            "perf_1y": 9.0,
-            "mcap": "140.3B"
-          },
-          {
-            "ticker": "TJX",
-            "name": "THE TJX COMPANIES, INC.",
-            "buffett": 85.0,
-            "vol": 20.1,
-            "roe": 59.1,
-            "perf_ytd": -9.6,
-            "perf_1y": -7.5
-          },
-          {
-            "ticker": "INGR",
-            "name": "INGREDION INC.",
-            "buffett": 85.0,
-            "vol": 20.4,
-            "roe": 17.8,
-            "perf_ytd": -19.4,
-            "perf_1y": -18.4
-          },
-          {
-            "ticker": "COST",
+            "ticker": "CTO",
             "name": "COSTCO WHOLESALE CORPORATION",
+            "buffett": 93.0,
+            "vol": 21.9,
+            "roe": 28.4,
+            "div_yield": 0.49,
+            "payout": 26.0,
+            "perf_1y": 33.4,
+            "mcap": "434.9B"
+          },
+          {
+            "ticker": "6024",
+            "name": "CAPITAL FUTURES CORP.",
+            "buffett": 93.0,
+            "vol": 19.6,
+            "roe": 14.6,
+            "payout": 39.0,
+            "perf_1y": 16.9,
+            "mcap": "15.0B"
+          },
+          {
+            "ticker": "CHT",
+            "name": "CHUNGHWA TELECOM CO., LTD",
+            "buffett": 90.0,
+            "vol": 14.6,
+            "roe": 10.2,
+            "perf_1y": 27.3,
+            "mcap": "40.2B"
+          },
+          {
+            "ticker": "PG",
+            "name": "PROCTER & GAMBLE CO",
             "buffett": 85.0,
-            "vol": 20.5,
-            "roe": 30.7,
-            "perf_ytd": 28.1,
+            "vol": 18.3,
+            "roe": 30.3,
             "perf_1y": 19.8
           },
           {
             "ticker": "5609",
             "name": "DIMERCO EXPRESS CORPORATION",
             "buffett": 85.0,
-            "vol": 19.9,
+            "vol": 20.1,
             "roe": 17.7,
-            "perf_ytd": -4.4,
-            "perf_1y": -2.5
+            "perf_1y": -4.4
           },
           {
-            "ticker": "RY",
-            "name": "ROYAL BANK OF CANADA",
-            "buffett": 80.0,
-            "vol": 17.1,
-            "roe": 17.7,
-            "div_yield": 1.96,
-            "payout": 42.0,
-            "perf_ytd": 11.2,
-            "perf_1y": 20.9,
-            "mcap": "256.6B"
+            "ticker": "1720",
+            "name": "STANDARD CHEMICAL & PHARMACEUT",
+            "buffett": 85.0,
+            "vol": 19.7,
+            "roe": 13.8,
+            "perf_1y": 3.7,
+            "mcap": "10.8B"
+          },
+          {
+            "ticker": "IBN",
+            "name": "ICICI BANK LTD",
+            "buffett": 83.0,
+            "vol": 21.7,
+            "roe": 16.4,
+            "div_yield": 0.67,
+            "payout": 14.0,
+            "perf_1y": 23.7,
+            "mcap": "133.3B"
+          },
+          {
+            "ticker": "PRM",
+            "name": "PRIM, S.A.",
+            "buffett": 83.0,
+            "vol": 21.2,
+            "roe": 12.5,
+            "div_yield": 1.1,
+            "payout": 64.0,
+            "perf_1y": -11.2,
+            "mcap": "202.9M"
+          },
+          {
+            "ticker": "VUSD",
+            "name": "VISA INC. CLASS A",
+            "buffett": 83.0,
+            "vol": 14.7,
+            "roe": 63.5,
+            "div_yield": 0.95,
+            "payout": 21.0,
+            "perf_1y": 5.5
           },
           {
             "ticker": "BNY",
             "name": "BLACKROCK NEW YORK MUNICIPAL I",
             "buffett": 80.0,
-            "vol": 21.4,
-            "roe": 24.8,
-            "div_yield": 1.62,
-            "payout": 25.0,
-            "perf_ytd": 25.9,
-            "perf_1y": 29.2,
-            "mcap": "98.3B"
-          },
-          {
-            "ticker": "BK",
-            "name": "THE BANK OF NEW YORK MELLON CO",
-            "buffett": 80.0,
-            "vol": 21.4,
+            "vol": 21.6,
             "roe": 12.9,
-            "div_yield": 1.37,
-            "payout": 14.0,
-            "perf_ytd": 25.9,
-            "perf_1y": 29.2,
-            "mcap": "101.8B"
-          },
-          {
-            "ticker": "BPCOF",
-            "name": "BPCE S.A.",
-            "buffett": 80.0,
-            "vol": 8.6,
-            "perf_ytd": 4.3
+            "div_yield": 1.36,
+            "payout": 25.0,
+            "perf_1y": 18.7,
+            "mcap": "95.6B"
           }
         ]
       },
@@ -1204,49 +972,12 @@
         },
         "top_10": [
           {
-            "ticker": "BRK.B",
-            "name": "BERKSHIRE HATHAWAY INC. CLASS ",
+            "ticker": "O",
+            "name": "REALTY INCOME CORPORATION",
             "buffett": 60.0,
-            "vol": 16.2,
-            "roe": 9.8,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 15.8,
-            "perf_1y": 15.6,
-            "mcap": "1.2T"
-          },
-          {
-            "ticker": "BRK.A",
-            "name": "BERKSHIRE HATHAWAY INC.",
-            "buffett": 60.0,
-            "vol": 16.1,
-            "roe": 9.8,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 15.7,
-            "perf_1y": 15.2,
-            "mcap": "1.2T"
-          },
-          {
-            "ticker": "LIN",
-            "name": "LINDE PLC",
-            "buffett": 60.0,
-            "vol": 17.9,
-            "roe": 17.8,
-            "div_yield": 0.91,
-            "payout": 42.0,
-            "perf_ytd": 24.1,
-            "perf_1y": 29.3,
-            "mcap": "243.5B"
-          },
-          {
-            "ticker": "ASCE",
-            "name": "ASCENCIO SA",
-            "buffett": 60.0,
-            "vol": 16.9,
-            "roe": 8.0,
-            "perf_ytd": 1.7,
-            "perf_1y": 6.5
+            "vol": 17.4,
+            "roe": 2.7,
+            "perf_1y": 1.1
           },
           {
             "ticker": "LIN",
@@ -1254,182 +985,84 @@
             "buffett": 60.0,
             "vol": 17.6,
             "roe": 17.8,
-            "div_yield": 1.15,
-            "payout": 38.0,
-            "perf_ytd": 35.2,
-            "perf_1y": 41.9,
-            "mcap": "226.4B"
+            "div_yield": 1.28,
+            "payout": 42.0,
+            "perf_1y": 16.6,
+            "mcap": "235.0B"
+          },
+          {
+            "ticker": "LIN",
+            "name": "LINDE PLC",
+            "buffett": 60.0,
+            "vol": 17.6,
+            "roe": 17.8,
+            "div_yield": 1.24,
+            "payout": 41.0,
+            "perf_1y": 30.8,
+            "mcap": "219.0B"
           },
           {
             "ticker": "2107",
             "name": "FORMOSAN RUBBER GROUP INC.",
             "buffett": 60.0,
-            "vol": 17.2,
+            "vol": 17.4,
             "roe": 3.8,
-            "perf_ytd": 9.5,
-            "perf_1y": 13.7
+            "perf_1y": 12.1
+          },
+          {
+            "ticker": "1103",
+            "name": "CHIA HSIN CEMENT CORPORATION",
+            "buffett": 60.0,
+            "vol": 19.0,
+            "roe": 2.8,
+            "perf_1y": -11.6
           },
           {
             "ticker": "8403",
             "name": "SHAREHOPE MEDICINE CO., LTD.",
             "buffett": 60.0,
-            "vol": 16.7,
+            "vol": 16.4,
             "roe": 2.9,
-            "perf_ytd": -24.6,
-            "perf_1y": -25.1
+            "perf_1y": -22.2
+          },
+          {
+            "ticker": "2836",
+            "name": "BANK OF KAOHSIUNG CO., LTD.",
+            "buffett": 60.0,
+            "vol": 16.1,
+            "roe": 4.9,
+            "perf_1y": -9.7
           }
         ]
       },
       "momentum_trend": {
-        "count": 1303,
+        "count": 1053,
         "criteria": {
           "vol_min": 25,
           "perf_ytd_min": 5
         },
         "top_10": [
           {
-            "ticker": "AIT",
-            "name": "APPLIED INDUSTRIAL TECHNOLOGIE",
-            "buffett": 100.0,
-            "vol": 30.0,
-            "roe": 22.4,
-            "div_yield": 0.67,
-            "payout": 18.0,
-            "perf_ytd": 17.8,
-            "perf_1y": 15.9,
-            "mcap": "11.0B"
-          },
-          {
-            "ticker": "TTC",
-            "name": "THE TORO COMPANY",
-            "buffett": 100.0,
-            "vol": 28.8,
-            "roe": 21.0,
-            "div_yield": 1.44,
-            "payout": 41.0,
-            "perf_ytd": 37.7,
-            "perf_1y": 52.2,
-            "mcap": "10.1B"
-          },
-          {
-            "ticker": "FDS",
-            "name": "FACTSET RESEARCH SYSTEMS INC.",
-            "buffett": 100.0,
-            "vol": 34.2,
-            "roe": 29.1,
-            "div_yield": 1.38,
-            "payout": 31.0,
-            "perf_ytd": 14.4,
-            "perf_1y": 18.9,
-            "mcap": "11.4B"
-          },
-          {
-            "ticker": "OSK",
-            "name": "OSHKOSH CORPORATION",
-            "buffett": 100.0,
-            "vol": 37.0,
-            "roe": 14.9,
-            "div_yield": 1.61,
-            "payout": 28.0,
-            "perf_ytd": 12.4,
-            "perf_1y": 10.2,
-            "mcap": "8.7B"
-          },
-          {
-            "ticker": "BF.B",
-            "name": "BROWN-FORMAN CORPORATION",
-            "buffett": 100.0,
-            "vol": 35.9,
-            "roe": 17.9,
-            "div_yield": 3.03,
-            "payout": 59.0,
-            "perf_ytd": 16.9,
-            "perf_1y": 1.2,
-            "mcap": "13.1B"
-          },
-          {
-            "ticker": "NYT",
-            "name": "NEW YORK TIMES CO.",
-            "buffett": 100.0,
-            "vol": 28.0,
-            "roe": 17.3,
-            "div_yield": 1.19,
-            "payout": 33.0,
-            "perf_ytd": 5.1,
-            "perf_1y": 13.6,
-            "mcap": "11.5B"
-          },
-          {
             "ticker": "CNQ",
             "name": "CANADIAN NATURAL RESOURCES LIM",
             "buffett": 100.0,
-            "vol": 30.0,
+            "vol": 29.8,
             "roe": 25.8,
-            "div_yield": 2.86,
+            "div_yield": 3.82,
             "payout": 36.0,
-            "perf_ytd": 39.1,
-            "perf_1y": 38.0,
-            "mcap": "95.9B"
-          },
-          {
-            "ticker": "FSS",
-            "name": "FEDERAL SIGNAL CORP.",
-            "buffett": 100.0,
-            "vol": 33.6,
-            "roe": 19.2,
-            "div_yield": 0.51,
-            "payout": 12.0,
-            "perf_ytd": 7.4,
-            "perf_1y": 4.5,
-            "mcap": "7.1B"
+            "perf_1y": 37.5,
+            "mcap": "93.9B"
           },
           {
             "ticker": "VCTR",
             "name": "VICTORY CAPITAL HOLDINGS, INC.",
             "buffett": 100.0,
-            "vol": 34.3,
+            "vol": 34.9,
             "roe": 18.6,
-            "div_yield": 1.58,
+            "div_yield": 1.96,
             "payout": 36.0,
-            "perf_ytd": 98.1,
-            "perf_1y": 100.3,
-            "mcap": "8.2B"
-          },
-          {
-            "ticker": "BKR",
-            "name": "BAKER HUGHES COMPANY",
-            "buffett": 100.0,
-            "vol": 33.1,
-            "roe": 14.6,
-            "div_yield": 1.88,
-            "payout": 32.0,
-            "perf_ytd": 7.4,
-            "perf_1y": -3.1,
-            "mcap": "48.6B"
-          },
-          {
-            "ticker": "EXLS",
-            "name": "EXLSERVICE HOLDINGS INC.",
-            "buffett": 100.0,
-            "vol": 33.0,
-            "roe": 27.2,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 8.3,
-            "perf_1y": 14.4,
+            "perf_1y": 59.5,
             "mcap": "6.9B"
-          },
-          {
-            "ticker": "TTEK",
-            "name": "TETRA TECH, INC.",
-            "buffett": 100.0,
-            "vol": 32.0,
-            "roe": 13.7,
-            "div_yield": 0.72,
-            "payout": 16.0,
-            "perf_ytd": 15.7,
-            "perf_1y": 11.7,
-            "mcap": "9.3B"
           },
           {
             "ticker": "ITP",
@@ -1437,100 +1070,200 @@
             "buffett": 100.0,
             "vol": 31.4,
             "roe": 17.8,
-            "div_yield": 2.85,
+            "div_yield": 2.93,
             "payout": 75.0,
-            "perf_ytd": 53.5,
-            "perf_1y": 55.9,
-            "mcap": "3.2B"
-          },
-          {
-            "ticker": "TE",
-            "name": "TECHNIP ENERGIES N.V.",
-            "buffett": 100.0,
-            "vol": 32.1,
-            "roe": 16.8,
-            "div_yield": 2.87,
-            "payout": 66.0,
-            "perf_ytd": 6.6,
-            "perf_1y": 5.3,
-            "mcap": "6.0B"
+            "perf_1y": 46.5,
+            "mcap": "3.0B"
           },
           {
             "ticker": "GALP",
             "name": "GALP ENERGIA, SGPS, S.A.",
             "buffett": 100.0,
-            "vol": 30.8,
+            "vol": 30.5,
             "roe": 23.7,
-            "div_yield": 3.6,
+            "div_yield": 3.45,
             "payout": 48.0,
-            "perf_ytd": 29.2,
-            "perf_1y": 35.0,
-            "mcap": "13.6B"
+            "perf_1y": 22.0,
+            "mcap": "14.2B"
           },
           {
-            "ticker": "BA",
-            "name": "BAE SYSTEMS PLC",
+            "ticker": "GFRD",
+            "name": "GALLIFORD TRY HOLDINGS PLC",
             "buffett": 100.0,
-            "vol": 28.8,
-            "roe": 18.1,
-            "div_yield": 1.81,
-            "payout": 52.0,
-            "perf_ytd": 21.5,
-            "perf_1y": 24.5,
-            "mcap": "56.1B"
+            "vol": 30.1,
+            "roe": 32.0,
+            "div_yield": 1.77,
+            "payout": 50.0,
+            "perf_1y": 43.8,
+            "mcap": "714.5M"
+          },
+          {
+            "ticker": "SCT",
+            "name": "SOFTCAT PLC",
+            "buffett": 100.0,
+            "vol": 29.8,
+            "roe": 42.8,
+            "div_yield": 1.5,
+            "payout": 40.0,
+            "perf_1y": 52.4,
+            "mcap": "4.4B"
           },
           {
             "ticker": "KLR",
             "name": "KELLER GROUP PLC",
             "buffett": 100.0,
-            "vol": 32.6,
+            "vol": 32.4,
             "roe": 23.1,
-            "div_yield": 2.0,
+            "div_yield": 1.95,
             "payout": 32.0,
-            "perf_ytd": 72.0,
-            "perf_1y": 75.6,
+            "perf_1y": 79.0,
             "mcap": "1.9B"
+          },
+          {
+            "ticker": "CCC",
+            "name": "MODIVO SA",
+            "buffett": 100.0,
+            "vol": 32.4,
+            "roe": 18.3,
+            "div_yield": 2.84,
+            "payout": 38.0,
+            "perf_1y": 80.0,
+            "mcap": "5.4B"
           },
           {
             "ticker": "AJB",
             "name": "AJ BELL PLC",
             "buffett": 100.0,
-            "vol": 29.4,
-            "roe": 49.9,
+            "vol": 28.9,
+            "roe": 58.1,
             "div_yield": 2.0,
-            "payout": 47.0,
-            "perf_ytd": 38.6,
-            "perf_1y": 24.2,
-            "mcap": "2.3B"
+            "payout": 45.0,
+            "perf_1y": 38.7,
+            "mcap": "2.4B"
           },
           {
-            "ticker": "RMV",
-            "name": "RIGHTMOVE PLC",
+            "ticker": "6525",
+            "name": "KOKUSAI ELECTRIC CORPORATION",
             "buffett": 100.0,
-            "vol": 32.0,
-            "roe": 266.1,
-            "div_yield": 1.97,
-            "payout": 37.0,
-            "perf_ytd": 5.3,
-            "perf_1y": 1.3,
-            "mcap": "3.8B"
+            "vol": 41.9,
+            "roe": 14.5,
+            "div_yield": 36.81,
+            "payout": 30.0,
+            "perf_1y": 30.8,
+            "mcap": "1.0T"
           },
           {
-            "ticker": "BOSS",
-            "name": "HUGO BOSS AG",
+            "ticker": "6715",
+            "name": "HANGZHOU QIANDAOHU XUNLONG HOL",
             "buffett": 100.0,
-            "vol": 30.7,
-            "roe": 17.2,
-            "div_yield": 0.11,
-            "payout": 1.0,
-            "perf_ytd": 5.1,
-            "perf_1y": 7.2,
-            "mcap": "2.6B"
+            "vol": 64.6,
+            "roe": 18.5,
+            "div_yield": 0.5,
+            "payout": 0.0,
+            "perf_1y": 71.8,
+            "mcap": "4.7B"
+          },
+          {
+            "ticker": "282330",
+            "name": "BGF RETAIL CO. LTD.",
+            "buffett": 100.0,
+            "vol": 36.7,
+            "roe": 15.6,
+            "div_yield": 2.85,
+            "payout": 34.0,
+            "perf_1y": 28.1,
+            "mcap": "2.4T"
+          },
+          {
+            "ticker": "6221",
+            "name": "GENESIS TECHNOLOGY, INC.",
+            "buffett": 100.0,
+            "vol": 41.8,
+            "roe": 13.4,
+            "div_yield": 2.56,
+            "payout": 56.0,
+            "perf_1y": 47.9,
+            "mcap": "7.9B"
+          },
+          {
+            "ticker": "3406",
+            "name": "GENIUS ELECTRONIC OPTICAL CO.,",
+            "buffett": 100.0,
+            "vol": 52.2,
+            "roe": 14.5,
+            "div_yield": 2.51,
+            "payout": 50.0,
+            "perf_1y": 62.2,
+            "mcap": "78.3B"
+          },
+          {
+            "ticker": "3633",
+            "name": "EPOCH CHEMTRONICS CORP.",
+            "buffett": 100.0,
+            "vol": 32.3,
+            "roe": 22.3,
+            "div_yield": 6.37,
+            "payout": 54.0,
+            "perf_1y": 57.3,
+            "mcap": "4.2B"
+          },
+          {
+            "ticker": "6525",
+            "name": "GEM SERVICES INC.",
+            "buffett": 100.0,
+            "vol": 41.9,
+            "roe": 16.5,
+            "div_yield": 5.11,
+            "payout": 64.0,
+            "perf_1y": 30.8,
+            "mcap": "12.6B"
+          },
+          {
+            "ticker": "2618",
+            "name": "EVA AIRWAYS CORP.",
+            "buffett": 100.0,
+            "vol": 31.6,
+            "roe": 19.7,
+            "div_yield": 4.36,
+            "payout": 41.0,
+            "perf_1y": 36.3,
+            "mcap": "260.8B"
+          },
+          {
+            "ticker": "SLB",
+            "name": "SCHLUMBERGER LIMITED",
+            "buffett": 93.0,
+            "vol": 33.8,
+            "roe": 13.9,
+            "div_yield": 2.53,
+            "payout": 57.0,
+            "perf_1y": 21.0,
+            "mcap": "70.3B"
+          },
+          {
+            "ticker": "FLT",
+            "name": "CORPAY INC.",
+            "buffett": 93.0,
+            "vol": 33.1,
+            "roe": 33.7,
+            "perf_1y": 49.5,
+            "mcap": "33.8B"
+          },
+          {
+            "ticker": "ALSN",
+            "name": "ALLISON TRANSMISSION HOLDINGS ",
+            "buffett": 93.0,
+            "vol": 31.6,
+            "roe": 35.4,
+            "div_yield": 0.95,
+            "payout": 16.0,
+            "perf_1y": 24.0,
+            "mcap": "10.3B"
           }
         ]
       },
       "quality_high_vol": {
-        "count": 33,
+        "count": 91,
         "criteria": {},
         "top_10": [
           {
@@ -1539,46 +1272,141 @@
             "buffett": 100.0,
             "vol": 61.5,
             "roe": 37.2,
-            "div_yield": 0.45,
+            "div_yield": 0.43,
             "payout": 0.0,
-            "perf_ytd": 46.3,
-            "perf_1y": 84.9,
-            "mcap": "7.6B"
+            "perf_1y": 45.2,
+            "mcap": "7.8B"
+          },
+          {
+            "ticker": "ECG",
+            "name": "EVERUS CONSTRUCTION GROUP, INC",
+            "buffett": 100.0,
+            "vol": 67.1,
+            "roe": 38.3,
+            "div_yield": 0.0,
+            "payout": 0.0,
+            "perf_1y": 4.4,
+            "mcap": "4.7B"
           },
           {
             "ticker": "LRN",
             "name": "STRIDE, INC.",
             "buffett": 100.0,
-            "vol": 50.4,
+            "vol": 50.5,
             "roe": 21.7,
-            "div_yield": 3.72,
+            "div_yield": 3.64,
             "payout": 0.0,
-            "perf_ytd": 28.7,
-            "perf_1y": 36.5,
-            "mcap": "3.3B"
+            "perf_1y": 19.3,
+            "mcap": "3.4B"
+          },
+          {
+            "ticker": "FIX",
+            "name": "COMFORT SYSTEMS USA, INC.",
+            "buffett": 100.0,
+            "vol": 56.8,
+            "roe": 49.2,
+            "div_yield": 0.29,
+            "payout": 6.0,
+            "perf_1y": 21.8,
+            "mcap": "41.7B"
           },
           {
             "ticker": "VGNT",
             "name": "VERSIGENT PLC",
             "buffett": 100.0,
-            "vol": 53.9,
+            "vol": 53.5,
             "roe": 28.6,
-            "div_yield": 0.29,
+            "div_yield": 0.56,
             "payout": 2.0,
-            "perf_ytd": 49.7,
-            "mcap": "3.1B"
+            "mcap": "3.4B"
+          },
+          {
+            "ticker": "BBW",
+            "name": "BUILD-A-BEAR WORKSHOP INC.",
+            "buffett": 100.0,
+            "vol": 60.2,
+            "roe": 35.5,
+            "div_yield": 4.93,
+            "payout": 25.0,
+            "perf_1y": -68.9,
+            "mcap": "232.1M"
+          },
+          {
+            "ticker": "ADEA",
+            "name": "ADEIA INC.",
+            "buffett": 100.0,
+            "vol": 55.0,
+            "roe": 25.3,
+            "div_yield": 1.15,
+            "payout": 19.0,
+            "perf_1y": -1.1,
+            "mcap": "1.9B"
+          },
+          {
+            "ticker": "DLO",
+            "name": "DLOCAL LIMITED",
+            "buffett": 100.0,
+            "vol": 54.4,
+            "roe": 37.2,
+            "div_yield": 1.59,
+            "payout": 26.0,
+            "perf_1y": -13.5,
+            "mcap": "3.6B"
+          },
+          {
+            "ticker": "FLSP",
+            "name": "FLOWSPARKS",
+            "buffett": 100.0,
+            "vol": 62.9,
+            "roe": 25.5,
+            "div_yield": 5.38,
+            "payout": 90.0,
+            "perf_1y": -25.0,
+            "mcap": "45.3M"
+          },
+          {
+            "ticker": "ALEX",
+            "name": "ALEXANDRIA GROUP OYJ",
+            "buffett": 100.0,
+            "vol": 64.7,
+            "roe": 24.2,
+            "div_yield": 2.93,
+            "payout": 70.0,
+            "perf_1y": -62.0,
+            "mcap": "121.4M"
           },
           {
             "ticker": "ECM",
             "name": "RS GROUP PLC",
             "buffett": 100.0,
-            "vol": 50.6,
+            "vol": 50.7,
             "roe": 31.6,
-            "div_yield": 2.31,
-            "payout": 62.0,
-            "perf_ytd": 26.5,
-            "perf_1y": 26.6,
-            "mcap": "3.7B"
+            "div_yield": 2.44,
+            "payout": 65.0,
+            "perf_1y": 17.9,
+            "mcap": "3.8B"
+          },
+          {
+            "ticker": "6197",
+            "name": "SOLASTO CORPORATION",
+            "buffett": 100.0,
+            "vol": 55.3,
+            "roe": 22.9,
+            "div_yield": 3.51,
+            "payout": 56.0,
+            "perf_1y": 50.8,
+            "mcap": "24.4B"
+          },
+          {
+            "ticker": "6197",
+            "name": "JPC CONNECTIVITY INC.",
+            "buffett": 100.0,
+            "vol": 55.3,
+            "roe": 22.9,
+            "div_yield": 3.51,
+            "payout": 56.0,
+            "perf_1y": 50.8,
+            "mcap": "24.9B"
           },
           {
             "ticker": "6139",
@@ -1586,193 +1414,81 @@
             "buffett": 100.0,
             "vol": 57.9,
             "roe": 39.0,
-            "div_yield": 2.05,
+            "div_yield": 1.73,
             "payout": 42.0,
-            "perf_ytd": 1.1,
-            "perf_1y": 27.0,
-            "mcap": "143.2B"
+            "perf_1y": 11.9,
+            "mcap": "145.1B"
+          },
+          {
+            "ticker": "5536",
+            "name": "ACTER GROUP CORPORATION LIMITE",
+            "buffett": 100.0,
+            "vol": 53.7,
+            "roe": 25.5,
+            "div_yield": 0.65,
+            "payout": 46.0,
+            "perf_1y": 1.8,
+            "mcap": "97.3B"
+          },
+          {
+            "ticker": "7749",
+            "name": "INTELLIGO TECHNOLOGY INC.",
+            "buffett": 100.0,
+            "vol": 56.0,
+            "roe": 20.8,
+            "div_yield": 3.67,
+            "payout": 65.0,
+            "perf_1y": -40.9,
+            "mcap": "11.0B"
+          },
+          {
+            "ticker": "6781",
+            "name": "ADVANCED ENERGY SOLUTION HOLDI",
+            "buffett": 100.0,
+            "vol": 57.0,
+            "roe": 20.7,
+            "div_yield": 2.75,
+            "payout": 42.0,
+            "perf_1y": -46.5,
+            "mcap": "56.3B"
+          },
+          {
+            "ticker": "3131",
+            "name": "GRAND PROCESS TECHNOLOGY CORPO",
+            "buffett": 100.0,
+            "vol": 68.0,
+            "roe": 28.4,
+            "div_yield": 1.67,
+            "payout": 80.0,
+            "perf_1y": -17.4,
+            "mcap": "32.3B"
+          },
+          {
+            "ticker": "6826",
+            "name": "TAIWAN PURITIC CORP.",
+            "buffett": 100.0,
+            "vol": 55.9,
+            "roe": 34.9,
+            "div_yield": 1.95,
+            "payout": 46.0,
+            "perf_1y": -13.5,
+            "mcap": "27.6B"
           },
           {
             "ticker": "2404",
             "name": "UNITED INTEGRATED SERVICES CO.",
             "buffett": 100.0,
-            "vol": 48.5,
+            "vol": 49.1,
             "roe": 54.2,
             "div_yield": 4.23,
             "payout": 54.0,
-            "perf_ytd": -0.4,
-            "perf_1y": 22.7,
-            "mcap": "178.5B"
-          },
-          {
-            "ticker": "TDW",
-            "name": "TIDEWATER INC.",
-            "buffett": 93.0,
-            "vol": 52.4,
-            "roe": 27.0,
-            "div_yield": 0.03,
-            "payout": 0.0,
-            "perf_ytd": 52.0,
-            "perf_1y": 28.5,
-            "mcap": "3.8B"
-          },
-          {
-            "ticker": "IBP",
-            "name": "INSTALLED BUILDING PRODUCTS IN",
-            "buffett": 93.0,
-            "vol": 49.2,
-            "roe": 37.5,
-            "div_yield": 0.61,
-            "payout": 38.0,
-            "perf_ytd": -6.8,
-            "perf_1y": -10.6,
-            "mcap": "6.8B"
-          },
-          {
-            "ticker": "EXPN",
-            "name": "EXPERIAN PLC",
-            "buffett": 93.0,
-            "vol": 48.7,
-            "roe": 28.3,
-            "div_yield": 1.46,
-            "payout": 40.0,
-            "perf_ytd": -3.5,
-            "perf_1y": -2.3,
-            "mcap": "27.3B"
-          },
-          {
-            "ticker": "AT",
-            "name": "ASHTEAD TECHNOLOGY HOLDINGS PL",
-            "buffett": 93.0,
-            "vol": 53.3,
-            "roe": 22.6,
-            "div_yield": 0.21,
-            "payout": 3.0,
-            "perf_ytd": 96.6,
-            "perf_1y": 73.6,
-            "mcap": "490.1M"
-          },
-          {
-            "ticker": "CDW",
-            "name": "CDW CORPORATION",
-            "buffett": 93.0,
-            "vol": 51.8,
-            "roe": 43.0,
-            "div_yield": 0.36,
-            "payout": 8.0,
-            "perf_ytd": 46.8
-          },
-          {
-            "ticker": "6669",
-            "name": "WIWYNN CORPORATION",
-            "buffett": 93.0,
-            "vol": 56.7,
-            "roe": 48.0,
-            "div_yield": 3.34,
-            "payout": 43.0,
-            "perf_ytd": -4.2,
-            "perf_1y": 6.6,
-            "mcap": "841.0B"
-          },
-          {
-            "ticker": "6667",
-            "name": "TRUSVAL TECHNOLOGY CO., LTD.",
-            "buffett": 93.0,
-            "vol": 50.1,
-            "roe": 28.2,
-            "div_yield": 4.55,
-            "payout": 60.0,
-            "perf_ytd": -3.8,
-            "perf_1y": 13.5,
-            "mcap": "13.7B"
-          },
-          {
-            "ticker": "6532",
-            "name": "CALITECH CO., LTD.",
-            "buffett": 93.0,
-            "vol": 51.0,
-            "roe": 23.2,
-            "div_yield": 3.77,
-            "payout": 34.0,
-            "perf_ytd": 40.2,
-            "perf_1y": 59.5,
-            "mcap": "3.0B"
-          },
-          {
-            "ticker": "ANDG",
-            "name": "ANDERSEN GROUP INC. CLASS A CO",
-            "buffett": 83.0,
-            "vol": 57.5,
-            "roe": 458.7,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 106.8,
-            "mcap": "1.1B"
-          },
-          {
-            "ticker": "PARR",
-            "name": "PAR PACIFIC HOLDINGS INC.",
-            "buffett": 83.0,
-            "vol": 52.8,
-            "roe": 26.8,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 89.7,
-            "perf_1y": 49.2,
-            "mcap": "3.3B"
-          },
-          {
-            "ticker": "OCANF",
-            "name": "OCEANAGOLD CORPORATION",
-            "buffett": 83.0,
-            "vol": 51.7,
-            "roe": 30.1,
-            "div_yield": 0.89,
-            "payout": 4.0,
-            "perf_ytd": -4.5,
-            "perf_1y": 8.3,
-            "mcap": "6.1B"
-          },
-          {
-            "ticker": "AU",
-            "name": "ANGLOGOLD ASHANTI PLC",
-            "buffett": 83.0,
-            "vol": 52.4,
-            "roe": 34.5,
-            "div_yield": 3.47,
-            "payout": 59.0,
-            "perf_ytd": -2.8,
-            "perf_1y": -0.8,
-            "mcap": "41.9B"
-          },
-          {
-            "ticker": "EVER",
-            "name": "EVERQUOTE INC.",
-            "buffett": 83.0,
-            "vol": 65.2,
-            "roe": 53.2,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 6.7,
-            "perf_1y": 4.8,
-            "mcap": "1.0B"
-          },
-          {
-            "ticker": "EDR",
-            "name": "EDREAMS ODIGEO S.A.",
-            "buffett": 83.0,
-            "vol": 50.4,
-            "roe": 21.0,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": 4.4,
-            "perf_1y": 9.2,
-            "mcap": "425.5M"
+            "perf_1y": -1.1,
+            "mcap": "175.1B"
           }
         ]
       },
       "quality_premium": {
-        "count": 2887,
+        "count": 3086,
         "criteria": {
           "vol_max": 35,
           "roe_min": 15,
@@ -1780,148 +1496,213 @@
         },
         "top_10": [
           {
+            "ticker": "AIT",
+            "name": "APPLIED INDUSTRIAL TECHNOLOGIE",
+            "buffett": 100.0,
+            "vol": 30.2,
+            "roe": 22.4,
+            "div_yield": 0.72,
+            "payout": 18.0,
+            "perf_1y": 9.1,
+            "mcap": "10.7B"
+          },
+          {
             "ticker": "ALLE",
             "name": "ALLEGION PLC",
             "buffett": 100.0,
-            "vol": 25.8,
+            "vol": 25.4,
             "roe": 36.1,
-            "div_yield": 0.86,
+            "div_yield": 1.22,
             "payout": 27.0,
-            "perf_ytd": 20.8,
-            "perf_1y": 17.3,
-            "mcap": "16.3B"
+            "perf_1y": 11.8,
+            "mcap": "15.4B"
           },
           {
             "ticker": "FHI",
             "name": "FEDERATED HERMES INC.",
             "buffett": 100.0,
-            "vol": 23.0,
+            "vol": 23.1,
             "roe": 34.3,
-            "div_yield": 2.35,
+            "div_yield": 2.52,
             "payout": 26.0,
-            "perf_ytd": 21.1,
-            "perf_1y": 24.6,
-            "mcap": "4.5B"
+            "perf_1y": 10.6,
+            "mcap": "4.4B"
+          },
+          {
+            "ticker": "ACN",
+            "name": "ACCENTURE PLC CLASS A",
+            "buffett": 100.0,
+            "vol": 37.0,
+            "roe": 26.0,
+            "div_yield": 2.12,
+            "payout": 47.0,
+            "perf_1y": -13.3,
+            "mcap": "136.4B"
           },
           {
             "ticker": "TT",
             "name": "TRANE TECHNOLOGIES PLC",
             "buffett": 100.0,
-            "vol": 27.6,
+            "vol": 27.9,
             "roe": 36.5,
-            "div_yield": 0.75,
+            "div_yield": 1.1,
             "payout": 28.0,
-            "perf_ytd": 8.5,
-            "perf_1y": 3.2,
-            "mcap": "91.2B"
+            "perf_1y": -2.9,
+            "mcap": "85.9B"
+          },
+          {
+            "ticker": "TTC",
+            "name": "THE TORO COMPANY",
+            "buffett": 100.0,
+            "vol": 28.3,
+            "roe": 27.6,
+            "div_yield": 1.78,
+            "payout": 39.0,
+            "perf_1y": 11.9,
+            "mcap": "8.6B"
+          },
+          {
+            "ticker": "YETI",
+            "name": "FNCL SERIES 2007 OTHER FLOATIN",
+            "buffett": 100.0,
+            "vol": 44.0,
+            "roe": 23.8,
+            "div_yield": 0.0,
+            "payout": 0.0,
+            "perf_1y": -30.2,
+            "mcap": "2.3B"
+          },
+          {
+            "ticker": "YELP",
+            "name": "YELP INC.",
+            "buffett": 100.0,
+            "vol": 38.0,
+            "roe": 20.0,
+            "div_yield": 0.0,
+            "payout": 0.0,
+            "perf_1y": -41.6,
+            "mcap": "994.0M"
           },
           {
             "ticker": "RPM",
             "name": "RPM INTERNATIONAL INC.",
             "buffett": 100.0,
-            "vol": 26.5,
+            "vol": 26.7,
             "roe": 21.4,
-            "div_yield": 2.01,
+            "div_yield": 2.23,
             "payout": 40.0,
-            "perf_ytd": 4.6,
-            "perf_1y": 2.7,
-            "mcap": "13.5B"
+            "perf_1y": -6.7,
+            "mcap": "12.9B"
           },
           {
             "ticker": "ALV",
             "name": "AUTOLIV, INC.",
             "buffett": 100.0,
-            "vol": 28.9,
+            "vol": 29.0,
             "roe": 30.2,
-            "div_yield": 2.99,
+            "div_yield": 3.07,
             "payout": 42.0,
-            "perf_ytd": 1.6,
-            "perf_1y": 0.7,
-            "mcap": "8.5B"
+            "perf_1y": -2.3,
+            "mcap": "8.6B"
+          },
+          {
+            "ticker": "RLI",
+            "name": "RLI CORP.",
+            "buffett": 100.0,
+            "vol": 23.6,
+            "roe": 24.4,
+            "div_yield": 1.03,
+            "payout": 16.0,
+            "perf_1y": -3.7,
+            "mcap": "5.7B"
           },
           {
             "ticker": "KNSL",
             "name": "KINSALE CAPITAL GROUP INC.",
             "buffett": 100.0,
-            "vol": 37.8,
+            "vol": 37.5,
             "roe": 29.2,
-            "div_yield": 0.24,
+            "div_yield": 0.25,
             "payout": 4.0,
-            "perf_ytd": 5.2,
-            "perf_1y": 9.9,
-            "mcap": "9.3B"
+            "perf_1y": 2.3,
+            "mcap": "9.1B"
           },
           {
             "ticker": "SCCO",
             "name": "SOUTHERN COPPER CORPORATION",
             "buffett": 100.0,
-            "vol": 44.4,
+            "vol": 44.3,
             "roe": 42.8,
-            "div_yield": 1.99,
+            "div_yield": 2.88,
             "payout": 52.0,
-            "perf_ytd": 10.8,
-            "perf_1y": 14.7,
-            "mcap": "127.0B"
+            "perf_1y": 4.4,
+            "mcap": "120.2B"
+          },
+          {
+            "ticker": "EXPD",
+            "name": "EXPEDITORS INTERNATIONAL OF WA",
+            "buffett": 100.0,
+            "vol": 26.4,
+            "roe": 35.4,
+            "div_yield": 0.8,
+            "payout": 20.0,
+            "perf_1y": 35.6,
+            "mcap": "26.2B"
           },
           {
             "ticker": "EPAC",
             "name": "ENERPAC TOOL GROUP CORP.",
             "buffett": 100.0,
-            "vol": 30.6,
-            "roe": 22.5,
-            "div_yield": 0.11,
+            "vol": 30.9,
+            "roe": 20.2,
+            "div_yield": 0.12,
             "payout": 2.0,
-            "perf_ytd": -2.4,
-            "perf_1y": -0.8,
-            "mcap": "2.0B"
+            "perf_1y": -17.7,
+            "mcap": "1.7B"
           },
           {
             "ticker": "EME",
             "name": "EMCOR GROUP, INC.",
             "buffett": 100.0,
-            "vol": 41.0,
+            "vol": 41.3,
             "roe": 38.5,
             "div_yield": 0.24,
             "payout": 4.0,
-            "perf_ytd": 9.5,
-            "perf_1y": 9.4,
-            "mcap": "29.3B"
+            "perf_1y": 8.9,
+            "mcap": "30.3B"
           },
           {
             "ticker": "AOS",
             "name": "A. O. SMITH CORPORATION",
             "buffett": 100.0,
-            "vol": 25.6,
+            "vol": 25.8,
             "roe": 29.2,
-            "div_yield": 2.18,
+            "div_yield": 2.44,
             "payout": 40.0,
-            "perf_ytd": 0.1,
-            "perf_1y": -0.5,
-            "mcap": "9.0B"
+            "perf_1y": -11.6,
+            "mcap": "8.0B"
           },
           {
             "ticker": "UHS",
             "name": "UNIVERSAL HEALTH SERVICES, INC",
             "buffett": 100.0,
-            "vol": 32.5,
+            "vol": 32.3,
             "roe": 21.3,
-            "div_yield": 0.34,
+            "div_yield": 0.41,
             "payout": 3.0,
-            "perf_ytd": -18.3,
-            "perf_1y": -22.6,
-            "mcap": "10.8B"
+            "perf_1y": -13.4,
+            "mcap": "11.4B"
           },
           {
             "ticker": "HLI",
             "name": "HOULIHAN LOKEY INC.",
             "buffett": 100.0,
-            "vol": 28.2,
+            "vol": 28.3,
             "roe": 18.3,
-            "div_yield": 1.93,
+            "div_yield": 2.17,
             "payout": 44.0,
-            "perf_ytd": -19.6,
-            "perf_1y": -20.7,
-            "mcap": "9.7B"
+            "perf_1y": -29.4,
+            "mcap": "8.9B"
           },
           {
             "ticker": "PAYC",
@@ -1929,459 +1710,159 @@
             "buffett": 100.0,
             "vol": 40.0,
             "roe": 27.4,
-            "div_yield": 0.58,
+            "div_yield": 0.6,
             "payout": 14.0,
-            "perf_ytd": 61.1,
-            "perf_1y": 56.0,
-            "mcap": "11.6B"
-          },
-          {
-            "ticker": "PJT",
-            "name": "PJT PARTNERS INC.",
-            "buffett": 100.0,
-            "vol": 32.2,
-            "roe": 32.4,
-            "div_yield": 0.52,
-            "payout": 14.0,
-            "perf_ytd": -12.9,
-            "perf_1y": -13.7,
-            "mcap": "5.6B"
-          },
-          {
-            "ticker": "GGG",
-            "name": "GRACO INC.",
-            "buffett": 100.0,
-            "vol": 22.6,
-            "roe": 19.9,
-            "div_yield": 1.62,
-            "payout": 37.0,
-            "perf_ytd": -11.1,
-            "perf_1y": -12.2,
-            "mcap": "11.7B"
-          },
-          {
-            "ticker": "CF",
-            "name": "CF INDUSTRIES HOLDINGS, INC.",
-            "buffett": 100.0,
-            "vol": 35.2,
-            "roe": 23.4,
-            "div_yield": 1.83,
-            "payout": 15.0,
-            "perf_ytd": 55.6,
-            "perf_1y": 51.7,
-            "mcap": "17.6B"
-          },
-          {
-            "ticker": "WSM",
-            "name": "WILLIAMS-SONOMA, INC.",
-            "buffett": 100.0,
-            "vol": 43.4,
-            "roe": 51.5,
-            "div_yield": 1.52,
-            "payout": 29.0,
-            "perf_ytd": 8.2,
-            "perf_1y": 8.4,
-            "mcap": "24.2B"
-          },
-          {
-            "ticker": "AYI",
-            "name": "ACUITY BRANDS INC.",
-            "buffett": 100.0,
-            "vol": 33.4,
-            "roe": 15.5,
-            "div_yield": 0.24,
-            "payout": 4.0,
-            "perf_ytd": -8.1,
-            "perf_1y": -10.5,
-            "mcap": "9.4B"
-          },
-          {
-            "ticker": "SNA",
-            "name": "SNAP-ON INC.",
-            "buffett": 100.0,
-            "vol": 22.6,
-            "roe": 18.3,
-            "div_yield": 2.79,
-            "payout": 51.0,
-            "perf_ytd": 4.7,
-            "perf_1y": 4.8,
-            "mcap": "18.3B"
-          },
-          {
-            "ticker": "DCI",
-            "name": "DONALDSON COMPANY, INC.",
-            "buffett": 100.0,
-            "vol": 23.8,
-            "roe": 24.9,
-            "div_yield": 1.39,
-            "payout": 31.0,
-            "perf_ytd": 0.8,
-            "perf_1y": 2.0,
-            "mcap": "10.3B"
-          }
-        ]
-      },
-      "recovery": {
-        "count": 642,
-        "criteria": {
-          "vol_min": 35,
-          "perf_ytd_max": -10
-        },
-        "top_10": [
-          {
-            "ticker": "YETI",
-            "name": "FNCL SERIES 2007 OTHER FLOATIN",
-            "buffett": 100.0,
-            "vol": 44.1,
-            "roe": 23.8,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -16.2,
-            "perf_1y": -14.2,
-            "mcap": "2.7B"
-          },
-          {
-            "ticker": "YELP",
-            "name": "YELP INC.",
-            "buffett": 100.0,
-            "vol": 37.6,
-            "roe": 20.0,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -36.4,
-            "perf_1y": -35.8,
-            "mcap": "1.1B"
-          },
-          {
-            "ticker": "DECK",
-            "name": "DECKERS OUTDOOR CORPORATION",
-            "buffett": 100.0,
-            "vol": 46.2,
-            "roe": 40.9,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -22.5,
-            "perf_1y": -15.4,
-            "mcap": "10.8B"
-          },
-          {
-            "ticker": "NSSC",
-            "name": "NAPCO SECURITY TECHNOLOGIES, I",
-            "buffett": 100.0,
-            "vol": 47.3,
-            "roe": 23.9,
-            "div_yield": 1.92,
-            "payout": 50.0,
-            "perf_ytd": -23.9,
-            "perf_1y": -22.6,
-            "mcap": "1.1B"
-          },
-          {
-            "ticker": "ADBE",
-            "name": "ADOBE INC.",
-            "buffett": 100.0,
-            "vol": 37.1,
-            "roe": 55.4,
-            "div_yield": 0.01,
-            "payout": 0.0,
-            "perf_ytd": -37.5,
-            "perf_1y": -33.1,
-            "mcap": "86.8B"
-          },
-          {
-            "ticker": "DLO",
-            "name": "DLOCAL LIMITED",
-            "buffett": 100.0,
-            "vol": 54.5,
-            "roe": 37.2,
-            "div_yield": 2.94,
-            "payout": 26.0,
-            "perf_ytd": -13.5,
-            "perf_1y": -9.2,
-            "mcap": "3.6B"
-          },
-          {
-            "ticker": "IDCC",
-            "name": "INTERDIGITAL, INC.",
-            "buffett": 100.0,
-            "vol": 39.2,
-            "roe": 41.5,
-            "div_yield": 1.06,
-            "payout": 31.0,
-            "perf_ytd": -15.9,
-            "perf_1y": -21.6,
-            "mcap": "6.7B"
-          },
-          {
-            "ticker": "NTES",
-            "name": "NETEASE, INC",
-            "buffett": 100.0,
-            "vol": 38.8,
-            "roe": 21.3,
-            "div_yield": 2.21,
-            "payout": 40.0,
-            "perf_ytd": -24.2,
-            "perf_1y": -26.0,
-            "mcap": "66.8B"
-          },
-          {
-            "ticker": "FLSP",
-            "name": "FLOWSPARKS",
-            "buffett": 100.0,
-            "vol": 57.8,
-            "roe": 25.5,
-            "div_yield": 5.0,
-            "payout": 90.0,
-            "perf_ytd": -27.0,
-            "perf_1y": -11.5,
-            "mcap": "42.7M"
-          },
-          {
-            "ticker": "MONC",
-            "name": "MONCLER S.P.A.",
-            "buffett": 100.0,
-            "vol": 41.5,
-            "roe": 16.9,
-            "div_yield": 3.53,
-            "payout": 60.0,
-            "perf_ytd": -28.1,
-            "perf_1y": -25.4,
-            "mcap": "14.4B"
-          },
-          {
-            "ticker": "NOVC",
-            "name": "NOVO NORDISK A/S",
-            "buffett": 100.0,
-            "vol": 44.9,
-            "roe": 72.0,
-            "div_yield": 29.13,
-            "payout": 91.0,
-            "perf_ytd": -13.0,
-            "perf_1y": -7.5,
-            "mcap": "131.5B"
-          },
-          {
-            "ticker": "FTK",
-            "name": "FLATEXDEGIRO SE",
-            "buffett": 100.0,
-            "vol": 38.6,
-            "roe": 19.5,
-            "div_yield": 0.16,
-            "payout": 16.0,
-            "perf_ytd": -30.2,
-            "perf_1y": -19.2,
-            "mcap": "2.6B"
-          },
-          {
-            "ticker": "EVD",
-            "name": "CTS EVENTIM AG & CO. KGAA",
-            "buffett": 100.0,
-            "vol": 36.1,
-            "roe": 25.1,
-            "div_yield": 2.17,
-            "payout": 46.0,
-            "perf_ytd": -15.4,
-            "perf_1y": -18.8,
-            "mcap": "6.2B"
-          },
-          {
-            "ticker": "NEM",
-            "name": "NEMETSCHEK SE",
-            "buffett": 100.0,
-            "vol": 38.8,
-            "roe": 23.1,
-            "div_yield": 1.23,
-            "payout": 33.0,
-            "perf_ytd": -40.4,
-            "perf_1y": -40.6,
-            "mcap": "6.4B"
-          },
-          {
-            "ticker": "4414",
-            "name": "FLECT CO., LTD.",
-            "buffett": 100.0,
-            "vol": 36.8,
-            "roe": 27.6,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -44.0,
-            "perf_1y": -36.9,
-            "mcap": "10.4B"
-          },
-          {
-            "ticker": "145020",
-            "name": "HUGEL INC.",
-            "buffett": 100.0,
-            "vol": 52.5,
-            "roe": 16.1,
-            "payout": 0.0,
-            "perf_ytd": -14.3,
-            "perf_1y": -8.3,
-            "mcap": "2.3T"
-          },
-          {
-            "ticker": "8390",
-            "name": "JIIN YEEH DING ENTERPRISES COR",
-            "buffett": 100.0,
-            "vol": 39.9,
-            "roe": 17.9,
-            "div_yield": 5.71,
-            "payout": 41.0,
-            "perf_ytd": -26.4,
-            "perf_1y": -19.6,
-            "mcap": "6.8B"
-          },
-          {
-            "ticker": "1477",
-            "name": "MAKALOT INDUSTRIAL CO., LTD.",
-            "buffett": 100.0,
-            "vol": 35.5,
-            "roe": 25.4,
-            "div_yield": 11.22,
-            "payout": 100.0,
-            "perf_ytd": -13.5,
-            "perf_1y": -19.3,
-            "mcap": "60.1B"
-          },
-          {
-            "ticker": "2745",
-            "name": "LIFE TRAVEL & TOURIST SERVICE ",
-            "buffett": 100.0,
-            "vol": 43.7,
-            "roe": 37.1,
-            "div_yield": 10.03,
-            "payout": 83.0,
-            "perf_ytd": -28.8,
-            "perf_1y": -33.8,
-            "mcap": "2.6B"
-          },
-          {
-            "ticker": "BOOT",
-            "name": "BOOT BARN HOLDINGS, INC.",
-            "buffett": 93.0,
-            "vol": 49.4,
-            "roe": 18.4,
-            "div_yield": 0.0,
-            "payout": 0.0,
-            "perf_ytd": -21.2,
-            "perf_1y": -30.9,
-            "mcap": "4.2B"
+            "perf_1y": 56.4,
+            "mcap": "11.2B"
           }
         ]
       },
       "rendement": {
-        "count": 264,
+        "count": 279,
         "criteria": {
           "vol_max": 28,
           "div_yield_min": 1.5
         },
         "top_10": [
           {
-            "ticker": "PG",
-            "name": "PROCTER & GAMBLE CO",
+            "ticker": "MAIN",
+            "name": "MAIN STREET CAPITAL CORPORATIO",
             "buffett": 100.0,
-            "vol": 18.5,
-            "roe": 30.3,
-            "div_yield": 2.46,
-            "payout": 65.0,
-            "perf_ytd": 22.7,
-            "perf_1y": 19.9,
-            "mcap": "400.9B"
+            "vol": 21.4,
+            "roe": 17.0,
+            "div_yield": 7.23,
+            "payout": 89.0,
+            "perf_1y": -0.1,
+            "mcap": "5.6B"
+          },
+          {
+            "ticker": "INGR",
+            "name": "INGREDION INC.",
+            "buffett": 100.0,
+            "vol": 20.4,
+            "roe": 17.8,
+            "div_yield": 3.81,
+            "payout": 37.0,
+            "perf_1y": -22.4,
+            "mcap": "5.4B"
           },
           {
             "ticker": "ADP",
             "name": "AUTOMATIC DATA PROCESSING INC.",
             "buffett": 100.0,
-            "vol": 21.7,
+            "vol": 21.8,
             "roe": 72.2,
-            "div_yield": 2.12,
+            "div_yield": 2.2,
             "payout": 60.0,
-            "perf_ytd": 24.4,
-            "perf_1y": 23.0,
-            "mcap": "126.3B"
+            "perf_1y": 22.4,
+            "mcap": "126.0B"
+          },
+          {
+            "ticker": "LOG",
+            "name": "LOGISTA INTEGRAL, S.A.",
+            "buffett": 100.0,
+            "vol": 18.3,
+            "roe": 43.6,
+            "div_yield": 5.15,
+            "payout": 95.0,
+            "perf_1y": 23.6,
+            "mcap": "4.9B"
           },
           {
             "ticker": "VIS",
             "name": "VISCOFAN SA",
             "buffett": 100.0,
-            "vol": 19.4,
+            "vol": 19.3,
             "roe": 16.9,
-            "div_yield": 5.92,
+            "div_yield": 5.96,
             "payout": 92.0,
-            "perf_ytd": 1.1,
-            "perf_1y": 3.0,
+            "perf_1y": -0.4,
             "mcap": "2.4B"
+          },
+          {
+            "ticker": "AENA",
+            "name": "AENA SME SA",
+            "buffett": 100.0,
+            "vol": 20.3,
+            "roe": 24.8,
+            "div_yield": 3.92,
+            "payout": 70.0,
+            "perf_1y": 11.8,
+            "mcap": "42.8B"
           },
           {
             "ticker": "PRG",
             "name": "PROCTER & GAMBLE CO",
             "buffett": 100.0,
-            "vol": 19.2,
+            "vol": 19.1,
             "roe": 30.3,
-            "div_yield": 2.3,
+            "div_yield": 2.43,
             "payout": 65.0,
-            "perf_ytd": 32.2,
-            "perf_1y": 30.3,
-            "mcap": "372.9B"
+            "perf_1y": 37.6,
+            "mcap": "380.3B"
+          },
+          {
+            "ticker": "CNP",
+            "name": "INGREDION INCORPORATED",
+            "buffett": 100.0,
+            "vol": 20.8,
+            "roe": 17.8,
+            "div_yield": 3.52,
+            "payout": 23.0
           },
           {
             "ticker": "4506",
             "name": "GFC LTD.",
             "buffett": 100.0,
-            "vol": 18.1,
+            "vol": 18.2,
             "roe": 20.3,
-            "div_yield": 4.77,
+            "div_yield": 4.84,
             "payout": 68.0,
-            "perf_ytd": -7.1,
-            "perf_1y": -9.8,
-            "mcap": "19.6B"
+            "perf_1y": -8.4,
+            "mcap": "19.4B"
           },
           {
             "ticker": "1580",
             "name": "SINMAG EQUIPMENT CORPORATION",
             "buffett": 100.0,
-            "vol": 18.4,
+            "vol": 18.2,
             "roe": 19.9,
-            "div_yield": 9.07,
+            "div_yield": 8.91,
             "payout": 78.0,
-            "perf_ytd": -30.3,
-            "perf_1y": -31.1,
+            "perf_1y": -29.6,
             "mcap": "4.7B"
           },
           {
             "ticker": "5287",
             "name": "ADDCN TECHNOLOGY CO., LTD.",
             "buffett": 100.0,
-            "vol": 12.8,
+            "vol": 13.0,
             "roe": 34.2,
-            "div_yield": 9.15,
+            "div_yield": 8.86,
             "payout": 78.0,
-            "perf_ytd": -23.9,
             "perf_1y": -24.6,
-            "mcap": "7.2B"
+            "mcap": "7.1B"
           },
           {
             "ticker": "8284",
             "name": "MITAKE INFORMATION CORPORATION",
             "buffett": 100.0,
-            "vol": 16.8,
+            "vol": 17.1,
             "roe": 16.2,
-            "div_yield": 6.41,
+            "div_yield": 6.03,
             "payout": 64.0,
-            "perf_ytd": -1.3,
-            "perf_1y": 0.7,
+            "perf_1y": 3.9,
             "mcap": "3.0B"
           },
           {
             "ticker": "4754",
             "name": "INTERNATIONAL CARBIDE TECHNOLO",
             "buffett": 100.0,
-            "vol": 19.6,
+            "vol": 19.7,
             "roe": 16.7,
-            "div_yield": 6.25,
+            "div_yield": 6.28,
             "payout": 65.0,
-            "perf_ytd": -4.4,
-            "perf_1y": -4.9,
+            "perf_1y": -6.3,
             "mcap": "1.1B"
           },
           {
@@ -2390,212 +1871,228 @@
             "buffett": 100.0,
             "vol": 16.8,
             "roe": 28.0,
-            "div_yield": 5.79,
+            "div_yield": 5.66,
             "payout": 73.0,
-            "perf_ytd": -3.5,
-            "perf_1y": -1.6,
+            "perf_1y": 0.7,
             "mcap": "5.4B"
           },
           {
             "ticker": "9930",
             "name": "CHC RESOURCES CORPORATION",
             "buffett": 100.0,
-            "vol": 17.2,
+            "vol": 17.3,
             "roe": 18.6,
-            "div_yield": 6.99,
+            "div_yield": 6.76,
             "payout": 93.0,
-            "perf_ytd": -18.6,
-            "perf_1y": -21.2,
-            "mcap": "14.2B"
+            "perf_1y": -16.1,
+            "mcap": "14.8B"
           },
           {
             "ticker": "9917",
             "name": "TAIWAN SECOM CO., LTD.",
             "buffett": 100.0,
-            "vol": 20.5,
+            "vol": 20.4,
             "roe": 22.1,
-            "div_yield": 5.48,
+            "div_yield": 4.91,
             "payout": 82.0,
-            "perf_ytd": 1.1,
-            "perf_1y": 1.6,
-            "mcap": "48.7B"
+            "perf_1y": 8.9,
+            "mcap": "49.0B"
           },
           {
             "ticker": "9911",
             "name": "TAIWAN SAKURA CORP.",
             "buffett": 100.0,
-            "vol": 17.6,
+            "vol": 17.7,
             "roe": 20.2,
-            "div_yield": 6.51,
+            "div_yield": 6.19,
             "payout": 77.0,
-            "perf_ytd": -8.2,
-            "perf_1y": -8.1,
-            "mcap": "16.9B"
+            "perf_1y": -2.6,
+            "mcap": "17.6B"
           },
           {
             "ticker": "2707",
             "name": "FORMOSA INTERNATIONAL HOTELS C",
             "buffett": 100.0,
-            "vol": 19.6,
+            "vol": 18.5,
             "roe": 31.6,
-            "div_yield": 6.48,
+            "div_yield": 6.53,
             "payout": 74.0,
-            "perf_ytd": -12.2,
-            "perf_1y": -12.4,
-            "mcap": "21.2B"
+            "perf_1y": -12.7,
+            "mcap": "20.8B"
           },
           {
             "ticker": "3130",
             "name": "104 CORPORATION",
             "buffett": 100.0,
-            "vol": 14.1,
+            "vol": 14.2,
             "roe": 28.7,
-            "div_yield": 7.17,
+            "div_yield": 6.68,
             "payout": 86.0,
-            "perf_ytd": -8.7,
-            "perf_1y": -9.5,
-            "mcap": "6.8B"
+            "perf_1y": -1.6,
+            "mcap": "7.3B"
           },
           {
             "ticker": "4105",
             "name": "TTY BIOPHARM COMPANY LIMITED",
             "buffett": 100.0,
-            "vol": 16.0,
+            "vol": 16.3,
             "roe": 21.3,
-            "div_yield": 5.58,
+            "div_yield": 4.85,
             "payout": 68.0,
-            "perf_ytd": -1.0,
-            "perf_1y": 1.8,
-            "mcap": "20.2B"
-          },
-          {
-            "ticker": "AFG",
-            "name": "AMERICAN FINANCIAL GROUP INC.",
-            "buffett": 93.0,
-            "vol": 20.6,
-            "roe": 18.1,
-            "div_yield": 2.26,
-            "payout": 29.0,
-            "perf_ytd": 13.7,
-            "perf_1y": 18.0,
-            "mcap": "13.2B"
-          },
-          {
-            "ticker": "PEP",
-            "name": "PEPSICO, INC.",
-            "buffett": 93.0,
-            "vol": 20.5,
-            "roe": 42.9,
-            "div_yield": 4.2,
-            "payout": 73.0,
-            "perf_ytd": -3.7,
-            "perf_1y": -6.7,
-            "mcap": "192.5B"
-          },
-          {
-            "ticker": "CHT",
-            "name": "CHUNGHWA TELECOM CO., LTD",
-            "buffett": 93.0,
-            "vol": 14.4,
-            "roe": 10.2,
-            "div_yield": 3.36,
-            "payout": 93.0,
-            "perf_ytd": 18.0,
-            "perf_1y": 18.8,
-            "mcap": "38.2B"
-          },
-          {
-            "ticker": "UNA",
-            "name": "UNILEVER PLC",
-            "buffett": 93.0,
-            "vol": 18.8,
-            "roe": 49.9,
-            "div_yield": 3.04,
-            "payout": 46.0,
-            "perf_ytd": 10.2,
-            "perf_1y": 10.6,
-            "mcap": "130.3B"
+            "perf_1y": 12.6,
+            "mcap": "23.0B"
           }
         ]
       },
       "value_dividend": {
-        "count": 2304,
+        "count": 2510,
         "criteria": {
           "vol_max": 30,
           "roe_min": 8
         },
         "top_10": [
           {
+            "ticker": "TEL",
+            "name": "TE CONNECTIVITY PLC",
+            "buffett": 100.0,
+            "vol": 30.3,
+            "roe": 24.6,
+            "div_yield": 1.44,
+            "payout": 27.0,
+            "perf_1y": -8.4,
+            "mcap": "63.2B"
+          },
+          {
+            "ticker": "FDS",
+            "name": "FACTSET RESEARCH SYSTEMS INC.",
+            "buffett": 100.0,
+            "vol": 34.5,
+            "roe": 25.5,
+            "div_yield": 1.48,
+            "payout": 31.0,
+            "perf_1y": 6.4,
+            "mcap": "10.9B"
+          },
+          {
             "ticker": "RMD",
             "name": "RESMED INC.",
             "buffett": 100.0,
-            "vol": 31.6,
+            "vol": 31.5,
             "roe": 24.3,
-            "div_yield": 1.05,
+            "div_yield": 1.06,
             "payout": 22.0,
-            "perf_ytd": -0.5,
-            "perf_1y": -4.7,
-            "mcap": "33.1B"
+            "perf_1y": -2.3,
+            "mcap": "34.2B"
           },
           {
             "ticker": "APAM",
             "name": "ARTISAN PARTNERS ASSET MANAGEM",
             "buffett": 100.0,
-            "vol": 30.1,
+            "vol": 30.0,
             "roe": 49.3,
-            "div_yield": 8.47,
+            "div_yield": 10.44,
             "payout": 81.0,
-            "perf_ytd": -10.7,
-            "perf_1y": -14.4,
-            "mcap": "2.6B"
+            "perf_1y": -25.3,
+            "mcap": "2.3B"
+          },
+          {
+            "ticker": "MWA",
+            "name": "MUELLER WATER PRODUCTS INC.",
+            "buffett": 100.0,
+            "vol": 30.1,
+            "roe": 20.8,
+            "div_yield": 1.34,
+            "payout": 20.0,
+            "perf_1y": -10.6,
+            "mcap": "3.5B"
           },
           {
             "ticker": "BKE",
             "name": "BUCKLE INC.",
             "buffett": 100.0,
-            "vol": 32.4,
+            "vol": 32.5,
             "roe": 49.4,
-            "div_yield": 3.43,
+            "div_yield": 3.64,
             "payout": 32.0,
-            "perf_ytd": -23.6,
-            "perf_1y": -28.9,
-            "mcap": "2.1B"
+            "perf_1y": -28.4,
+            "mcap": "2.0B"
           },
           {
             "ticker": "WSO",
             "name": "WATSCO INC.",
             "buffett": 100.0,
-            "vol": 32.3,
+            "vol": 32.4,
             "roe": 18.7,
-            "div_yield": 4.1,
+            "div_yield": 4.75,
             "payout": 110.0,
-            "perf_ytd": -6.7,
-            "perf_1y": -11.6,
-            "mcap": "13.0B"
+            "perf_1y": -20.9,
+            "mcap": "11.8B"
           },
           {
             "ticker": "MLI",
             "name": "MUELLER INDUSTRIES INC.",
             "buffett": 100.0,
-            "vol": 32.6,
+            "vol": 32.5,
             "roe": 25.6,
-            "div_yield": 2.11,
+            "div_yield": 1.03,
             "payout": 17.0,
-            "perf_ytd": -7.3,
-            "perf_1y": -4.6,
-            "mcap": "11.6B"
+            "perf_1y": -12.3,
+            "mcap": "11.4B"
           },
           {
             "ticker": "G",
             "name": "GENPACT LTD.",
             "buffett": 100.0,
-            "vol": 33.1,
+            "vol": 33.2,
             "roe": 22.4,
-            "div_yield": 1.23,
+            "div_yield": 1.73,
             "payout": 21.0,
-            "perf_ytd": -2.3,
-            "perf_1y": 1.1,
-            "mcap": "7.6B"
+            "perf_1y": -8.1,
+            "mcap": "7.2B"
+          },
+          {
+            "ticker": "PNR",
+            "name": "PENTAIR PLC",
+            "buffett": 100.0,
+            "vol": 30.4,
+            "roe": 17.6,
+            "div_yield": 1.69,
+            "payout": 29.0,
+            "perf_1y": -39.5,
+            "mcap": "10.6B"
+          },
+          {
+            "ticker": "CTSH",
+            "name": "COGNIZANT TECHNOLOGY SOLUTIONS",
+            "buffett": 100.0,
+            "vol": 31.8,
+            "roe": 15.2,
+            "div_yield": 2.14,
+            "payout": 24.0,
+            "perf_1y": -26.8,
+            "mcap": "27.5B"
+          },
+          {
+            "ticker": "DOX",
+            "name": "AMDOCS LIMITED",
+            "buffett": 100.0,
+            "vol": 31.3,
+            "roe": 14.7,
+            "div_yield": 3.65,
+            "payout": 48.0,
+            "perf_1y": -42.4,
+            "mcap": "4.8B"
+          },
+          {
+            "ticker": "BKR",
+            "name": "BAKER HUGHES COMPANY",
+            "buffett": 100.0,
+            "vol": 33.4,
+            "roe": 14.6,
+            "div_yield": 1.92,
+            "payout": 32.0,
+            "perf_1y": 3.8,
+            "mcap": "48.4B"
           },
           {
             "ticker": "INFY",
@@ -2603,158 +2100,74 @@
             "buffett": 100.0,
             "vol": 31.7,
             "roe": 31.4,
-            "div_yield": 4.0,
+            "div_yield": 4.34,
             "payout": 65.0,
-            "perf_ytd": -27.3,
-            "perf_1y": -29.2,
-            "mcap": "52.5B"
+            "perf_1y": -33.9,
+            "mcap": "48.0B"
           },
           {
             "ticker": "CAP",
             "name": "CAPGEMINI SE",
             "buffett": 100.0,
-            "vol": 32.6,
+            "vol": 32.7,
             "roe": 13.7,
-            "div_yield": 2.66,
+            "div_yield": 2.59,
             "payout": 43.0,
-            "perf_ytd": -10.1,
-            "perf_1y": -13.2,
-            "mcap": "20.0B"
+            "perf_1y": -10.8,
+            "mcap": "21.4B"
           },
           {
             "ticker": "SU",
             "name": "SCHNEIDER ELECTRIC SE",
             "buffett": 100.0,
-            "vol": 32.3,
+            "vol": 32.4,
             "roe": 15.6,
-            "div_yield": 1.82,
+            "div_yield": 1.77,
             "payout": 50.0,
-            "perf_ytd": -1.5,
-            "perf_1y": -1.3,
-            "mcap": "132.4B"
+            "perf_1y": -2.7,
+            "mcap": "139.2B"
+          },
+          {
+            "ticker": "OMER",
+            "name": "OMER S.P.A.",
+            "buffett": 100.0,
+            "roe": 14.7,
+            "div_yield": 1.67,
+            "payout": 41.0,
+            "mcap": "111.7M"
           },
           {
             "ticker": "ALFA",
             "name": "ALFA LAVAL AB",
             "buffett": 100.0,
-            "vol": 30.8,
+            "vol": 30.7,
             "roe": 19.4,
-            "div_yield": 5.26,
+            "div_yield": 5.31,
             "payout": 46.0,
-            "perf_ytd": -19.3,
-            "perf_1y": -23.0,
+            "perf_1y": -18.9,
             "mcap": "2.0B"
           },
           {
             "ticker": "ALFA",
             "name": "ALFA FINANCIAL SOFTWARE HOLDIN",
             "buffett": 100.0,
-            "vol": 30.8,
+            "vol": 30.7,
             "roe": 61.5,
-            "div_yield": 6.49,
+            "div_yield": 6.51,
             "payout": 16.0,
-            "perf_ytd": -19.3,
-            "perf_1y": -23.0,
-            "mcap": "497.0M"
+            "perf_1y": -18.9,
+            "mcap": "503.0M"
           },
           {
-            "ticker": "5105",
-            "name": "TOYO TIRE CORPORATION",
+            "ticker": "TEP",
+            "name": "TELECOM PLUS PLC",
             "buffett": 100.0,
-            "roe": 14.7,
-            "div_yield": 2.51,
-            "payout": 34.0,
-            "mcap": "661.3B"
-          },
-          {
-            "ticker": "1571",
-            "name": "XIN POINT HOLDINGS LIMITED",
-            "buffett": 100.0,
-            "roe": 14.7,
-            "div_yield": 11.83,
-            "payout": 89.0,
-            "mcap": "3.8B"
-          },
-          {
-            "ticker": "1890",
-            "name": "CHINA KEPEI EDUCATION GROUP LT",
-            "buffett": 100.0,
-            "roe": 13.9,
-            "div_yield": 8.96,
-            "payout": 34.0,
-            "mcap": "2.9B"
-          },
-          {
-            "ticker": "6121",
-            "name": "SIMPLO TECHNOLOGY CO., LTD.",
-            "buffett": 100.0,
-            "vol": 34.5,
-            "roe": 16.0,
-            "div_yield": 7.79,
-            "payout": 69.0,
-            "perf_ytd": -22.0,
-            "perf_1y": -17.4,
-            "mcap": "53.3B"
-          },
-          {
-            "ticker": "1476",
-            "name": "ECLAT TEXTILE COMPANY LTD.",
-            "buffett": 100.0,
-            "vol": 34.9,
-            "roe": 18.8,
-            "div_yield": 4.11,
+            "vol": 32.1,
+            "roe": 31.1,
+            "div_yield": 3.07,
             "payout": 61.0,
-            "perf_ytd": -5.1,
-            "perf_1y": -16.4,
-            "mcap": "100.0B"
-          },
-          {
-            "ticker": "6625",
-            "name": "B'IN LIVE CO., LTD.",
-            "buffett": 100.0,
-            "vol": 34.8,
-            "roe": 35.4,
-            "div_yield": 7.73,
-            "payout": 57.0,
-            "perf_ytd": -20.4,
-            "perf_1y": -27.6,
-            "mcap": "3.8B"
-          },
-          {
-            "ticker": "6741",
-            "name": "91APP, INC.",
-            "buffett": 100.0,
-            "vol": 33.0,
-            "roe": 15.8,
-            "div_yield": 5.31,
-            "payout": 43.0,
-            "perf_ytd": -47.7,
-            "perf_1y": -46.7,
-            "mcap": "4.7B"
-          },
-          {
-            "ticker": "2420",
-            "name": "ZIPPY TECHNOLOGY CORP.",
-            "buffett": 100.0,
-            "vol": 31.1,
-            "roe": 15.0,
-            "div_yield": 6.28,
-            "payout": 62.0,
-            "perf_ytd": -5.5,
-            "perf_1y": -2.1,
-            "mcap": "7.5B"
-          },
-          {
-            "ticker": "TEL",
-            "name": "TE CONNECTIVITY PLC",
-            "buffett": 93.0,
-            "vol": 30.1,
-            "roe": 14.6,
-            "div_yield": 1.41,
-            "payout": 27.0,
-            "perf_ytd": -4.8,
-            "perf_1y": -6.2,
-            "mcap": "62.0B"
+            "perf_1y": -39.2,
+            "mcap": "615.5M"
           }
         ]
       }
@@ -2764,8 +2177,8 @@
         "ter_max": 1.0,
         "perf_1y_min": 0
       },
-      "total": 670,
-      "passed": 660,
+      "total": 671,
+      "passed": 658,
       "top_20": [
         {
           "ticker": "STEC",
@@ -2781,9 +2194,9 @@
           "name": "Invesco S&P 500 UCITS ETF Dist",
           "ter": 0.0,
           "aum": "52.4B",
-          "perf_ytd": 16.0,
-          "perf_1y": 14.3,
-          "vol": 19.3
+          "perf_ytd": 19.7,
+          "perf_1y": 18.3,
+          "vol": 19.5
         },
         {
           "ticker": "CNDX",
@@ -2808,72 +2221,108 @@
           "name": "Amundi Core MSCI World UCITS ETF Di",
           "ter": 0.0,
           "aum": "17.4B",
-          "perf_ytd": 15.0,
-          "perf_1y": 14.7,
-          "vol": 18.5
+          "perf_ytd": 18.3,
+          "perf_1y": 16.9,
+          "vol": 18.7
+        },
+        {
+          "ticker": "UETW",
+          "name": "UBS ETF (IE) MSCI World UCITS ETF (",
+          "ter": 0.0,
+          "aum": "17.3B",
+          "perf_ytd": 20.1,
+          "perf_1y": 18.5,
+          "vol": 18.4
         },
         {
           "ticker": "H41H",
           "name": "HSBC MSCI World UCITS ETF EUR Hedge",
           "ter": 0.0,
           "aum": "17.2B",
-          "perf_ytd": 7.7,
-          "perf_1y": 7.9,
-          "vol": 13.5
+          "perf_ytd": 8.7,
+          "perf_1y": 7.6,
+          "vol": 13.7
         },
         {
           "ticker": "H4ZJ",
           "name": "HSBC MSCI World UCITS ETF",
           "ter": 0.0,
           "aum": "17.2B",
-          "perf_ytd": 15.1,
-          "perf_1y": 14.7,
-          "vol": 13.8
+          "perf_ytd": 18.4,
+          "perf_1y": 16.9,
+          "vol": 14.0
         },
         {
           "ticker": "H4ZY",
           "name": "HSBC MSCI World UCITS ETF USD (Acc)",
           "ter": 0.0,
           "aum": "17.2B",
-          "perf_ytd": 16.5,
-          "perf_1y": 16.1,
-          "vol": 13.8
+          "perf_ytd": 19.8,
+          "perf_1y": 18.3,
+          "vol": 14.0
         },
         {
           "ticker": "XDEE",
           "name": "Xtrackers S&P 500 Equal Weight UCIT",
           "ter": 0.0,
           "aum": "15.3B",
-          "perf_ytd": 13.6,
-          "perf_1y": 13.9,
-          "vol": 13.0
+          "perf_ytd": 12.4,
+          "perf_1y": 11.4,
+          "vol": 13.1
         },
         {
           "ticker": "JUIE",
           "name": "JPMorgan US Research Enhanced Index",
           "ter": 0.0,
           "aum": "13.0B",
-          "perf_ytd": 15.6,
-          "perf_1y": 14.4,
+          "perf_ytd": 19.6,
+          "perf_1y": 18.3,
           "vol": NaN
         },
         {
           "ticker": "AE5A",
           "name": "Amundi Core MSCI Emerging Markets S",
           "ter": 0.0,
-          "aum": "11.7B",
-          "perf_ytd": 16.1,
-          "perf_1y": 16.6,
+          "aum": "11.9B",
+          "perf_ytd": 12.8,
+          "perf_1y": 10.7,
+          "vol": 19.8
+        },
+        {
+          "ticker": "VDEV",
+          "name": "Vanguard FTSE Developed World UCITS",
+          "ter": 0.0,
+          "aum": "11.4B",
+          "perf_ytd": NaN,
+          "perf_1y": NaN,
+          "vol": NaN
+        },
+        {
+          "ticker": "EUNM",
+          "name": "iShares MSCI EM UCITS ETF USD (Acc)",
+          "ter": 0.0,
+          "aum": "10.2B",
+          "perf_ytd": 15.6,
+          "perf_1y": 13.7,
           "vol": 19.6
         },
         {
           "ticker": "IMID",
           "name": "SSgA SPDR ETFs Europe I Public Limi",
           "ter": 0.0,
-          "aum": "9.6B",
+          "aum": "10.0B",
           "perf_ytd": NaN,
           "perf_1y": NaN,
           "vol": NaN
+        },
+        {
+          "ticker": "10AI",
+          "name": "Amundi Core MSCI Europe UCITS ETF D",
+          "ter": 0.0,
+          "aum": "8.3B",
+          "perf_ytd": 11.8,
+          "perf_1y": 10.5,
+          "vol": 13.2
         },
         {
           "ticker": "CEMU",
@@ -2885,67 +2334,31 @@
           "vol": NaN
         },
         {
-          "ticker": "EXCD",
-          "name": "iShares MSCI EM ex-China UCITS ETF ",
+          "ticker": "XDDA",
+          "name": "Xtrackers DAX UCITS ETF 1D",
           "ter": 0.0,
-          "aum": "6.3B",
-          "perf_ytd": NaN,
-          "perf_1y": NaN,
-          "vol": NaN
+          "aum": "7.1B",
+          "perf_ytd": 5.7,
+          "perf_1y": 4.2,
+          "vol": 16.0
         },
         {
-          "ticker": "VDEM",
-          "name": "Vanguard Funds Public Limited Compa",
+          "ticker": "IS3Q",
+          "name": "iShares Edge MSCI World Quality Fac",
           "ter": 0.0,
-          "aum": "5.8B",
-          "perf_ytd": NaN,
-          "perf_1y": NaN,
-          "vol": NaN
+          "aum": "6.5B",
+          "perf_ytd": 21.0,
+          "perf_1y": 19.0,
+          "vol": 13.3
         },
         {
-          "ticker": "XSX7",
-          "name": "Xtrackers Stoxx Europe 600 UCITS ET",
+          "ticker": "S6DW",
+          "name": "iShares MSCI World Screened UCITS E",
           "ter": 0.0,
-          "aum": "5.8B",
-          "perf_ytd": 10.2,
-          "perf_1y": 13.6,
-          "vol": 13.1
-        },
-        {
-          "ticker": "EDMW",
-          "name": "iShares MSCI World ESG Enhanced CTB",
-          "ter": 0.0,
-          "aum": "5.5B",
-          "perf_ytd": 15.7,
-          "perf_1y": 15.1,
-          "vol": 13.8
-        },
-        {
-          "ticker": "X5UD",
-          "name": "Xtrackers S&P 500 Swap II UCITS ETF",
-          "ter": 0.0,
-          "aum": "5.4B",
-          "perf_ytd": 7.2,
-          "perf_1y": 7.0,
-          "vol": NaN
-        },
-        {
-          "ticker": "IBCH",
-          "name": "iShares MSCI World EUR Hedged UCITS",
-          "ter": 0.01,
-          "aum": "5.3B",
-          "perf_ytd": 7.2,
-          "perf_1y": 7.3,
-          "vol": 13.4
-        },
-        {
-          "ticker": "BCFT",
-          "name": "UBS Core S&P 500 UCITS ETF USD Acc",
-          "ter": 0.0,
-          "aum": "4.8B",
-          "perf_ytd": 16.9,
-          "perf_1y": 15.5,
-          "vol": NaN
+          "aum": "6.4B",
+          "perf_ytd": 17.5,
+          "perf_1y": 15.9,
+          "vol": 19.1
         }
       ]
     },
@@ -2954,25 +2367,15 @@
       "criteria": {
         "rating_min": "BBB"
       },
-      "total": 231,
+      "total": 219,
       "top_20": [
-        {
-          "ticker": "ERND",
-          "name": "iShares USD Ultrashort Bond UCITS E",
-          "yield": 0.05,
-          "rating": "A",
-          "duration": 4.0,
-          "maturity": 10.0,
-          "aum": "2.7B",
-          "ter": 0.0
-        },
         {
           "ticker": "BLTN",
           "name": "iShares Brazil LTN BRL Govt Bond UC",
           "yield": NaN,
-          "rating": "U.S. Government",
+          "rating": "BB",
           "duration": NaN,
-          "maturity": 7.7,
+          "maturity": 7.9,
           "aum": "nan",
           "ter": 0.0
         },
@@ -2980,29 +2383,9 @@
           "ticker": "BLNT",
           "name": "iShares Brazil LTN BRL Government B",
           "yield": NaN,
-          "rating": "U.S. Government",
+          "rating": "BB",
           "duration": NaN,
-          "maturity": 7.7,
-          "aum": "nan",
-          "ter": 0.0
-        },
-        {
-          "ticker": "34ID",
-          "name": "iShares iBonds Dec 2034 Term USD Co",
-          "yield": 0.05,
-          "rating": "BBB",
-          "duration": 5.3,
-          "maturity": 9.6,
-          "aum": "178.1M",
-          "ter": 0.0
-        },
-        {
-          "ticker": "CYBA",
-          "name": "iShares China CNY Bond UCITS ETF US",
-          "yield": 0.0,
-          "rating": "A",
-          "duration": 2.4,
-          "maturity": 10.6,
+          "maturity": 7.9,
           "aum": "nan",
           "ter": 0.0
         },
@@ -3012,14 +2395,14 @@
           "yield": NaN,
           "rating": "AAA",
           "duration": 3.9,
-          "maturity": 10.0,
+          "maturity": 10.1,
           "aum": "216.9M",
           "ter": 0.0
         },
         {
           "ticker": "BTMA",
           "name": "iShares USD Treasury Bond 7-10yr UC",
-          "yield": NaN,
+          "yield": 0.04,
           "rating": "AA",
           "duration": 4.3,
           "maturity": 9.6,
@@ -3031,9 +2414,9 @@
           "name": "iShares € Govt Bond 3-7yr UCITS ETF",
           "yield": NaN,
           "rating": "U.S. Government",
-          "duration": 2.4,
-          "maturity": 9.3,
-          "aum": "1.4B",
+          "duration": 2.5,
+          "maturity": 9.4,
+          "aum": "1.3B",
           "ter": 0.0
         },
         {
@@ -3042,7 +2425,7 @@
           "yield": NaN,
           "rating": "BBB",
           "duration": 4.6,
-          "maturity": 9.7,
+          "maturity": 9.6,
           "aum": "307.3M",
           "ter": 0.0
         },
@@ -3051,8 +2434,8 @@
           "name": "iShares iBonds Dec 2029 Term $ High",
           "yield": NaN,
           "rating": "BB",
-          "duration": 6.2,
-          "maturity": 9.6,
+          "duration": 6.1,
+          "maturity": 9.5,
           "aum": "nan",
           "ter": 0.0
         },
@@ -3062,8 +2445,8 @@
           "yield": NaN,
           "rating": "U.S. Government",
           "duration": 7.0,
-          "maturity": 9.7,
-          "aum": "20.0M",
+          "maturity": 9.8,
+          "aum": "20.7M",
           "ter": 0.0
         },
         {
@@ -3087,16 +2470,6 @@
           "ter": 0.0
         },
         {
-          "ticker": "SGLH",
-          "name": "iShares Global Government Bond UCIT",
-          "yield": NaN,
-          "rating": "U.S. Government",
-          "duration": 3.1,
-          "maturity": 9.1,
-          "aum": "nan",
-          "ter": 0.0
-        },
-        {
           "ticker": "IGBY",
           "name": "iShares € Govt Bond 15-30yr UCITS E",
           "yield": NaN,
@@ -3107,33 +2480,13 @@
           "ter": 0.0
         },
         {
-          "ticker": "USEC",
-          "name": "iShares $ Corp Bond Enhanced Active",
-          "yield": NaN,
-          "rating": "BBB",
-          "duration": 5.4,
-          "maturity": 9.5,
-          "aum": "61.7M",
-          "ter": 0.0
-        },
-        {
           "ticker": "IG33",
           "name": "iShares iBonds Dec 2033 Term EUR Co",
           "yield": NaN,
           "rating": "BBB",
-          "duration": 3.4,
-          "maturity": 9.5,
-          "aum": "118.5M",
-          "ter": 0.0
-        },
-        {
-          "ticker": "IFRB",
-          "name": "iShares France Government Bond UCIT",
-          "yield": NaN,
-          "rating": "U.S. Government",
-          "duration": 2.6,
-          "maturity": 8.6,
-          "aum": "85.2M",
+          "duration": 3.5,
+          "maturity": 9.6,
+          "aum": "210.4M",
           "ter": 0.0
         },
         {
@@ -3141,33 +2494,141 @@
           "name": "SPDR Bloomberg Barclays Emerging Ma",
           "yield": 0.06,
           "rating": "U.S. Government",
-          "duration": NaN,
+          "duration": 5.4,
           "maturity": 9.6,
           "aum": "nan",
           "ter": 0.01
         },
         {
-          "ticker": "US03",
-          "name": "iShares $ Treasury Bond 0-3 Month U",
-          "yield": 0.04,
-          "rating": "U.S. Government",
-          "duration": NaN,
-          "maturity": NaN,
-          "aum": "nan",
+          "ticker": "OM3F",
+          "name": "iShares EUR Corporate Bond ESG SRI ",
+          "yield": 0.03,
+          "rating": "A",
+          "duration": 3.1,
+          "maturity": 9.6,
+          "aum": "5.9B",
           "ter": 0.0
+        },
+        {
+          "ticker": "EDEW",
+          "name": "BNP Paribas Bloomberg US Treasury 1",
+          "yield": NaN,
+          "rating": "U.S. Government",
+          "duration": 3.4,
+          "maturity": 9.8,
+          "aum": "39.8M",
+          "ter": NaN
+        },
+        {
+          "ticker": "EDE0",
+          "name": "BNP Paribas Easy Global Aggregate B",
+          "yield": NaN,
+          "rating": "U.S. Government",
+          "duration": 3.3,
+          "maturity": 9.4,
+          "aum": "57.9M",
+          "ter": NaN
+        },
+        {
+          "ticker": "VEGF",
+          "name": "Vanguard EUR Eurozone Government 1-",
+          "yield": NaN,
+          "rating": "U.S. Government",
+          "duration": 2.0,
+          "maturity": 9.7,
+          "aum": "225.0M",
+          "ter": 0.0
+        },
+        {
+          "ticker": "A4H8",
+          "name": "Amundi Index Euro Corporate SRI UCI",
+          "yield": NaN,
+          "rating": "A",
+          "duration": 3.0,
+          "maturity": 9.6,
+          "aum": "6.1B",
+          "ter": 0.0
+        },
+        {
+          "ticker": "XEZ5",
+          "name": "Xtrackers II Eurozone Government Bo",
+          "yield": NaN,
+          "rating": "U.S. Government",
+          "duration": 2.6,
+          "maturity": 9.3,
+          "aum": "1.5M",
+          "ter": 0.0
+        },
+        {
+          "ticker": "IBC7",
+          "name": "iShares Fallen Angels High Yield Co",
+          "yield": 0.07,
+          "rating": "BB",
+          "duration": 5.0,
+          "maturity": 9.1,
+          "aum": "549.8M",
+          "ter": 0.01
         }
       ]
     }
   },
   "drift_vs_previous": {
-    "has_drift": false,
-    "drift_pct": 2.0,
+    "has_drift": true,
+    "drift_pct": 100.0,
     "details": {
+      "1_initial.after": {
+        "current": 12035,
+        "previous": 12046,
+        "delta": -11,
+        "pct_change": 0.09
+      },
+      "1_initial.etf": {
+        "current": 671,
+        "previous": 670,
+        "delta": 1,
+        "pct_change": 0.15
+      },
+      "1_initial.bond": {
+        "current": 219,
+        "previous": 231,
+        "delta": -12,
+        "pct_change": 5.19
+      },
+      "hard_filters_equity.after": {
+        "current": 9403,
+        "previous": 7916,
+        "delta": 1487,
+        "pct_change": 18.78
+      },
+      "5_selection_etf_Agressif.after": {
+        "current": 13,
+        "previous": 12,
+        "delta": 1,
+        "pct_change": 8.33
+      },
+      "5_selection_bond_Modéré.after": {
+        "current": 2,
+        "previous": 1,
+        "delta": 1,
+        "pct_change": 100.0
+      },
       "5_selection_equity_Stable.after": {
-        "current": 102,
-        "previous": 100,
-        "delta": 2,
-        "pct_change": 2.0
+        "current": 111,
+        "previous": 102,
+        "delta": 9,
+        "pct_change": 8.82
+      },
+      "5_selection_etf_Stable.after": {
+        "current": 24,
+        "previous": 21,
+        "delta": 3,
+        "pct_change": 14.29
+      },
+      "5_selection_equity_Dividende-CTO.after": {
+        "current": 85,
+        "previous": 59,
+        "delta": 26,
+        "pct_change": 44.07
       }
     }
   }
